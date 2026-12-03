@@ -353,20 +353,6 @@ function contactRows(x,y,gap,fill,size,dotFill){
   if(!P[k])return;o+=G('contact-'+k,C(x+size*.6,y+i*gap-size*.3,size*.28,dotFill)+T(x-size*.4,y+i*gap,P[k],{size,fill,weight:400}));
  });return o;
 }
-function gCard(){
- const W=2300,H=700;let b=G('artboard',R(0,0,W,H,'#d9d5cc'));
- // front
- let f=R(50,50,1050,600,P.bgBrand,{id:'card-front-bg'})+R(50,590,1050,60,P.accent,{id:'accent-bar'})+C(1000,150,260,P.secondary,{op:.25,id:'shape'})+logo(L1,P.tLight,{x:250,y:150,w:650,h:260})+T(575,500,P.tag,{size:36,fill:on(P.bgBrand),anchor:'middle',op:.9,id:'tagline'});
- b+=`<clipPath id="cf"><rect x="50" y="50" width="1050" height="600"/></clipPath>`+G('front',`<g clip-path="url(#cf)">${f}</g>`);
- // back
- let k=R(1200,50,1050,600,P.bgCardBack,{id:'card-back-bg'})+R(1200,50,24,600,P.primary,{id:'side-bar'})+R(1224,50,10,600,P.accent,{id:'side-bar-2'});
- k+=T(2170,190,'اسم صاحب الكارت',{size:62,weight:800,id:'person-name'})+T(2170,255,'المسمى الوظيفي  |  '+P.name,{size:30,fill:P.primary,weight:600,id:'job'});
- k+=R(1620,290,550,3,P.secondary,{id:'divider'});
- k+=contactRows(2150,370,70,P.dark,30,P.secondary);
- k+=logo(L1,null,{x:1300,y:480,w:260,h:130},'logo');
- b+=G('back',k);
- return svg(W,H,b,'Business card',[W*25.4/300*1.0,H*25.4/300*1.0].map(v=>v.toFixed(1)));
-}
 function gLetter(){
  const W=794,H=1123;let b=G('background',R(0,0,W,H,P.bgLetter));
  b+=G('header',R(0,0,W,16,P.primary)+R(0,16,W,5,P.accent)+logo(L1,null,{x:W-60-230,y:50,w:230,h:90})+T(60,100,P.tag,{size:15,fill:P.primary,anchor:'start',weight:600,id:'tagline'}));
@@ -425,16 +411,6 @@ function gGuide(){
  return svg(W,H,b,'Brand guidelines');
 }
 
-function gCardB(){
- const W=2300,H=700;let b=G('artboard',R(0,0,W,H,'#d9d5cc'));
- b+=`<clipPath id="cb1"><rect x="50" y="50" width="1050" height="600"/></clipPath>`+G('front',`<g clip-path="url(#cb1)">`+R(50,50,1050,600,P.bgDark,{id:'card-front-bg'})+C(200,600,330,P.bgBrand,{id:'shape-1'})+C(1000,60,180,P.secondary,{op:.35,id:'shape-2'})+logo(L1,P.tLight,{x:650,y:215,w:360,h:200})+R(1010,430,40,6,P.accent,{id:'accent'})+`</g>`);
- let k=R(1200,50,1050,600,P.bgCardBack,{id:'card-back-bg'})+R(1200,590,1050,60,P.bgBrand,{id:'footer-bar'});
- k+=T(2150,200,'اسم صاحب الكارت',{size:60,weight:800,id:'person-name'})+T(2150,262,'المسمى الوظيفي',{size:30,fill:P.tAccent,weight:600,id:'job'});
- k+=contactRows(2150,360,64,P.tDark,28,P.secondary);
- k+=T(2150,625,P.name,{size:28,fill:on(P.bgBrand),weight:800,id:'brand'});
- b+=G('back',k);
- return svg(W,H,b,'Business card B',[W*25.4/300,H*25.4/300].map(v=>v.toFixed(1)));
-}
 function gPost3(){
  const S=1080;let b=G('background',R(0,0,S,S,P.bgLight)+R(0,0,400,S,P.bgBrand,{id:'panel'})+C(200,900,230,P.secondary,{op:.6,id:'circle-1'})+C(330,520,70,P.accent,{id:'circle-2'}));
  b+=logo(L1,P.tLight,{x:50,y:60,w:300,h:140});
@@ -535,7 +511,8 @@ function gPost4(){
 }
 const dirPost=()=>({announce:gPost1,split:gPost3,minimal:gPost4}[P.sty.post]||gPost1)();
 const dirStory=()=>(P.sty.id==='editorial'||P.sty.id==='luxury'||P.sty.id==='minimal'?gStory2:gStory)();
-const dirCard=()=>(P.sty.card==='B'?gCardB:gCard)();
+const dirCard=()=>(P.sty.card==='B'?gCardBF:gCardAF)();
+const dirCardBack=()=>(P.sty.card==='B'?gCardBB:gCardAB)();
 
 function gAd(W,H,title){
  const u=Math.min(W,H)/1080,wide=W/H>1.4,M=Math.round(80*u);
@@ -573,6 +550,20 @@ const gTexGrain=()=>texArt('Texture grain',R(0,0,1600,1600,P.bgBrand)+`<rect wid
 const gTexPaper=()=>texArt('Texture paper',R(0,0,1600,1600,P.bgLight)+`<rect width="1600" height="1600" fill="#fff" filter="url(#pp)" opacity=".28"/>`,`<filter id="pp" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="5" seed="4" stitchTiles="stitch" result="n"/><feDiffuseLighting in="n" lighting-color="#ffffff" surfaceScale="2.2" diffuseConstant="1.1"><feDistantLight azimuth="45" elevation="58"/></feDiffuseLighting></filter>`);
 const gTexMesh=()=>texArt('Texture gradient mesh',R(0,0,1600,1600,P.bgBrand)+`<g filter="url(#bl)">${C(300,300,520,P.secondary,{op:.9})+C(1350,250,480,P.accent,{op:.8})+C(1250,1300,560,P.dark,{op:.85})+C(250,1350,500,mix(P.primary,'#ffffff',.35),{op:.9})+C(800,800,380,P.light,{op:.45})}</g>`,`<filter id="bl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="170"/></filter>`);
 const gTexGradGrain=()=>texArt('Texture gradient grain',`<rect width="1600" height="1600" fill="url(#gg)"/><rect width="1600" height="1600" fill="#000" filter="url(#gk2)" opacity=".5"/>`,`<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.secondary}"/><stop offset=".5" stop-color="${P.primary}"/><stop offset="1" stop-color="${P.dark}"/></linearGradient>`+grainF('gk2',5,1));
+// ---- business card: 90x50 mm trim + 3 mm bleed = 96x56 mm, 300 dpi
+const CARD=(()=>{const px=mm=>mm/25.4*300;const bl=px(3),tw=px(90),th=px(50),s=tw/1050;return{W:px(96),H:px(56),bl,tw,th,s,b:bl/s,safe:px(3)}})();
+const cardVB=a=>Math.abs(a.w/a.h-CARD.W/CARD.H)<.02?`${CARD.bl} ${CARD.bl} ${CARD.tw} ${CARD.th}`:null;
+function cardWrap(title,design){
+ const{W,H,bl,s,b,tw,th,safe}=CARD,cid='cd'+uid();
+ let g=`<defs><clipPath id="${cid}"><rect x="${-b}" y="${-b}" width="${1050+2*b}" height="${600+2*b}"/></clipPath></defs><g id="artboard" transform="translate(${bl.toFixed(3)} ${bl.toFixed(3)}) scale(${s.toFixed(5)})"><g clip-path="url(#${cid})">${design(b)}</g></g>`;
+ if(P.guides)g+=`<g id="print-guides" fill="none" stroke-width="2" stroke-dasharray="10 8"><rect id="bleed-edge" x="1" y="1" width="${(W-2).toFixed(2)}" height="${(H-2).toFixed(2)}" stroke="#00a6ff"/><rect id="trim-90x50mm" x="${bl.toFixed(2)}" y="${bl.toFixed(2)}" width="${tw.toFixed(2)}" height="${th.toFixed(2)}" stroke="#ff2d55"/><rect id="safe-area" x="${(bl+safe).toFixed(2)}" y="${(bl+safe).toFixed(2)}" width="${(tw-2*safe).toFixed(2)}" height="${(th-2*safe).toFixed(2)}" stroke="#16a34a"/></g>`;
+ return svg(W,H,g,title,[96,56]);
+}
+const fullR=(b,y,h,c,id)=>R(-b,y,1050+2*b,h,c,{id});
+const gCardAF=()=>cardWrap('Business card front A',b=>fullR(b,-b,600+2*b,P.bgBrand,'card-front-bg')+fullR(b,540,60+b,P.accent,'accent-bar')+C(950,100,260,P.secondary,{op:.25,id:'shape'})+logo(L1,P.tLight,{x:200,y:100,w:650,h:260})+T(525,450,P.tag,{size:36,fill:on(P.bgBrand),anchor:'middle',op:.9,id:'tagline'}));
+const gCardAB=()=>cardWrap('Business card back A',b=>fullR(b,-b,600+2*b,P.bgCardBack,'card-back-bg')+R(-b,-b,24+b,600+2*b,P.primary,{id:'side-bar'})+R(24,-b,10,600+2*b,P.accent,{id:'side-bar-2'})+T(970,140,'اسم صاحب الكارت',{size:62,weight:800,id:'person-name'})+T(970,205,'المسمى الوظيفي  |  '+P.name,{size:30,fill:P.primary,weight:600,id:'job'})+R(420,240,550,3,P.secondary,{id:'divider'})+contactRows(950,320,70,P.dark,30,P.secondary)+logo(L1,null,{x:100,y:430,w:260,h:130},'logo'));
+const gCardBF=()=>cardWrap('Business card front B',b=>fullR(b,-b,600+2*b,P.bgDark,'card-front-bg')+C(150,550,330,P.bgBrand,{id:'shape-1'})+C(950,10,180,P.secondary,{op:.35,id:'shape-2'})+logo(L1,P.tLight,{x:600,y:165,w:360,h:200})+R(960,380,40,6,P.accent,{id:'accent'}));
+const gCardBB=()=>cardWrap('Business card back B',b=>fullR(b,-b,600+2*b,P.bgCardBack,'card-back-bg')+fullR(b,540,60+b,P.bgBrand,'footer-bar')+T(950,150,'اسم صاحب الكارت',{size:60,weight:800,id:'person-name'})+T(950,212,'المسمى الوظيفي',{size:30,fill:P.tAccent,weight:600,id:'job'})+contactRows(950,310,64,P.tDark,28,P.secondary)+T(950,578,P.name,{size:28,fill:on(P.bgBrand),weight:800,id:'brand'}));
 const FILES=[
  ['color-palette','لوحة الألوان',gPalette,'الألوان واللوجو','all'],
  ['logo-light','اللوجو: خلفية فاتحة',()=>gLogo('light'),'الألوان واللوجو','all'],
@@ -590,9 +581,12 @@ const FILES=[
  ['tex-paper','تكستشر ورق',gTexPaper,'الباترنز والتكستشر','all'],
  ['tex-mesh','تكستشر جريدينت ميش',gTexMesh,'الباترنز والتكستشر','all'],
  ['tex-gradient-grain','تكستشر جريدينت + جرين',gTexGradGrain,'الباترنز والتكستشر','all'],
- ['print-business-card-art-director','كارت شخصي (اختيار مدير الفن)',dirCard,'المطبوعات','print'],
- ['print-business-card-A','كارت شخصي A (وش وضهر)',gCard,'المطبوعات','print'],
- ['print-business-card-B','كارت شخصي B (داكن)',gCardB,'المطبوعات','print'],
+ ['print-business-card-art-director','كارت (اختيار مدير الفن): الوش 90×50 مم + بليد 3 مم',dirCard,'المطبوعات','print'],
+ ['print-business-card-art-director-back','كارت (اختيار مدير الفن): الضهر 90×50 مم + بليد 3 مم',dirCardBack,'المطبوعات','print'],
+ ['print-business-card-A','كارت A: الوش (90×50 + بليد 3 مم)',gCardAF,'المطبوعات','print'],
+ ['print-business-card-A-back','كارت A: الضهر (90×50 + بليد 3 مم)',gCardAB,'المطبوعات','print'],
+ ['print-business-card-B','كارت B: الوش داكن (90×50 + بليد 3 مم)',gCardBF,'المطبوعات','print'],
+ ['print-business-card-B-back','كارت B: الضهر (90×50 + بليد 3 مم)',gCardBB,'المطبوعات','print'],
  ['print-letterhead-A4','ورق رسمي A4',gLetter,'المطبوعات','print'],
  ['social-avatar-brand','صورة بروفايل: لون البراند (1080)',()=>gAvatar('brand'),'السوشيال: الحسابات (بروفايل وأغلفة)','social'],
  ['social-avatar-light','صورة بروفايل: فاتحة',()=>gAvatar('light'),'السوشيال: الحسابات (بروفايل وأغلفة)','social'],
@@ -761,7 +755,7 @@ function renderSug(){
  const n=SUG.cur;o.hidden=false;
  const chips=SUG.all.map(x=>`<span class="chip${x.id===n.id?' on':''}" data-id="${x.id}">${x.l}</span>`).join('');
  const keys=[...new Set([...CORE,'social-post-art-director','social-story-art-director','print-business-card-art-director',...n.more,...(n.id==='food'||n.id==='beauty'||n.id==='fitness'||n.id==='ecommerce'||n.id==='kids'||n.id==='events'||n.id==='fashion'?SOC:['social-avatar-brand','social-avatar-light','social-post-announcement','social-story'])])];
- SUG.keys=keys;
+ keys.slice().forEach(k=>{if(/^print-business-card-(art-director|A|B)$/.test(k))keys.push(k+'-back')});SUG.keys=keys;
  const names=keys.map(k=>{const f=FILES.find(f=>f[0]===k);return f?f[1]:null}).filter(Boolean);
  o.innerHTML=`<div class="sug"><h3>المجال المتوقع: ${n.l}</h3><div class="chips">${chips}</div>
  <p><b>المود والاتجاه:</b> ${n.mood}</p><p><b>الألوان المقترحة:</b></p><div class="pal">${n.pal.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div>
@@ -940,7 +934,7 @@ $('combbtn').onclick=()=>{if(!OUT.length)return;readP();dl('brand-kit-combined.s
 $('pdfbtn').onclick=()=>{if(!OUT.length)return;printPdf()};
 // ---- client presentation builder
 const PU={};
-const SLOTS=[['logoLight',/logo.*light/i],['logoDark',/logo.*dark/i],['logoPrimary',/logo.*primary/i],['logoMono',/logo.*mono/i],['icon',/(^|[^a-z])icon/i],['pattern',/pattern/i],['card',/card/i],['letter',/letter/i],['post',/post/i],['story',/story/i],['avatar',/avatar/i],['cover',/facebook/i],['patDots',/pat-dots/i],['patLines',/pat-lines/i],['patGeo',/pat-geometric/i],['patWaves',/pat-waves/i],['patCross',/pat-crosses/i],['texGrain',/tex-grain/i],['texPaper',/tex-paper/i],['texMesh',/tex-mesh/i],['texGG',/tex-gradient-grain/i]];
+const SLOTS=[['logoLight',/logo.*light/i],['logoDark',/logo.*dark/i],['logoPrimary',/logo.*primary/i],['logoMono',/logo.*mono/i],['icon',/(^|[^a-z])icon/i],['pattern',/pattern/i],['cardBack',/card.*back|back.*card/i],['card',/card/i],['letter',/letter/i],['post',/post/i],['story',/story/i],['avatar',/avatar/i],['cover',/facebook/i],['patDots',/pat-dots/i],['patLines',/pat-lines/i],['patGeo',/pat-geometric/i],['patWaves',/pat-waves/i],['patCross',/pat-crosses/i],['texGrain',/tex-grain/i],['texPaper',/tex-paper/i],['texMesh',/tex-mesh/i],['texGG',/tex-gradient-grain/i]];
 const SLOT_L={logoLight:'لوجو فاتح',logoDark:'لوجو داكن',logoPrimary:'لوجو على الأساسي',logoMono:'لوجو أبيض وأسود',icon:'الأيقونة',pattern:'الباترن',card:'الكارت',letter:'الورق الرسمي',post:'بوست',story:'ستوري',avatar:'صورة بروفايل',cover:'غلاف فيسبوك'};
 const prio=n=>/art-?director|brand/i.test(n)?2:1;
 function parseSvgStr(s){
@@ -975,7 +969,7 @@ function renderPresMatch(){
  el.innerHTML=all.map(e=>`<div>${e.slot?(act[e.slot]===e?'✓':'•'):'⚠'} ${esc(e.name)} ← ${e.slot?SLOT_L[e.slot]+(act[e.slot]===e?'':' (متجاهَل، في ملف تاني أنسب)'):'مش متعرّف عليه، هيتجاهل'}</div>`).join('')+`<div class="hint">اللي مش مرفوع منه بيتولّد تلقائي بالألوان والإعدادات الحالية.</div>`;
 }
 let ASSET={};
-const GENP={patDots:gPatDots,patLines:gPatLines,patGeo:gPatGeo,patWaves:gPatWaves,patCross:gPatCross,texGrain:gTexGrain,texPaper:gTexPaper,texMesh:gTexMesh,texGG:gTexGradGrain,logoLight:()=>gLogo('light'),logoDark:()=>gLogo('dark'),logoPrimary:()=>gLogo('primary'),logoMono:()=>gLogo('mono'),icon:gIcon,pattern:gPattern,card:dirCard,letter:gLetter,post:dirPost,story:dirStory,avatar:()=>gAvatar('brand'),cover:gFB,post2:gPost1,post3:gPost3,post4:gPost2,post5:gPost4,story2:gStory2,avatarL:()=>gAvatar('light'),carousel:gCarousel,li:gLI,tw:gTW,yt:gYT};
+const GENP={patDots:gPatDots,patLines:gPatLines,patGeo:gPatGeo,patWaves:gPatWaves,patCross:gPatCross,texGrain:gTexGrain,texPaper:gTexPaper,texMesh:gTexMesh,texGG:gTexGradGrain,logoLight:()=>gLogo('light'),logoDark:()=>gLogo('dark'),logoPrimary:()=>gLogo('primary'),logoMono:()=>gLogo('mono'),icon:gIcon,pattern:gPattern,card:dirCard,cardBack:dirCardBack,letter:gLetter,post:dirPost,story:dirStory,avatar:()=>gAvatar('brand'),cover:gFB,post2:gPost1,post3:gPost3,post4:gPost2,post5:gPost4,story2:gStory2,avatarL:()=>gAvatar('light'),carousel:gCarousel,li:gLI,tw:gTW,yt:gYT};
 function asset(k){
  if(ASSET[k])return ASSET[k];
  const up=activeUploads()[k];
@@ -1089,10 +1083,9 @@ function buildDeck(){
  let b9=hdr('٠٨','المطبوعات',NB);
  const lt=asset('letter'),lh=780,lw=Math.round(lh*lt.w/lt.h);
  b9+=`<g transform="rotate(-4 ${MG+lw/2+40} 640)">`+shadow(MG+40,250,lw,lh,6,{op:.35})+emb(lt,MG+40,250,lw,lh)+`</g>`;
- const cd=asset('card'),two=Math.abs(cd.w/cd.h-2300/700)<.05;
- const fv=two?'50 50 1050 600':null,bv=two?'1200 50 1050 600':null;
- b9+=`<g transform="rotate(-4 1280 433)">`+shadow(960,250,640,366,10,{op:.35})+emb(cd,960,250,640,366,{vb:fv})+`</g>`;
- b9+=`<g transform="rotate(3 1380 833)">`+shadow(1060,650,640,366,10,{op:.35})+emb(cd,1060,650,640,366,{vb:bv})+`</g>`;
+ const cdF=asset('card'),cdB=asset('cardBack'),cw_=640,ch_=Math.round(640*CARD.th/CARD.tw);
+ b9+=`<g transform="rotate(-4 1280 433)">`+shadow(960,250,cw_,ch_,10,{op:.35})+emb(cdF,960,250,cw_,ch_,{vb:cardVB(cdF)})+`</g>`;
+ b9+=`<g transform="rotate(3 1380 833)">`+shadow(1060,650,cw_,ch_,10,{op:.35})+emb(cdB,1060,650,cw_,ch_,{vb:cardVB(cdB)})+`</g>`;
  slide('stationery','المطبوعات',NB,b9);
  // 10 phones
  const PWd=350,PHt=720,py=270;
