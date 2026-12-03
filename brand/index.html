@@ -537,6 +537,25 @@ const dirPost=()=>({announce:gPost1,split:gPost3,minimal:gPost4}[P.sty.post]||gP
 const dirStory=()=>(P.sty.id==='editorial'||P.sty.id==='luxury'||P.sty.id==='minimal'?gStory2:gStory)();
 const dirCard=()=>(P.sty.card==='B'?gCardB:gCard)();
 
+function gAd(W,H,title){
+ const u=Math.min(W,H)/1080,wide=W/H>1.4,M=Math.round(80*u);
+ let b=G('background',R(0,0,W,H,P.bgPost)+C(W*0.92,H*0.12,Math.min(W,H)*0.34,P.secondary,{op:.9,id:'circle-1'})+C(W*0.08,H*0.95,Math.min(W,H)*0.25,P.accent,{op:.9,id:'circle-2'}));
+ const lw=Math.round(250*u*(wide?1.1:1));
+ b+=logo(L1,P.tLight,wide?{x:M,y:H/2-lw*0.25,w:lw*1.4,h:lw*0.7}:{x:W-M-lw,y:M*0.8,w:lw,h:lw*0.5});
+ const fs=Math.round((wide?92:100)*u),tx=W-M,n=wide?Math.round(14):Math.round(W/(fs*0.55)),y0=wide?H*0.34:(H/W>1.3?H*0.44:H*0.38);
+ const nl=wrap(P.head,n).length;
+ b+=G('headline',lines(tx,y0,P.head,n,{size:fs,weight:800,fill:P.tLight,id:'headline'},fs*1.25));
+ const sy=y0+nl*fs*1.25*P.sty.hs+Math.round(20*u);
+ b+=G('sub',T(tx,sy,P.sub,{size:Math.round(40*u),fill:on(P.bgPost),op:.9,id:'subtitle'}));
+ const ph=Math.round(80*u),pw=Math.round(420*u);
+ b+=G('cta',R(tx-pw,Math.min(H-M-ph,sy+Math.round(60*u)),pw,ph,P.accent,{rx:pillRx(ph),id:'pill'})+T(tx-pw/2,Math.min(H-M-ph,sy+Math.round(60*u))+ph*0.65,P.web||P.name,{size:Math.round(32*u),weight:800,fill:on(P.accent),anchor:'middle',id:'cta-text'}));
+ return svg(W,H,b,title);
+}
+const gPortrait=()=>gAd(1080,1350,'Instagram portrait post');
+const gLink=()=>gAd(1200,630,'Facebook / LinkedIn link post');
+const gXPost=()=>gAd(1600,900,'X post');
+const gPin=()=>gAd(1000,1500,'Pinterest pin');
+const gTT=()=>gAd(1080,1920,'TikTok / Reels cover');
 const FILES=[
  ['color-palette','لوحة الألوان',gPalette,'الألوان واللوجو','all'],
  ['logo-light','اللوجو: خلفية فاتحة',()=>gLogo('light'),'الألوان واللوجو','all'],
@@ -567,6 +586,11 @@ const FILES=[
  ['social-story','ستوري إعلان (1080×1920)',gStory,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
  ['social-story-quote','ستوري اقتباس (1080×1920)',gStory2,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
  ['social-youtube-thumbnail','صورة مصغرة يوتيوب (1280×720)',gThumb,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
+ ['social-post-portrait','بوست إنستجرام طولي (1080×1350)',gPortrait,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
+ ['social-post-link','بوست فيسبوك/لينكدإن (1200×630)',gLink,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
+ ['social-post-x','بوست X (1600×900)',gXPost,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
+ ['social-pinterest-pin','بن بنترست (1000×1500)',gPin,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
+ ['social-tiktok-cover','غلاف تيك توك / ريلز (1080×1920)',gTT,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
  ['brand-guidelines','صفحة Brand Guidelines',gGuide,'دليل الهوية','all']
 ];
 
