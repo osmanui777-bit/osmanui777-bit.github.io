@@ -556,6 +556,23 @@ const gLink=()=>gAd(1200,630,'Facebook / LinkedIn link post');
 const gXPost=()=>gAd(1600,900,'X post');
 const gPin=()=>gAd(1000,1500,'Pinterest pin');
 const gTT=()=>gAd(1080,1920,'TikTok / Reels cover');
+// ---- patterns & textures
+const skw=()=>({bold:1.3,playful:1.3,editorial:.8,minimal:.6,luxury:.6}[P.sty.id]||1);
+function patArt(title,bg,T,tile,S=1600){
+ const id='pt'+uid();
+ return svg(S,S,G('background',R(0,0,S,S,bg))+`<defs><pattern id="${id}" x="0" y="0" width="${T}" height="${T}" patternUnits="userSpaceOnUse">${tile}</pattern></defs>`+G('pattern',`<rect width="${S}" height="${S}" fill="url(#${id})"/>`),title);
+}
+const gPatDots=()=>{const T=160,k=skw();let s='';[[0,0],[T,0],[0,T],[T,T]].forEach(([x,y])=>s+=C(x,y,14*k,P.tLight,{op:.4}));return patArt('Pattern dots',P.bgBrand,T,s+C(T/2,T/2,22*k,P.accent))};
+const gPatLines=()=>{const T=120,k=skw();let s='';for(let i=0;i<3;i++)s+=`<path d="M${-T} ${i*T+T} L${i*T+T} ${-T}" stroke="${P.tLight}" stroke-opacity=".25" stroke-width="${10*k}" fill="none"/>`;[T/2,T*1.5].forEach(c=>s+=`<path d="M${-T} ${c+T} L${c+T} ${-T}" stroke="${P.accent}" stroke-width="${4*k}" fill="none"/>`);return patArt('Pattern lines',P.bgDark,T,s)};
+const gPatGeo=()=>{const T=240;let s='';[[0,0],[T,0],[0,T],[T,T]].forEach(([x,y])=>s+=C(x,y,T/2,P.primary));s+=C(T/2,T/2,T*.2,P.secondary);[[T/2,0],[T/2,T],[0,T/2],[T,T/2]].forEach(([x,y])=>s+=`<rect x="${x-20}" y="${y-20}" width="40" height="40" fill="${P.accent}" transform="rotate(45 ${x} ${y})"/>`);return patArt('Pattern geometric',P.bgLight,T,s)};
+const gPatWaves=()=>{const T=200,k=skw();let s='';[-100,0,100,200].forEach((o,i)=>s+=`<path d="M0 ${100+o} C50 ${20+o} 150 ${180+o} 200 ${100+o}" stroke="${i%2?P.accent:P.tLight}" stroke-opacity="${i%2?1:.35}" stroke-width="${8*k}" fill="none"/>`);return patArt('Pattern waves',P.bgBrand,T,s)};
+const gPatCross=()=>{const T=140,k=skw();const plus=(x,y,a,c)=>`<path d="M${x-a} ${y}H${x+a}M${x} ${y-a}V${y+a}" stroke="${c}" stroke-width="${10*k}" stroke-linecap="round" fill="none"/>`;let s=plus(T/2,T/2,22,P.secondary);[[0,0],[T,0],[0,T],[T,T]].forEach(([x,y])=>s+=plus(x,y,22,P.primary));return patArt('Pattern crosses',P.bgLight,T,s)};
+function texArt(title,body,defs=''){const S=1600;return svg(S,S,`<defs>${defs}<clipPath id="tc"><rect width="${S}" height="${S}"/></clipPath></defs><g clip-path="url(#tc)">${body}</g>`,title)}
+const grainF=(id,seed,black)=>`<filter id="${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="${seed}" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 ${black?0:1} 0 0 0 0 ${black?0:1} 0 0 0 0 ${black?0:1} ${black?1.6:-1.6} 0 0 0 ${black?-.5:1.1}"/></filter>`;
+const gTexGrain=()=>texArt('Texture grain',R(0,0,1600,1600,P.bgBrand)+`<rect width="1600" height="1600" fill="#000" filter="url(#gk)" opacity=".55"/><rect width="1600" height="1600" fill="#fff" filter="url(#gw)" opacity=".35"/>`,grainF('gk',3,1)+grainF('gw',9,0));
+const gTexPaper=()=>texArt('Texture paper',R(0,0,1600,1600,P.bgLight)+`<rect width="1600" height="1600" fill="#fff" filter="url(#pp)" opacity=".28"/>`,`<filter id="pp" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="5" seed="4" stitchTiles="stitch" result="n"/><feDiffuseLighting in="n" lighting-color="#ffffff" surfaceScale="2.2" diffuseConstant="1.1"><feDistantLight azimuth="45" elevation="58"/></feDiffuseLighting></filter>`);
+const gTexMesh=()=>texArt('Texture gradient mesh',R(0,0,1600,1600,P.bgBrand)+`<g filter="url(#bl)">${C(300,300,520,P.secondary,{op:.9})+C(1350,250,480,P.accent,{op:.8})+C(1250,1300,560,P.dark,{op:.85})+C(250,1350,500,mix(P.primary,'#ffffff',.35),{op:.9})+C(800,800,380,P.light,{op:.45})}</g>`,`<filter id="bl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="170"/></filter>`);
+const gTexGradGrain=()=>texArt('Texture gradient grain',`<rect width="1600" height="1600" fill="url(#gg)"/><rect width="1600" height="1600" fill="#000" filter="url(#gk2)" opacity=".5"/>`,`<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.secondary}"/><stop offset=".5" stop-color="${P.primary}"/><stop offset="1" stop-color="${P.dark}"/></linearGradient>`+grainF('gk2',5,1));
 const FILES=[
  ['color-palette','لوحة الألوان',gPalette,'الألوان واللوجو','all'],
  ['logo-light','اللوجو: خلفية فاتحة',()=>gLogo('light'),'الألوان واللوجو','all'],
@@ -564,6 +581,15 @@ const FILES=[
  ['logo-mono','اللوجو: أبيض وأسود',()=>gLogo('mono'),'الألوان واللوجو','all'],
  ['icon','الأيقونة',gIcon,'الألوان واللوجو','all'],
  ['pattern','الباترن',gPattern,'الألوان واللوجو','all'],
+ ['pat-dots','باترن نقط (سيملس)',gPatDots,'الباترنز والتكستشر','all'],
+ ['pat-lines','باترن خطوط مائلة (سيملس)',gPatLines,'الباترنز والتكستشر','all'],
+ ['pat-geometric','باترن هندسي (سيملس)',gPatGeo,'الباترنز والتكستشر','all'],
+ ['pat-waves','باترن موجات (سيملس)',gPatWaves,'الباترنز والتكستشر','all'],
+ ['pat-crosses','باترن علامات + (سيملس)',gPatCross,'الباترنز والتكستشر','all'],
+ ['tex-grain','تكستشر جرين (حبيبات)',gTexGrain,'الباترنز والتكستشر','all'],
+ ['tex-paper','تكستشر ورق',gTexPaper,'الباترنز والتكستشر','all'],
+ ['tex-mesh','تكستشر جريدينت ميش',gTexMesh,'الباترنز والتكستشر','all'],
+ ['tex-gradient-grain','تكستشر جريدينت + جرين',gTexGradGrain,'الباترنز والتكستشر','all'],
  ['print-business-card-art-director','كارت شخصي (اختيار مدير الفن)',dirCard,'المطبوعات','print'],
  ['print-business-card-A','كارت شخصي A (وش وضهر)',gCard,'المطبوعات','print'],
  ['print-business-card-B','كارت شخصي B (داكن)',gCardB,'المطبوعات','print'],
@@ -884,10 +910,11 @@ function generate(){
   let s;try{s=fn()}catch(e){console.error(n,e);s=svg(800,200,T(780,100,'حصل خطأ في '+label,{size:30}),'err')}
   s='<?xml version="1.0" encoding="UTF-8"?>\n'+s;OUT.push({name:n+'.svg',svg:s,label});
   const d=document.createElement('div');d.className='item';
-  d.innerHTML=`<div class="pv">${s.replace(/^<\?xml[^>]*>\n/,'')}</div><div class="bar"><b>${label}</b><button class="sm" data-n="${n}">تحميل SVG</button></div>`;
+  d.innerHTML=`<div class="pv">${s.replace(/^<\?xml[^>]*>\n/,'')}</div><div class="bar"><b>${label}</b><button class="sm" data-n="${n}">تحميل SVG</button>${/-(pat|tex)-/.test(n)?`<button class="sm sec" data-png="${n}">PNG</button>`:''}</div>`;
   $('res').appendChild(d);
  });
  $('res').querySelectorAll('button[data-n]').forEach(b=>b.onclick=()=>{const o=OUT.find(x=>x.name===b.dataset.n+'.svg');dl(o.name,new Blob([o.svg],{type:'image/svg+xml'}))});
+ $('res').querySelectorAll('button[data-png]').forEach(b=>b.onclick=async()=>{const o=OUT.find(x=>x.name===b.dataset.png+'.svg');const url=URL.createObjectURL(new Blob([o.svg],{type:'image/svg+xml'}));const im=await loadImg(url);const c=document.createElement('canvas');c.width=1600;c.height=1600;c.getContext('2d').drawImage(im,0,0,1600,1600);c.toBlob(bl=>dl(b.dataset.png+'.png',bl),'image/png')});
  $('out').hidden=false;renderDesignNotes();
 }
 function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},2000)}
@@ -913,7 +940,7 @@ $('combbtn').onclick=()=>{if(!OUT.length)return;readP();dl('brand-kit-combined.s
 $('pdfbtn').onclick=()=>{if(!OUT.length)return;printPdf()};
 // ---- client presentation builder
 const PU={};
-const SLOTS=[['logoLight',/logo.*light/i],['logoDark',/logo.*dark/i],['logoPrimary',/logo.*primary/i],['logoMono',/logo.*mono/i],['icon',/(^|[^a-z])icon/i],['pattern',/pattern/i],['card',/card/i],['letter',/letter/i],['post',/post/i],['story',/story/i],['avatar',/avatar/i],['cover',/facebook/i]];
+const SLOTS=[['logoLight',/logo.*light/i],['logoDark',/logo.*dark/i],['logoPrimary',/logo.*primary/i],['logoMono',/logo.*mono/i],['icon',/(^|[^a-z])icon/i],['pattern',/pattern/i],['card',/card/i],['letter',/letter/i],['post',/post/i],['story',/story/i],['avatar',/avatar/i],['cover',/facebook/i],['patDots',/pat-dots/i],['patLines',/pat-lines/i],['patGeo',/pat-geometric/i],['patWaves',/pat-waves/i],['patCross',/pat-crosses/i],['texGrain',/tex-grain/i],['texPaper',/tex-paper/i],['texMesh',/tex-mesh/i],['texGG',/tex-gradient-grain/i]];
 const SLOT_L={logoLight:'لوجو فاتح',logoDark:'لوجو داكن',logoPrimary:'لوجو على الأساسي',logoMono:'لوجو أبيض وأسود',icon:'الأيقونة',pattern:'الباترن',card:'الكارت',letter:'الورق الرسمي',post:'بوست',story:'ستوري',avatar:'صورة بروفايل',cover:'غلاف فيسبوك'};
 const prio=n=>/art-?director|brand/i.test(n)?2:1;
 function parseSvgStr(s){
@@ -948,7 +975,7 @@ function renderPresMatch(){
  el.innerHTML=all.map(e=>`<div>${e.slot?(act[e.slot]===e?'✓':'•'):'⚠'} ${esc(e.name)} ← ${e.slot?SLOT_L[e.slot]+(act[e.slot]===e?'':' (متجاهَل، في ملف تاني أنسب)'):'مش متعرّف عليه، هيتجاهل'}</div>`).join('')+`<div class="hint">اللي مش مرفوع منه بيتولّد تلقائي بالألوان والإعدادات الحالية.</div>`;
 }
 let ASSET={};
-const GENP={logoLight:()=>gLogo('light'),logoDark:()=>gLogo('dark'),logoPrimary:()=>gLogo('primary'),logoMono:()=>gLogo('mono'),icon:gIcon,pattern:gPattern,card:dirCard,letter:gLetter,post:dirPost,story:dirStory,avatar:()=>gAvatar('brand'),cover:gFB,post2:gPost1,post3:gPost3,post4:gPost2,post5:gPost4,story2:gStory2,avatarL:()=>gAvatar('light'),carousel:gCarousel,li:gLI,tw:gTW,yt:gYT};
+const GENP={patDots:gPatDots,patLines:gPatLines,patGeo:gPatGeo,patWaves:gPatWaves,patCross:gPatCross,texGrain:gTexGrain,texPaper:gTexPaper,texMesh:gTexMesh,texGG:gTexGradGrain,logoLight:()=>gLogo('light'),logoDark:()=>gLogo('dark'),logoPrimary:()=>gLogo('primary'),logoMono:()=>gLogo('mono'),icon:gIcon,pattern:gPattern,card:dirCard,letter:gLetter,post:dirPost,story:dirStory,avatar:()=>gAvatar('brand'),cover:gFB,post2:gPost1,post3:gPost3,post4:gPost2,post5:gPost4,story2:gStory2,avatarL:()=>gAvatar('light'),carousel:gCarousel,li:gLI,tw:gTW,yt:gYT};
 function asset(k){
  if(ASSET[k])return ASSET[k];
  const up=activeUploads()[k];
@@ -1043,8 +1070,15 @@ function buildDeck(){
  });
  b7+=PT(RXX,140,'الألوان',{size:84,weight:800,fill:on(P.primary)})+R(RXX-170,168,170,8,P.accent);
  slide('palette','لوحة الألوان',BR,b7,{nofoot:1});
+ // 7b patterns & textures
+ let bp=hdr('٠٦','الباترنز والتكستشر',LI);
+ bp+=PT(RXX,285,'باترنز (تتكرر بدون فواصل)',{size:26,fill:P.dark,op:.6});
+ [['patDots'],['patLines'],['patGeo'],['patWaves'],['patCross'],['pattern']].forEach(([a],i)=>{const s=300,x=RXX-s-(i%3)*(s+24),y=305+Math.floor(i/3)*(s+24);bp+=shadow(x,y,s,s,22,{op:.15,dy:8})+emb(asset(a),x,y,s,s,{slice:1,rx:22})});
+ bp+=PT(MG+664,285,'تكستشر',{size:26,fill:P.dark,op:.6});
+ [['texGrain'],['texPaper'],['texMesh'],['texGG']].forEach(([a],i)=>{const s=320,x=MG+664-s-(i%2)*(s+24),y=305+Math.floor(i/2)*(s+24);bp+=shadow(x,y,s,s,22,{op:.15,dy:8})+emb(asset(a),x,y,s,s,{slice:1,rx:22})});
+ slide('patterns','الباترنز والتكستشر',LI,bp);
  // 8 typography
- let b8=hdr('٠٦','الخطوط',LI);
+ let b8=hdr('٠٧','الخطوط',LI);
  b8+=PT(RXX,430,'أبجد هوز حطي كلمن',{size:110,weight:800,fill:P.primary})+PT(RXX,500,'خط العناوين: '+P.hf+' '+P.hw,{size:30,fill:P.dark,op:.65})+R(RXX,540,0,0,'none');
  b8+=PL(RXX,610,'الخط الأساسي للنصوص بيتقري بسهولة على الشاشات الصغيرة والمطبوعات، وبيدّي الهوية صوت ثابت ومتناسق.',44,{size:36,fill:P.dark},58)+PT(RXX,800,'خط النصوص: '+P.bf+' '+P.bw,{size:28,fill:P.dark,op:.65});
  b8+=PT(MG+230,600,'Aa',{size:300,weight:800,fill:P.secondary,anchor:'middle'});
@@ -1052,7 +1086,7 @@ function buildDeck(){
  slide('type','الخطوط',LI,b8);
  // 9 stationery
  const NB=mix(LI,'#8a8478',.3);
- let b9=hdr('٠٧','المطبوعات',NB);
+ let b9=hdr('٠٨','المطبوعات',NB);
  const lt=asset('letter'),lh=780,lw=Math.round(lh*lt.w/lt.h);
  b9+=`<g transform="rotate(-4 ${MG+lw/2+40} 640)">`+shadow(MG+40,250,lw,lh,6,{op:.35})+emb(lt,MG+40,250,lw,lh)+`</g>`;
  const cd=asset('card'),two=Math.abs(cd.w/cd.h-2300/700)<.05;
@@ -1071,24 +1105,24 @@ function buildDeck(){
   ks.forEach((q,i)=>{const cx=(2-(i%3))*109,cy=336+Math.floor(i/3)*109;s+=emb(asset(q),cx,cy,107,107,{slice:1})});
   return s;
  };
- let b10=hdr('٠٨','السوشيال ميديا',BR);
+ let b10=hdr('٠٩','السوشيال ميديا',BR);
  b10+=phone(RXX-PWd,py,PWd,PHt,prof())+phone(RXX-PWd*2-40,py,PWd,PHt,emb(asset('story'),0,0,326,696,{slice:1}))+phone(RXX-PWd*3-80,py,PWd,PHt,emb(asset('story2'),0,0,326,696,{slice:1}));
  b10+=PL(MG+450,420,'نفس الهوية بتمشي من البروفايل لحد الستوري، فالمتابع يعرف البراند من أول نظرة.',16,{size:30,fill:on(BR),anchor:'end'},46);
  slide('social-profile','البروفايل والستوري',BR,b10);
  // 11 feed
- let b11=hdr('٠٩','نظام المحتوى',LI);
+ let b11=hdr('١٠','نظام المحتوى',LI);
  b11+=shadow(MG,270,SW_-2*MG,400,22,{op:.15,dy:8})+emb(asset('carousel'),MG,270,SW_-2*MG,400,{rx:22});
  ['post','post2','post3','post4'].forEach((q,i)=>{const s=270,x=RXX-s-i*(s+(SW_-2*MG-4*s)/3);b11+=shadow(x,720,s,s,20,{op:.15,dy:8})+emb(asset(q),x,720,s,s,{slice:1,rx:20})});
  slide('feed','نظام المحتوى',LI,b11);
  // 12 banners
  const NB2=mix(DK,'#ffffff',.08);
  const win=(x,y,w,a,ratio,lbl,sl)=>{const h=Math.round(w*ratio);return shadow(x,y,w,h+38,14,{op:.45})+R(x,y,w,h+38,'#e9e9ec',{rx:14})+C(x+w-24,y+19,6,'#ff5f57')+C(x+w-44,y+19,6,'#febc2e')+C(x+w-64,y+19,6,'#28c840')+PT(x+24,y+25,lbl,{size:15,anchor:'start',fill:'#555'})+emb(asset(a),x,y+38,w,h,{slice:1})+'';};
- let b12=hdr('١٠','الأغلفة والبانرات',NB2);
+ let b12=hdr('١١','الأغلفة والبانرات',NB2);
  b12+=win(RXX-820,290,820,'cover',624/1640,'Facebook')+win(RXX-820,290+312+80,820,'li',396/1584,'LinkedIn');
  b12+=win(MG,290,820,'tw',500/1500,'X')+win(MG,290+273+80,820,'yt',.34,'YouTube');
  slide('banners','الأغلفة',NB2,b12);
  // 13 do / dont
- let b13=hdr('١١','استخدام الشعار',LI);
+ let b13=hdr('١٢','استخدام الشعار',LI);
  const cell=(i,ok,lbl,fn)=>{const w=300,x=RXX-w-i*(w+45),y=350,cx=x+w/2,cy=y+150;
   const bx={x:x+40,y:y+80,w:220,h:140};
   b13+=R(x,y,w,300,'#fff',{rx:24})+fn(bx,cx,cy,x,y,w)+C(x+40,y+36,22,ok?'#1e9e5a':'#d63a2f')+PT(x+40,y+44,ok?'✓':'✕',{size:26,weight:800,fill:'#fff',anchor:'middle'})+PT(x+w,y+350,lbl,{size:26,fill:P.dark,op:.8})};
@@ -1100,7 +1134,7 @@ function buildDeck(){
  b13+=R(MG,830,SW_-2*MG,110,mix(LI,'#000000',.05),{rx:24})+PL(RXX-40,890,'استخدم النسخ المعتمدة بس، وسيب مساحة الأمان حوالين الشعار، وما تغيّرش النسب أو الألوان أو الاتجاه.',120,{size:28,fill:P.dark},44);
  slide('dos-donts','استخدام الشعار',LI,b13);
  // 14 next steps
- let b14=C(180,960,300,P.primary,{op:.3})+hdr('١٢','الخطوات الجاية',DK);
+ let b14=C(180,960,300,P.primary,{op:.3})+hdr('١٣','الخطوات الجاية',DK);
  steps.forEach((s,i)=>{const w=400,x=RXX-w-i*(w+50),y=320;b14+=R(x,y,w,300,mix(DK,'#ffffff',.08),{rx:28})+C(x+w-60,y+60,36,P.secondary)+PT(x+w-60,y+74,arN(i+1),{size:38,weight:800,fill:on(P.secondary),anchor:'middle'})+PL(x+w-30,y+150,s,16,{size:34,fill:on(DK),weight:600},50)});
  b14+=PT(RXX,740,'اعتماد الاتجاه',{size:36,weight:800,fill:on(DK)});
  [['الاسم',0],['التاريخ',1],['التوقيع',2]].forEach(([t,i])=>{const w=480,x=RXX-w-i*(w+60);b14+=R(x,830,w,3,on(DK),{op:.5})+PT(x+w,880,t,{size:26,fill:on(DK),op:.7})});
