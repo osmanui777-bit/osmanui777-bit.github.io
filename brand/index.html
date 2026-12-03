@@ -345,8 +345,8 @@ function gLetter(){
 function gPost1(){
  const S=1080;let b=G('background',R(0,0,S,S,P.bgPost)+C(1000,120,360,P.secondary,{op:.9,id:'circle-1'})+C(80,1000,260,P.accent,{op:.9,id:'circle-2'})+C(1000,120,220,P.primary,{op:.35,id:'circle-3'}));
  b+=logo(L1,P.tLight,{x:S-80-260,y:70,w:260,h:130});
- b+=G('headline',lines(S-90,520,P.head,12,{size:104,weight:800,fill:P.tLight,id:'headline'},130));
- b+=G('sub',T(S-90,520+wrap(P.head,12).length*130+30,P.sub,{size:42,fill:on(P.bgPost),op:.9,id:'subtitle'}));
+ b+=G('headline',lines(S-90,Math.min(520,790-hl(P.head,12)*130*P.sty.hs),P.head,12,{size:104,weight:800,fill:P.tLight,id:'headline'},130));
+ b+=G('sub',T(S-90,Math.min(520,790-hl(P.head,12)*130*P.sty.hs)+hl(P.head,12)*130*P.sty.hs+30,P.sub,{size:42,fill:on(P.bgPost),op:.9,id:'subtitle'}));
  b+=G('cta',R(S-90-420,910,420,86,P.accent,{rx:pillRx(86),id:'pill'})+T(S-90-210,968,P.web||P.name,{size:34,weight:800,fill:on(P.accent),anchor:'middle',id:'cta-text'}));
  return svg(S,S,b,'Social post');
 }
@@ -354,7 +354,7 @@ function gPost2(){
  const S=1080;let b=G('background',R(0,0,S,S,P.bgQuote)+R(0,0,S,26,P.primary)+R(0,26,S,10,P.accent));
  b+=G('quote-mark',T(S-90,330,'”',{size:420,weight:800,fill:P.secondary,id:'mark'}));
  b+=G('quote',lines(S-90,520,P.quote,16,{size:86,weight:800,fill:P.dark,id:'quote-text'},116));
- const y=520+wrap(P.quote,16).length*116;
+ const y=520+hl(P.quote,16)*116*P.sty.hs;
  b+=G('author',R(S-90-120,y+10,120,8,P.primary,{id:'rule'})+T(S-90,y+80,P.author,{size:38,fill:P.primary,weight:600,id:'author'}));
  b+=logo(L1,null,{x:S/2-150,y:900,w:300,h:110});
  return svg(S,S,b,'Quote post');
@@ -364,7 +364,7 @@ function gStory(){
  let b=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.bgStory1}"/><stop offset="1" stop-color="${P.bgStory2}"/></linearGradient></defs>`+G('background',R(0,0,W,H,`url(#${gid})`)+C(900,1500,420,P.secondary,{op:.25,id:'circle-1'})+C(100,400,240,P.accent,{op:.18,id:'circle-2'}));
  b+=logo(L1,P.tLight,{x:W/2-190,y:230,w:380,h:170});
  b+=G('headline',lines(W/2,820,P.head,11,{size:118,weight:800,fill:P.tLight,anchor:'middle',id:'headline'},150));
- b+=G('sub',T(W/2,820+wrap(P.head,11).length*150+20,P.sub,{size:48,fill:P.tLight,anchor:'middle',op:.85,id:'subtitle'}));
+ b+=G('sub',T(W/2,820+hl(P.head,11)*150*P.sty.hs+20,P.sub,{size:48,fill:P.tLight,anchor:'middle',op:.85,id:'subtitle'}));
  b+=G('cta',R(W/2-260,1560,520,110,P.accent,{rx:pillRx(110),id:'button'})+T(W/2,1632,'اعرف أكتر',{size:46,weight:800,fill:on(P.accent),anchor:'middle',id:'cta-text'})+T(W/2,1740,P.web||'',{size:34,fill:P.tLight,anchor:'middle',op:.8,id:'handle'}));
  return svg(W,H,b,'Story');
 }
@@ -404,7 +404,7 @@ function gPost3(){
  const S=1080;let b=G('background',R(0,0,S,S,P.bgLight)+R(0,0,400,S,P.bgBrand,{id:'panel'})+C(200,900,230,P.secondary,{op:.6,id:'circle-1'})+C(330,520,70,P.accent,{id:'circle-2'}));
  b+=logo(L1,P.tLight,{x:50,y:60,w:300,h:140});
  b+=G('headline',lines(S-70,360,P.head,10,{size:96,weight:800,fill:P.tDark,id:'headline'},124));
- const y=360+wrap(P.head,10).length*124;
+ const y=360+hl(P.head,10)*124*P.sty.hs;
  b+=G('sub',R(S-70-110,y-40,110,8,P.secondary,{id:'rule'})+lines(S-70,y+30,P.sub,20,{size:40,fill:P.tAccent,weight:600,id:'subtitle'},56));
  b+=G('cta',R(S-70-440,930,440,84,P.bgBrand,{rx:pillRx(84),id:'pill'})+T(S-70-220,987,P.web||P.name,{size:32,weight:800,fill:on(P.bgBrand),anchor:'middle',id:'cta-text'}));
  return svg(S,S,b,'Social post split');
@@ -414,12 +414,13 @@ function gStory2(){
  let b=G('background',R(0,0,W,H,P.bgBrand)+C(980,260,380,P.secondary,{op:.35,id:'circle-1'})+C(60,1700,300,P.accent,{op:.25,id:'circle-2'}));
  b+=G('quote-mark',T(W-90,520,'”',{size:520,weight:800,fill:P.accent,id:'mark'}));
  b+=G('quote',lines(W-90,800,P.quote,12,{size:100,weight:800,fill:P.tLight,id:'quote-text'},138));
- const y=800+wrap(P.quote,12).length*138;
+ const y=800+hl(P.quote,12)*138*P.sty.hs;
  b+=G('author',R(W-90-130,y+10,130,8,P.accent,{id:'rule'})+T(W-90,y+90,P.author,{size:44,fill:on(P.bgBrand),op:.85,weight:600,id:'author'}));
  b+=logo(L1,P.tLight,{x:W/2-190,y:1570,w:380,h:170});
  return svg(W,H,b,'Story quote');
 }
 
+const hl=(txt,n)=>wrap(txt,Math.max(6,Math.round(n/P.sty.hs))).length;
 // ---------- social set
 const guideBox=(r)=>P.guides?`<g id="safe-zone-guide" fill="none" stroke="#ff2d55" stroke-width="4" stroke-dasharray="14 10"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/></g>`:'';
 function banner(W,H,safe,title,tw){
@@ -471,7 +472,7 @@ function gCarousel(){
   if(cover||end)s+=C(x+W*0.9,H*0.1,340,P.secondary,{op:.7,id:'circle-1'})+C(x+80,H*0.95,230,P.accent,{op:.85,id:'circle-2'});
   else s+=R(x,0,W,18,P.bgBrand,{id:'top-bar'})+R(x,18,W,6,P.accent,{id:'top-bar-2'});
   s+=logo(L1,cover||end?P.tLight:null,{x:x+W-80-200,y:70,w:200,h:90});
-  if(cover){s+=lines(x+W-90,620,P.head,11,{size:110,weight:800,fill:P.tLight,id:'headline'},140)+T(x+W-90,620+wrap(P.head,11).length*140+30,P.sub,{size:44,fill:fg,op:.9,id:'subtitle'})+T(x+90,H-150,'→ اسحب',{size:36,fill:fg,anchor:'start',weight:600,id:'swipe'})}
+  if(cover){s+=lines(x+W-90,620,P.head,11,{size:110,weight:800,fill:P.tLight,id:'headline'},140)+T(x+W-90,620+hl(P.head,11)*140*P.sty.hs+30,P.sub,{size:44,fill:fg,op:.9,id:'subtitle'})+T(x+90,H-150,'→ اسحب',{size:36,fill:fg,anchor:'start',weight:600,id:'swipe'})}
   else if(end){s+=T(x+W/2,640,'تابعنا',{size:120,weight:800,fill:P.tLight,anchor:'middle',id:'cta'})+T(x+W/2,740,P.web||P.name,{size:46,fill:fg,anchor:'middle',op:.9,id:'handle'})+R(x+W/2-200,820,400,90,P.accent,{rx:pillRx(90),id:'button'})+T(x+W/2,882,'اعمل Follow',{size:42,weight:800,fill:on(P.accent),anchor:'middle',id:'button-text'})}
   else{const n=i-1;s+=T(x+W-90,520,nums[n],{size:380,weight:800,fill:P.secondary,id:'number',op:.9})+T(x+W-90,700,pts[n],{size:84,weight:800,fill:P.tDark,id:'title'})+R(x+W-90-120,740,120,8,P.bgBrand,{id:'rule'})+[0,1,2,3].map(k=>R(x+90+(k===3?420:0),810+k*54,W-180-(k===3?420:0),12,P.tDark,{op:.12,id:'line'})).join('')}
   s+=`</g>`+(cover||end?'':'')+dots(x,i);
@@ -493,7 +494,7 @@ function gPost4(){
  b+=G('frame',R(60,60,S-120,S-120,'none',{stroke:dark?P.accent:P.tDark,sw:2,id:'frame'}).replace('fill="none"','fill="none" stroke-opacity="0.5"'));
  b+=logo(L1,dark?P.tLight:null,{x:S/2-130,y:130,w:260,h:110});
  b+=G('headline',lines(S/2,520,P.head,14,{size:100,weight:800,fill:fg,anchor:'middle',id:'headline'},132));
- const y=520+wrap(P.head,14).length*132;
+ const y=520+hl(P.head,14)*132*P.sty.hs;
  b+=G('sub',R(S/2-60,y-30,120,5,P.accent,{id:'rule'})+T(S/2,y+50,P.sub,{size:38,fill:dark?P.accent:P.tAccent,anchor:'middle',weight:600,id:'subtitle'})+T(S/2,S-110,P.web||P.name,{size:28,fill:fg,anchor:'middle',op:.6,id:'handle'}));
  return svg(S,S,b,'Social post minimal');
 }
@@ -674,7 +675,7 @@ function renderSug(){
  const o=$('sugout');if(!SUG){o.hidden=true;return}
  const n=SUG.cur;o.hidden=false;
  const chips=SUG.all.map(x=>`<span class="chip${x.id===n.id?' on':''}" data-id="${x.id}">${x.l}</span>`).join('');
- const keys=[...new Set([...CORE,...n.more,...(n.id==='food'||n.id==='beauty'||n.id==='fitness'||n.id==='ecommerce'||n.id==='kids'||n.id==='events'||n.id==='fashion'?SOC:['social-avatar-brand','social-avatar-light','social-post-announcement','social-story'])])];
+ const keys=[...new Set([...CORE,'social-post-art-director','social-story-art-director','print-business-card-art-director',...n.more,...(n.id==='food'||n.id==='beauty'||n.id==='fitness'||n.id==='ecommerce'||n.id==='kids'||n.id==='events'||n.id==='fashion'?SOC:['social-avatar-brand','social-avatar-light','social-post-announcement','social-story'])])];
  SUG.keys=keys;
  const names=keys.map(k=>{const f=FILES.find(f=>f[0]===k);return f?f[1]:null}).filter(Boolean);
  o.innerHTML=`<div class="sug"><h3>المجال المتوقع: ${n.l}</h3><div class="chips">${chips}</div>
