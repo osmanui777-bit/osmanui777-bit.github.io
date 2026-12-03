@@ -143,7 +143,14 @@ textarea{width:100%;padding:10px;border:1px solid #d6d2ca;border-radius:10px;fon
 </div>
 
 <div id="out" hidden>
-<div class="top"><button class="sec" id="zipbtn">تحميل الكل (ZIP)</button><span id="zipmsg" class="hint"></span></div>
+<div class="card"><h2>التصدير</h2>
+<div class="top"><button class="sec" id="zipbtn">ZIP: ملفات SVG منفصلة</button><button class="sec" id="combbtn">SVG واحد مجمّع (كل التصاميم على لوحة واحدة)</button><button class="sec" id="pdfbtn">PDF متعدد الصفحات (من نافذة الطباعة)</button><span id="zipmsg" class="hint"></span></div>
+<div class="hint">مهم: دي ملفات SVG وPDF بيفتحها الإليستريتور، مش ملف Illustrator أصلي (.ai). تقدر بعد ما تفتحها تحفظها .ai من جوه الإليستريتور.</div>
+<ul class="notes" style="font-size:13px;margin:8px 0 0">
+<li><b>SVG المجمّع:</b> كل تصميم مجموعة (group) باسمها على لوحة (canvas) واحدة. بيتفتح كلوح واحد مش كـ artboards منفصلة، ولو عايز artboards حدد المجموعات وعمل تحويل لـ artboards من الإليستريتور.</li>
+<li><b>PDF:</b> في نافذة الطباعة اختار "Save as PDF"، الهوامش None، وفعّل Background graphics. كل تصميم صفحة بمقاسه (1px = 1pt). الإليستريتور بيفتح صفحة واحدة في كل مرة (بتختارها من نافذة الاستيراد).</li>
+<li>النصوص في الـPDF بتتخزن بخطوط مضمّنة من المتصفح (subset)، والإليستريتور ممكن يطلب الخط الأصلي أو يستبدله. ولو عايز تأمين تام حوّل النصوص لـ outlines بعد الفتح.</li>
+</ul></div>
 <div class="res" id="res"></div>
 <div class="card notes" style="margin-top:20px">
 <h2>ملاحظات صريحة</h2>
@@ -779,6 +786,39 @@ $('princ').innerHTML=DESIGN_PRINCIPLES.map(([a,b])=>`<div class="pc"><b>${a}</b>
 DIRSEL.onchange=()=>{if(!$('out').hidden)generate()};
 
 let OUT=[];
+// ---- combined exports
+function parseOut(o){
+ const m=o.svg.match(/<svg[^>]*viewBox="0 0 ([\d.]+) ([\d.]+)"[^>]*>([\s\S]*)<\/svg>\s*$/);
+ return{name:o.name.replace(/\.svg$/,''),label:o.label,w:parseFloat(m[1]),h:parseFloat(m[2]),body:m[3].replace(/<title>[\s\S]*?<\/title>/,'')};
+}
+function combinedSvg(){
+ const items=OUT.map(parseOut),MAXW=9000,GAP=180,LAB=130;
+ let x=0,y=0,rowH=0,maxX=0,out='',i=0;
+ items.forEach(d=>{
+  if(x>0&&x+d.w>MAXW){x=0;y+=rowH+GAP+LAB;rowH=0}
+  const cid='cc'+(++i);
+  out+=`<g id="${d.name}"><text id="label" x="${x}" y="${y+LAB-40}" font-family="${esc(FB())}" font-size="56" fill="#444444" xml:lang="ar">${esc(d.label)}</text><clipPath id="${cid}"><rect x="0" y="0" width="${d.w}" height="${d.h}"/></clipPath><g id="artboard-content" transform="translate(${x} ${y+LAB})" ><g clip-path="url(#${cid})">${d.body}</g></g></g>`;
+  maxX=Math.max(maxX,x+d.w);x+=d.w+GAP;rowH=Math.max(rowH,d.h);
+ });
+ const W=maxX,H=y+LAB+rowH;
+ return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" direction="ltr" font-family="${esc(FB())}"><title>${esc(P.name)} brand kit</title><rect id="canvas-bg" width="${W}" height="${H}" fill="#e9e6df"/>${out}</svg>`;
+}
+function printPdf(){
+ const items=OUT.map(parseOut),K=4/3;
+ const root=document.createElement('div');root.id='printroot';
+ let css='@media screen{#printroot{display:none}}@media print{body>*:not(#printroot){display:none!important}#printroot{display:block}html,body{margin:0;background:#fff}.pp{break-after:page;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pp svg{display:block}}';
+ items.forEach((d,i)=>{
+  const W=Math.round(d.w*K),H=Math.round(d.h*K);
+  css+=`@page p${i}{size:${W}px ${H}px;margin:0}.pp${i}{page:p${i};width:${W}px;height:${H}px}`;
+  const o=OUT.find(x=>x.name===d.name+'.svg');
+  const sv=o.svg.replace(/^<\?xml[^>]*>\n/,'').replace(/<svg ([^>]*?)width="[^"]*" height="[^"]*"/,`<svg $1width="${W}" height="${H}"`);
+  const div=document.createElement('div');div.className='pp pp'+i;div.innerHTML=sv;root.appendChild(div);
+ });
+ const st=document.createElement('style');st.id='printcss';st.textContent=css;
+ document.head.appendChild(st);document.body.appendChild(root);
+ setTimeout(()=>{window.print();setTimeout(()=>{root.remove();st.remove()},1500)},300);
+}
+function cleanupPrint(){}
 function readP(){
  P={name:$('name').value.trim()||'براندي',tag:$('tag').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim(),web:$('web').value.trim(),addr:$('addr').value.trim(),head:$('head').value.trim()||'عنوان البوست',sub:$('sub').value.trim(),quote:$('quote').value.trim()||'اقتباس',author:$('author').value.trim(),hf:$('hf').value.trim()||'Cairo',bf:$('bf').value.trim()||'Cairo',hw:$('hw').value,bw:$('bw').value,embed:$('embed').checked,guides:$('guides').checked,mode:document.querySelector('input[name=mode]:checked').value};
  ROLES.forEach(([k,l,d])=>{P[k]=normHex($('t_'+k).value)||d});
@@ -817,6 +857,8 @@ $('zipbtn').onclick=()=>{readP();const enc=new TextEncoder();const files=OUT.map
  const pal='Brand colors\n'+ROLES.map(([k,l])=>`${k}: ${P[k]}`).join('\n')+'\nheading font: '+P.hf+' '+P.hw+'\nbody font: '+P.bf+' '+P.bw+'\n'+EXTRA.map(e=>e.k+': '+P[e.k]).join('\n')+'\n';files.push({name:'brand-kit/colors.txt',data:enc.encode(pal)});
  if($('zipfonts').checked)FONTS.forEach(f=>files.push({name:'brand-kit/fonts/'+f.file.name,data:new Uint8Array(f.buf)}));
  dl('brand-kit.zip',makeZip(files));$('zipmsg').textContent='تم تجهيز الملف.'};
+$('combbtn').onclick=()=>{if(!OUT.length)return;readP();dl('brand-kit-combined.svg',new Blob([combinedSvg()],{type:'image/svg+xml'}))};
+$('pdfbtn').onclick=()=>{if(!OUT.length)return;printPdf()};
 $('go').onclick=generate;
 </script>
 </body>
