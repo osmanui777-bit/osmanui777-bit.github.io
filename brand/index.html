@@ -37,6 +37,12 @@ button.sm{padding:7px 14px;font-size:14px}
 select{padding:10px;border:1px solid #d6d2ca;border-radius:10px;font:inherit;background:#fff}
 .frow{display:grid;grid-template-columns:1.3fr 1.3fr 130px auto;gap:8px;align-items:center;margin-bottom:6px;font-size:13px}
 .sech{grid-column:1/-1;font-size:20px;font-weight:800;margin:14px 0 0}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mode{display:block;border:2px solid #d6d2ca;border-radius:14px;padding:12px;cursor:pointer;font-weight:400}.mode:has(input:checked){border-color:#6a2cff;background:#f3eeff}.mode b{display:block;font-size:16px}.mode span{font-size:12px;opacity:.7}.mode input{float:left}
+@media(max-width:760px){.modes{grid-template-columns:1fr}}
+textarea{width:100%;padding:10px;border:1px solid #d6d2ca;border-radius:10px;font:inherit;background:#fff;resize:vertical}
+.sug{background:#f3eeff;border-radius:14px;padding:14px;margin-top:12px}.sug h3{margin:0 0 8px;font-size:16px}.sug p{margin:4px 0;font-size:14px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chip{border:1px solid #6a2cff;color:#6a2cff;border-radius:99px;padding:3px 12px;font-size:13px;cursor:pointer;background:#fff}.chip.on{background:#6a2cff;color:#fff}.pal{display:flex;gap:6px;margin:8px 0}.pal i{display:block;width:44px;height:44px;border-radius:10px;border:1px solid rgba(0,0,0,.12)}
+.tplg{font-weight:800;margin:10px 0 4px}.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 12px}.tpls label{font-weight:400;font-size:14px;margin:0}
+.pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:10px}.pc{background:#faf8f5;border-radius:10px;padding:10px}.pc b{font-size:14px}.pc p{margin:4px 0 0;font-size:13px;opacity:.85}
 .hint{font-size:12px;opacity:.65;margin-top:4px}
 .top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 </style>
@@ -47,6 +53,29 @@ select{padding:10px;border:1px solid #d6d2ca;border-radius:10px;font:inherit;bac
 <p>ارفع اللوجو، اختار ألوانك، واطلع هوية كاملة بملفات SVG تفتحها وتعدل عليها في الإليستريتور.</p>
 </header>
 <main>
+<div class="card" id="briefcard">
+<h2>بريف العميل (اختياري)</h2>
+<label>اكتب مين العميل، بيشتغل في إيه، وجمهوره مين</label>
+<textarea id="brief" rows="3" placeholder="مثال: مطعم مشويات في الرياض، بيستهدف العائلات والشباب، عايزين هوية دافية وحديثة"></textarea>
+<div class="top" style="margin-top:10px"><button id="suggest" type="button">اقترح لي</button></div>
+<div id="sugout" hidden></div>
+<div class="hint">الاقتراحات دي مبنية على قواعد وكلمات مفتاحية (عربي وإنجليزي)، مش ذكاء اصطناعي. اعتبرها نقطة بداية، وعدّل عليها زي ما تحب.</div>
+</div>
+<div class="card" id="dircard">
+<h2>اتجاه التصميم (مدير الفن)</h2>
+<div class="col"><select id="dirsel" style="flex:0 0 260px"></select></div>
+<div id="dirnotes"><div class="hint">اكتب بريف واضغط "اقترح لي" أو اختار اتجاه بإيدك. التفسير بيظهر بعد التوليد.</div></div>
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:800">دليل المصمم: المبادئ اللي بنبني عليها</summary><div class="pcs" id="princ"></div></details>
+</div>
+<div class="card">
+<h2>نوع الهوية</h2>
+<div class="modes">
+<label class="mode"><input type="radio" name="mode" value="print"><b>هوية مطبوعات</b><span>كروت، ورق رسمي، باترن، دليل الهوية</span></label>
+<label class="mode"><input type="radio" name="mode" value="social"><b>هوية سوشيال ميديا</b><span>صور بروفايل، أغلفة كل منصة، بوستات، ستوري، كاروسيل، هايلايت</span></label>
+<label class="mode"><input type="radio" name="mode" value="both" checked><b>الاتنين</b><span>كل الملفات</span></label>
+</div>
+<label style="font-weight:400;margin-top:10px"><input type="checkbox" id="guides"> أظهر خطوط المنطقة الآمنة في أغلفة السوشيال (للمراجعة، شيلها قبل النشر)</label>
+</div>
 <div class="card">
 <h2>١) اللوجو</h2>
 <div class="grid2">
@@ -78,8 +107,9 @@ select{padding:10px;border:1px solid #d6d2ca;border-radius:10px;font:inherit;bac
 <div><label>خط النصوص (اسم العيلة)</label><div class="col"><input type="text" id="bf" value="Thmanyah Serif Display" dir="ltr" list="fams" style="text-align:right"><select id="bw"></select></div></div>
 </div>
 <datalist id="fams"></datalist>
-<div style="margin-top:10px"><label style="font-weight:400"><input type="checkbox" id="embed"> ضمّن الخطوط جوه ملفات الـSVG (الملفات هتكبر، المتصفح بيعرضها بالخط، الإليستريتور محتاج الخط منزّل)</label>
-<label style="font-weight:400"><input type="checkbox" id="zipfonts" checked> ضمّ ملفات الخطوط في الـZIP</label></div>
+<div style="margin-top:10px"><label style="font-weight:400"><input type="checkbox" id="embed"> ضمّن الخطوط جوه ملفات الـSVG (إعادة توزيع للخط، محتاجة ترخيص. الملفات هتكبر، والإليستريتور لسه محتاج الخط منزّل)</label>
+<label style="font-weight:400"><input type="checkbox" id="zipfonts"> ضمّ ملفات الخطوط في الـZIP (متقفّل افتراضياً)</label>
+<div class="hint" style="color:#b3261e">تنبيه: تضمين ملف خط في ZIP أو داخل SVG معناه إعادة توزيعه، وده محتاج ترخيص يسمح بكده. اتأكد من ترخيص الخط قبل ما تفعّل الخيار ده أو تشارك الملفات.</div></div>
 <div class="hint">الإليستريتور بيقرأ اسم الخط والوزن، فلازم الخط يكون منزّل على جهازك بنفس الاسم. لو الاسم مش متطابق غيّره هنا.</div>
 </div>
 
@@ -91,11 +121,16 @@ select{padding:10px;border:1px solid #d6d2ca;border-radius:10px;font:inherit;bac
 </div>
 
 <div class="card">
+<h2>٦) القوالب اللي هتتولّد</h2>
+<div class="hint" style="margin:0 0 8px">بتتعلّم تلقائي حسب نوع الهوية أو اقتراح البريف. عدّل بإيدك زي ما تحب.</div>
+<div id="tpls"></div>
+</div>
+<div class="card">
 <h2>٥) البيانات والنصوص</h2>
 <div class="grid2">
 <div><label>اسم البراند</label><input type="text" id="name" value="نخبة"></div>
 <div><label>الشعار اللفظي (Tagline)</label><input type="text" id="tag" value="جودة تصنع الفرق"></div>
-<div><label>رقم الموبايل</label><input type="text" id="phone" value="+20 112 758 4291" dir="ltr" style="text-align:right"></div>
+<div><label>رقم الموبايل</label><input type="text" id="phone" value="" placeholder="+20 1XX XXX XXXX" dir="ltr" style="text-align:right"></div>
 <div><label>الإيميل</label><input type="text" id="email" value="hello@nokhba.com" dir="ltr" style="text-align:right"></div>
 <div><label>الموقع / الهاندل</label><input type="text" id="web" value="www.nokhba.com" dir="ltr" style="text-align:right"></div>
 <div><label>العنوان</label><input type="text" id="addr" value="القاهرة، مصر"></div>
@@ -138,7 +173,7 @@ const toHex=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16)
 const lum=h=>{const[r,g,b]=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
 const mix=(a,b,t)=>{const x=rgb(a),y=rgb(b);return toHex(x.map((v,i)=>v*(1-t)+y[i]*t))};
 const cmyk=h=>{const[r,g,b]=rgb(h).map(v=>v/255);const k=1-Math.max(r,g,b);if(k>=1)return[0,0,0,100];return[(1-r-k)/(1-k),(1-g-k)/(1-k),(1-b-k)/(1-k),k].map(v=>Math.round(v*100))};
-let P={},L1=null,L2=null,UID=0;
+let P={sty:{id:'bold',pill:'full',iconRx:220,deco:'circles',hs:1,texture:'none',post:'announce',card:'A'}},L1=null,L2=null,UID=0;
 const uid=()=>'u'+(++UID)+'_';
 
 // ---- logo loading
@@ -205,16 +240,30 @@ const FB=()=>`'${P.bf}', Cairo, 'Noto Sans Arabic', Tahoma, sans-serif`;
 const FH=()=>`'${P.hf}', Cairo, 'Noto Sans Arabic', Tahoma, sans-serif`;
 const FF=FB;
 function T(x,y,txt,o={}){
+ if((o.size||32)>=70&&(o.weight||400)>=600)o={...o,size:Math.round(o.size*P.sty.hs)};
  return `<text id="${o.id||'text'}" x="${x}" y="${y}" font-family="${esc((o.weight||400)>=600?FH():FB())}" font-size="${o.size||32}" font-weight="${(o.weight||400)>=600?P.hw:P.bw}" fill="${o.fill||P.tDark}" text-anchor="${o.anchor||'end'}"${o.op?` fill-opacity="${o.op}"`:''} xml:lang="ar">${esc(/[\u0600-\u06FF]/.test(txt)?'\u200F'+txt+'\u200F':txt)}</text>`;
 }
 function wrap(txt,n){const w=String(txt).split(/\s+/),out=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>n&&c){out.push(c);c=x}else c=(c+' '+x).trim()});if(c)out.push(c);return out}
-function lines(x,y,txt,n,o,lh){return wrap(txt,n).map((l,i)=>T(x,y+i*lh,l,o)).join('')}
+function lines(x,y,txt,n,o,lh){const big=(o.size||32)>=70;const hs=big?P.sty.hs:1;return wrap(txt,Math.max(6,Math.round(n/hs))).map((l,i)=>T(x,y+i*lh*hs,l,o)).join('')}
 function R(x,y,w,h,fill,o={}){return `<rect${o.id?` id="${o.id}"`:''} x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${o.rx?` rx="${o.rx}"`:''}${o.op?` fill-opacity="${o.op}"`:''}${o.stroke?` stroke="${o.stroke}" stroke-width="${o.sw||2}"${o.dash?` stroke-dasharray="${o.dash}"`:''}`:''}/>`}
 function C(cx,cy,r,fill,o={}){return `<circle${o.id?` id="${o.id}"`:''} cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${o.op?` fill-opacity="${o.op}"`:''}/>`}
 const G=(id,b)=>`<g id="${id}">${b}</g>`;
-const on=bg=>lum(bg)>.45?P.tDark:P.tLight;
+const ratio=(a,b)=>{const x=lum(a)+.05,y=lum(b)+.05;return Math.max(x,y)/Math.min(x,y)};
+const on=bg=>ratio(P.tDark,bg)>=ratio(P.tLight,bg)?P.tDark:P.tLight;
+const pillRx=hh=>P.sty.pill==='full'?hh/2:P.sty.pill==='soft'?hh*0.22:0;
 const onL=on;
+function styleBody(body,title,w,h){
+ const s=P.sty;
+ if(s.deco==='none')body=body.replace(/<circle id="(circle|shape)[^>]*\/>/g,'');
+ else if(s.deco==='lines')body=body.replace(/<circle id="(circle|shape)([^"]*)" cx="([^"]*)" cy="([^"]*)" r="([^"]*)" fill="([^"]*)"(?: fill-opacity="([^"]*)")?\/>/g,(m,a,b,cx,cy,r,f,op)=>`<circle id="${a}${b}" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${f}" stroke-width="3" stroke-opacity="${Math.min(1,(op||1)*0.9)}"/>`);
+ if(s.texture==='dots'&&/post|story|thumbnail|banner|header|cover|pattern/i.test(title)&&w>=1000){
+  const pid='dt'+(++UID);
+  body=body.replace(/(<g id="background">[\s\S]*?<\/g>)/,`$1<g id="texture"><defs><pattern id="${pid}" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#000000" fill-opacity="0.09"/></pattern></defs><rect width="${w}" height="${h}" fill="url(#${pid})"/></g>`);
+ }
+ return body;
+}
 function svg(w,h,body,title,mm){
+ body=styleBody(body,title,w,h);
  const size=mm?`width="${mm[0]}mm" height="${mm[1]}mm"`:`width="${w}" height="${h}"`;
  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ${size} viewBox="0 0 ${w} ${h}" direction="ltr" font-family="${esc(FB())}">${fontDefs()}<title>${esc(title)}</title>${body}</svg>`;
 }
@@ -249,7 +298,7 @@ function gLogo(kind){
  return svg(W,H,b,'Logo '+kind);
 }
 function gIcon(){
- const S=1000;let b=G('background',R(0,0,S,S,P.bgBrand,{rx:220}))+logo(MARK(),P.tLight,{x:200,y:200,w:600,h:600});
+ const S=1000;let b=G('background',R(0,0,S,S,P.bgBrand,{rx:P.sty.iconRx}))+logo(MARK(),P.tLight,{x:200,y:200,w:600,h:600});
  return svg(S,S,b,'Icon');
 }
 function gPattern(){
@@ -298,7 +347,7 @@ function gPost1(){
  b+=logo(L1,P.tLight,{x:S-80-260,y:70,w:260,h:130});
  b+=G('headline',lines(S-90,520,P.head,12,{size:104,weight:800,fill:P.tLight,id:'headline'},130));
  b+=G('sub',T(S-90,520+wrap(P.head,12).length*130+30,P.sub,{size:42,fill:on(P.bgPost),op:.9,id:'subtitle'}));
- b+=G('cta',R(S-90-420,910,420,86,P.accent,{rx:43,id:'pill'})+T(S-90-210,968,P.web||P.name,{size:34,weight:800,fill:on(P.accent),anchor:'middle',id:'cta-text'}));
+ b+=G('cta',R(S-90-420,910,420,86,P.accent,{rx:pillRx(86),id:'pill'})+T(S-90-210,968,P.web||P.name,{size:34,weight:800,fill:on(P.accent),anchor:'middle',id:'cta-text'}));
  return svg(S,S,b,'Social post');
 }
 function gPost2(){
@@ -316,7 +365,7 @@ function gStory(){
  b+=logo(L1,P.tLight,{x:W/2-190,y:230,w:380,h:170});
  b+=G('headline',lines(W/2,820,P.head,11,{size:118,weight:800,fill:P.tLight,anchor:'middle',id:'headline'},150));
  b+=G('sub',T(W/2,820+wrap(P.head,11).length*150+20,P.sub,{size:48,fill:P.tLight,anchor:'middle',op:.85,id:'subtitle'}));
- b+=G('cta',R(W/2-260,1560,520,110,P.accent,{rx:55,id:'button'})+T(W/2,1632,'اعرف أكتر',{size:46,weight:800,fill:on(P.accent),anchor:'middle',id:'cta-text'})+T(W/2,1740,P.web||'',{size:34,fill:P.tLight,anchor:'middle',op:.8,id:'handle'}));
+ b+=G('cta',R(W/2-260,1560,520,110,P.accent,{rx:pillRx(110),id:'button'})+T(W/2,1632,'اعرف أكتر',{size:46,weight:800,fill:on(P.accent),anchor:'middle',id:'cta-text'})+T(W/2,1740,P.web||'',{size:34,fill:P.tLight,anchor:'middle',op:.8,id:'handle'}));
  return svg(W,H,b,'Story');
 }
 function gGuide(){
@@ -357,7 +406,7 @@ function gPost3(){
  b+=G('headline',lines(S-70,360,P.head,10,{size:96,weight:800,fill:P.tDark,id:'headline'},124));
  const y=360+wrap(P.head,10).length*124;
  b+=G('sub',R(S-70-110,y-40,110,8,P.secondary,{id:'rule'})+lines(S-70,y+30,P.sub,20,{size:40,fill:P.tAccent,weight:600,id:'subtitle'},56));
- b+=G('cta',R(S-70-440,930,440,84,P.bgBrand,{rx:42,id:'pill'})+T(S-70-220,987,P.web||P.name,{size:32,weight:800,fill:on(P.bgBrand),anchor:'middle',id:'cta-text'}));
+ b+=G('cta',R(S-70-440,930,440,84,P.bgBrand,{rx:pillRx(84),id:'pill'})+T(S-70-220,987,P.web||P.name,{size:32,weight:800,fill:on(P.bgBrand),anchor:'middle',id:'cta-text'}));
  return svg(S,S,b,'Social post split');
 }
 function gStory2(){
@@ -371,23 +420,118 @@ function gStory2(){
  return svg(W,H,b,'Story quote');
 }
 
+// ---------- social set
+const guideBox=(r)=>P.guides?`<g id="safe-zone-guide" fill="none" stroke="#ff2d55" stroke-width="4" stroke-dasharray="14 10"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/></g>`:'';
+function banner(W,H,safe,title,tw){
+ // tw: max chars per tagline line
+ let b=G('background',R(0,0,W,H,P.bgBrand)+C(W*0.08,H*1.0,H*0.8,P.secondary,{op:.35,id:'circle-1'})+C(W*0.93,H*0.05,H*0.55,P.accent,{op:.3,id:'circle-2'})+C(W*0.62,H*0.95,H*0.35,P.bgDark,{op:.25,id:'circle-3'}));
+ const lb={x:safe.x+safe.w*0.618,y:safe.y,w:safe.w*0.382,h:safe.h};
+ b+=logo(L1,P.tLight,{x:lb.x,y:lb.y+lb.h*0.1,w:lb.w,h:lb.h*0.8});
+ const fs=Math.max(24,Math.round(safe.h*0.16)),tx=safe.x+safe.w*0.58;
+ b+=G('tagline',lines(tx,safe.y+safe.h*0.42,P.tag||P.name,tw,{size:fs,weight:800,fill:P.tLight,id:'tagline'},fs*1.3));
+ if(P.web)b+=G('handle',R(tx-safe.w*0.3,safe.y+safe.h*0.86-fs*0.55,safe.w*0.3,Math.max(6,fs*0.12),P.accent,{id:'rule'})+T(tx,safe.y+safe.h*0.86+fs*0.55,P.web,{size:Math.round(fs*0.62),fill:on(P.bgBrand),op:.85,id:'handle'}));
+ return svg(W,H,b+guideBox(safe),title);
+}
+const gFB=()=>banner(1640,624,{x:300,y:110,w:1040,h:400},'Facebook cover',16);
+const gYT=()=>banner(2560,1440,{x:507,y:508,w:1546,h:423},'YouTube banner',20);
+const gTW=()=>banner(1500,500,{x:430,y:90,w:980,h:300},'X header',18);
+const gLI=()=>banner(1584,396,{x:480,y:50,w:1000,h:240},'LinkedIn banner',22);
+function gAvatar(kind){
+ const S=1080;let bg,v,k=kind;
+ if(k==='brand'){bg=P.bgBrand;v=P.tLight}else if(k==='light'){bg=P.bgLight;v=null}else{bg=P.bgDark;v=P.tLight}
+ let b=G('background',R(0,0,S,S,bg))+C(S*0.9,S*0.1,S*0.3,P.secondary,{op:.3,id:'circle-1'})+C(S*0.1,S*0.95,S*0.25,P.accent,{op:.25,id:'circle-2'});
+ b+=logo(MARK(),v,{x:S*0.2,y:S*0.2,w:S*0.6,h:S*0.6});
+ if(P.guides)b+=`<g id="safe-zone-guide" fill="none" stroke="#ff2d55" stroke-width="4" stroke-dasharray="14 10"><circle cx="540" cy="540" r="540"/><circle cx="540" cy="540" r="324"/></g>`;
+ return svg(S,S,b,'Avatar '+k);
+}
+function hlIcon(kind,cx,cy,s,col){
+ const sw=s*0.09,st=`fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"`;
+ if(kind==='star'){let p=[];for(let i=0;i<10;i++){const r=i%2?s*0.19:s*0.46,a=-Math.PI/2+i*Math.PI/5;p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return `<polygon points="${p.join(' ')}" ${st}/>`}
+ if(kind==='play')return `<polygon points="${cx-s*0.22},${cy-s*0.34} ${cx-s*0.22},${cy+s*0.34} ${cx+s*0.34},${cy}" ${st}/>`;
+ if(kind==='chat')return `<path d="M${cx-s*0.4} ${cy-s*0.3} h${s*0.8} v${s*0.5} h${-s*0.4} l${-s*0.2} ${s*0.2} v${-s*0.2} h${-s*0.2} z" ${st}/>`;
+ if(kind==='bag')return `<rect x="${cx-s*0.36}" y="${cy-s*0.2}" width="${s*0.72}" height="${s*0.55}" rx="${s*0.06}" ${st}/><path d="M${cx-s*0.18} ${cy-s*0.2} v${-s*0.12} a${s*0.18} ${s*0.18} 0 0 1 ${s*0.36} 0 v${s*0.12}" ${st}/>`;
+ if(kind==='pin')return `<path d="M${cx} ${cy+s*0.42} C${cx-s*0.5} ${cy-s*0.05} ${cx-s*0.35} ${cy-s*0.42} ${cx} ${cy-s*0.42} C${cx+s*0.35} ${cy-s*0.42} ${cx+s*0.5} ${cy-s*0.05} ${cx} ${cy+s*0.42} Z" ${st}/><circle cx="${cx}" cy="${cy-s*0.12}" r="${s*0.1}" ${st}/>`;
+ return `<path d="M${cx} ${cy+s*0.36} C${cx-s*0.62} ${cy-s*0.05} ${cx-s*0.3} ${cy-s*0.5} ${cx} ${cy-s*0.18} C${cx+s*0.3} ${cy-s*0.5} ${cx+s*0.62} ${cy-s*0.05} ${cx} ${cy+s*0.36} Z" ${st}/>`;
+}
+function gHighlights(){
+ const N=6,W=1080,H=1920,gap=60,AW=N*W+(N-1)*gap;let b=G('artboard',R(0,0,AW,H,'#d9d5cc'));
+ const kinds=['star','play','chat','bag','pin','heart'],bgs=[P.bgBrand,P.bgDark,P.secondary,P.bgBrand,P.bgDark,P.secondary];
+ kinds.forEach((k,i)=>{const x=i*(W+gap),bg=bgs[i];
+  b+=G('highlight-'+(i+1),`<clipPath id="hc${i}"><rect x="${x}" y="0" width="${W}" height="${H}"/></clipPath><g clip-path="url(#hc${i})">`+R(x,0,W,H,bg,{id:'bg'})+C(x+W*0.85,H*0.38,360,P.accent,{op:.22,id:'shape'})+hlIcon(k,x+W/2,H/2,480,on(bg))+`</g>`+(P.guides?`<circle cx="${x+W/2}" cy="${H/2}" r="${W/2}" fill="none" stroke="#ff2d55" stroke-width="5" stroke-dasharray="14 10" id="safe-zone-guide"/>`:''));
+ });
+ return svg(AW,H,b,'Instagram highlight covers');
+}
+function gCarousel(){
+ const W=1080,H=1350,gap=40,N=5,AW=N*W+(N-1)*gap;let b=G('artboard',R(0,0,AW,H,'#d9d5cc'));
+ const dots=(x,i)=>{let d='';for(let j=0;j<N;j++)d+=C(x+W/2+(j-(N-1)/2)*34,H-70,j===i?11:7,j===i?P.accent:P.tAccent,{op:j===i?1:.45});return G('progress',d)};
+ const nums=['١','٢','٣'],pts=['النقطة الأولى','النقطة التانية','النقطة التالتة'];
+ for(let i=0;i<N;i++){const x=(N-1-i)*(W+gap);let s='';
+  const cover=i===0,end=i===N-1,bg=cover||end?P.bgBrand:(i%2?P.bgLight:P.bgQuote),fg=on(bg);
+  s+=`<clipPath id="cs${i}"><rect x="${x}" y="0" width="${W}" height="${H}"/></clipPath><g clip-path="url(#cs${i})">`+R(x,0,W,H,bg,{id:'bg'});
+  if(cover||end)s+=C(x+W*0.9,H*0.1,340,P.secondary,{op:.7,id:'circle-1'})+C(x+80,H*0.95,230,P.accent,{op:.85,id:'circle-2'});
+  else s+=R(x,0,W,18,P.bgBrand,{id:'top-bar'})+R(x,18,W,6,P.accent,{id:'top-bar-2'});
+  s+=logo(L1,cover||end?P.tLight:null,{x:x+W-80-200,y:70,w:200,h:90});
+  if(cover){s+=lines(x+W-90,620,P.head,11,{size:110,weight:800,fill:P.tLight,id:'headline'},140)+T(x+W-90,620+wrap(P.head,11).length*140+30,P.sub,{size:44,fill:fg,op:.9,id:'subtitle'})+T(x+90,H-150,'→ اسحب',{size:36,fill:fg,anchor:'start',weight:600,id:'swipe'})}
+  else if(end){s+=T(x+W/2,640,'تابعنا',{size:120,weight:800,fill:P.tLight,anchor:'middle',id:'cta'})+T(x+W/2,740,P.web||P.name,{size:46,fill:fg,anchor:'middle',op:.9,id:'handle'})+R(x+W/2-200,820,400,90,P.accent,{rx:pillRx(90),id:'button'})+T(x+W/2,882,'اعمل Follow',{size:42,weight:800,fill:on(P.accent),anchor:'middle',id:'button-text'})}
+  else{const n=i-1;s+=T(x+W-90,520,nums[n],{size:380,weight:800,fill:P.secondary,id:'number',op:.9})+T(x+W-90,700,pts[n],{size:84,weight:800,fill:P.tDark,id:'title'})+R(x+W-90-120,740,120,8,P.bgBrand,{id:'rule'})+[0,1,2,3].map(k=>R(x+90+(k===3?420:0),810+k*54,W-180-(k===3?420:0),12,P.tDark,{op:.12,id:'line'})).join('')}
+  s+=`</g>`+(cover||end?'':'')+dots(x,i);
+  b+=G('slide-'+(i+1),s);
+ }
+ return svg(AW,H,b,'Carousel');
+}
+function gThumb(){
+ const W=1280,H=720;let b=G('background',R(0,0,W,H,P.bgDark)+C(250,650,420,P.bgBrand,{id:'circle-1'})+C(1180,60,260,P.secondary,{op:.45,id:'circle-2'})+R(0,H-18,W,18,P.accent,{id:'bar'}));
+ b+=G('play',C(250,360,120,P.accent,{id:'play-bg'})+`<polygon points="220,300 220,420 320,360" fill="${on(P.accent)}"/>`);
+ b+=G('headline',lines(W-70,300,P.head,9,{size:128,weight:800,fill:P.tLight,id:'headline'},158));
+ b+=logo(L1,P.tLight,{x:60,y:H-150,w:220,h:90});
+ return svg(W,H,b,'YouTube thumbnail');
+}
+
+function gPost4(){
+ const S=1080,dark=P.sty.id==='luxury';const bg=dark?P.bgDark:P.bgLight,fg=on(bg);
+ let b=G('background',R(0,0,S,S,bg));
+ b+=G('frame',R(60,60,S-120,S-120,'none',{stroke:dark?P.accent:P.tDark,sw:2,id:'frame'}).replace('fill="none"','fill="none" stroke-opacity="0.5"'));
+ b+=logo(L1,dark?P.tLight:null,{x:S/2-130,y:130,w:260,h:110});
+ b+=G('headline',lines(S/2,520,P.head,14,{size:100,weight:800,fill:fg,anchor:'middle',id:'headline'},132));
+ const y=520+wrap(P.head,14).length*132;
+ b+=G('sub',R(S/2-60,y-30,120,5,P.accent,{id:'rule'})+T(S/2,y+50,P.sub,{size:38,fill:dark?P.accent:P.tAccent,anchor:'middle',weight:600,id:'subtitle'})+T(S/2,S-110,P.web||P.name,{size:28,fill:fg,anchor:'middle',op:.6,id:'handle'}));
+ return svg(S,S,b,'Social post minimal');
+}
+const dirPost=()=>({announce:gPost1,split:gPost3,minimal:gPost4}[P.sty.post]||gPost1)();
+const dirStory=()=>(P.sty.id==='editorial'||P.sty.id==='luxury'||P.sty.id==='minimal'?gStory2:gStory)();
+const dirCard=()=>(P.sty.card==='B'?gCardB:gCard)();
+
 const FILES=[
- ['01-color-palette','لوحة الألوان',gPalette,'الألوان واللوجو'],
- ['02-logo-light','اللوجو: خلفية فاتحة',()=>gLogo('light'),'الألوان واللوجو'],
- ['03-logo-dark','اللوجو: خلفية داكنة',()=>gLogo('dark'),'الألوان واللوجو'],
- ['04-logo-primary','اللوجو: على الأساسي',()=>gLogo('primary'),'الألوان واللوجو'],
- ['05-logo-mono','اللوجو: أبيض وأسود',()=>gLogo('mono'),'الألوان واللوجو'],
- ['06-icon','الأيقونة',gIcon,'الألوان واللوجو'],
- ['07-pattern','الباترن',gPattern,'الألوان واللوجو'],
- ['08-business-card-A','كارت شخصي A (وش وضهر)',gCard,'المطبوعات'],
- ['09-business-card-B','كارت شخصي B (داكن)',gCardB,'المطبوعات'],
- ['10-letterhead','ورق رسمي A4',gLetter,'المطبوعات'],
- ['11-social-post-announcement','بوست إعلان',gPost1,'السوشيال ميديا'],
- ['12-social-post-split','بوست مقسوم',gPost3,'السوشيال ميديا'],
- ['13-social-post-quote','بوست اقتباس',gPost2,'السوشيال ميديا'],
- ['14-social-story','ستوري إعلان',gStory,'السوشيال ميديا'],
- ['15-social-story-quote','ستوري اقتباس',gStory2,'السوشيال ميديا'],
- ['16-brand-guidelines','صفحة Brand Guidelines',gGuide,'دليل الهوية']
+ ['color-palette','لوحة الألوان',gPalette,'الألوان واللوجو','all'],
+ ['logo-light','اللوجو: خلفية فاتحة',()=>gLogo('light'),'الألوان واللوجو','all'],
+ ['logo-dark','اللوجو: خلفية داكنة',()=>gLogo('dark'),'الألوان واللوجو','all'],
+ ['logo-primary','اللوجو: على الأساسي',()=>gLogo('primary'),'الألوان واللوجو','all'],
+ ['logo-mono','اللوجو: أبيض وأسود',()=>gLogo('mono'),'الألوان واللوجو','all'],
+ ['icon','الأيقونة',gIcon,'الألوان واللوجو','all'],
+ ['pattern','الباترن',gPattern,'الألوان واللوجو','all'],
+ ['print-business-card-art-director','كارت شخصي (اختيار مدير الفن)',dirCard,'المطبوعات','print'],
+ ['print-business-card-A','كارت شخصي A (وش وضهر)',gCard,'المطبوعات','print'],
+ ['print-business-card-B','كارت شخصي B (داكن)',gCardB,'المطبوعات','print'],
+ ['print-letterhead-A4','ورق رسمي A4',gLetter,'المطبوعات','print'],
+ ['social-avatar-brand','صورة بروفايل: لون البراند (1080)',()=>gAvatar('brand'),'السوشيال: الحسابات (بروفايل وأغلفة)','social'],
+ ['social-avatar-light','صورة بروفايل: فاتحة',()=>gAvatar('light'),'السوشيال: الحسابات (بروفايل وأغلفة)','social'],
+ ['social-avatar-dark','صورة بروفايل: داكنة',()=>gAvatar('dark'),'السوشيال: الحسابات (بروفايل وأغلفة)','social'],
+ ['social-facebook-cover','غلاف فيسبوك (1640×624)',gFB,'السوشيال: الحسابات (بروفايل وأغلفة)','social'],
+ ['social-youtube-banner','بانر يوتيوب (2560×1440)',gYT,'السوشيال: الحسابات (بروفايل وأغلفة)','social'],
+ ['social-x-header','هيدر X / تويتر (1500×500)',gTW,'السوشيال: الحسابات (بروفايل وأغلفة)','social'],
+ ['social-linkedin-banner','بانر لينكدإن (1584×396)',gLI,'السوشيال: الحسابات (بروفايل وأغلفة)','social'],
+ ['social-instagram-highlights','أغلفة هايلايت إنستجرام (6 × 1080×1920)',gHighlights,'السوشيال: الحسابات (بروفايل وأغلفة)','social'],
+ ['social-post-art-director','بوست (اختيار مدير الفن حسب الاتجاه)',dirPost,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
+ ['social-story-art-director','ستوري (اختيار مدير الفن حسب الاتجاه)',dirStory,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
+ ['social-post-minimal','بوست مينيمال (1080×1080)',gPost4,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
+ ['social-post-announcement','بوست إعلان (1080×1080)',gPost1,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
+ ['social-post-split','بوست مقسوم (1080×1080)',gPost3,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
+ ['social-post-quote','بوست اقتباس (1080×1080)',gPost2,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
+ ['social-carousel','كاروسيل 5 شرائح (1080×1350)',gCarousel,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
+ ['social-story','ستوري إعلان (1080×1920)',gStory,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
+ ['social-story-quote','ستوري اقتباس (1080×1920)',gStory2,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
+ ['social-youtube-thumbnail','صورة مصغرة يوتيوب (1280×720)',gThumb,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
+ ['brand-guidelines','صفحة Brand Guidelines',gGuide,'دليل الهوية','all']
 ];
 
 // ---- extra colour controls (auto follow brand colours until edited)
@@ -461,15 +605,188 @@ function fontDefs(){
  return '<defs><style>'+used.map(f=>{if(!f.b64)f.b64=b64(new Uint8Array(f.buf));const ex=f.file.name.split('.').pop().toLowerCase();return `@font-face{font-family:'${f.family}';font-weight:${f.weight};src:url(data:${mime[ex]||'font/otf'};base64,${f.b64})}`}).join('')+'</style></defs>';
 }
 
+// ---- template checklist
+function buildTpls(){
+ const box=$('tpls');let last='',html='';
+ FILES.forEach(f=>{if(f[3]!==last){if(last)html+='</div>';last=f[3];html+=`<div class="tplg">${f[3]}</div><div class="tpls">`}
+  html+=`<label><input type="checkbox" data-k="${f[0]}"> ${f[1]}</label>`});
+ box.innerHTML=html+'</div>';
+ box.querySelectorAll('input').forEach(c=>c.onchange=()=>{});
+}
+function tickByMode(){const m=document.querySelector('input[name=mode]:checked').value;
+ FILES.forEach(f=>{const c=document.querySelector('#tpls input[data-k="'+f[0]+'"]');c.checked=f[4]==='all'||m==='both'||m===f[4]})}
+buildTpls();tickByMode();
+document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=tickByMode);
+
+// ---- client brief suggester (rule based)
+const CORE=['color-palette','logo-light','logo-dark','logo-primary','logo-mono','icon','brand-guidelines'];
+const SOC=['social-avatar-brand','social-avatar-light','social-facebook-cover','social-instagram-highlights','social-post-announcement','social-post-split','social-story','social-carousel'];
+const NICHES=[
+ {id:'food',l:'مطاعم وكافيهات وأكل',kw:['مطعم','كافيه','كافي','قهوه','مشويات','برجر','بيتزا','حلويات','مخبز','اكل','طعام','وجبات','كريب','عصائر','restaurant','cafe','coffee','food','burger','pizza','bakery','dessert','catering','kitchen'],
+  mood:'دافي وشهي وودود، حركة وطاقة، صور أكل قريبة',pal:['#d62d20','#ff9f1c','#ffd166','#2b1810','#fff6e9'],typo:'عناوين عريضة (Black/Bold) بحروف كبيرة وواضحة، ونص بسيط سهل القراءة. مناسب لقوائم الأسعار والعروض.',tone:'ودود، مشجّع، فيه شهية وعروض. جمل قصيرة.',more:['social-post-quote','print-business-card-A','pattern','social-story-quote'],note:'السوشيال أهم من المطبوعات هنا: ستوري وبوستات العروض وهايلايت (المنيو، العروض، الفروع).'},
+ {id:'clinic',l:'عيادات وطب وأسنان',kw:['عياده','دكتور','طبيب','طبي','اسنان','مستشفي','صحه','علاج','مركز طبي','جلديه','تجميل','clinic','doctor','dental','medical','health','hospital','therapy','dentist'],
+  mood:'نظيف، هادي، ثقة وطمأنينة، مساحات بيضاء كتير',pal:['#0e7c86','#4cc9c0','#8bd3dd','#0b2b3a','#f2fafb'],typo:'خط نظيف واضح بأوزان متوسطة، عناوين مش مبالغ فيها، مسافات مريحة.',tone:'رسمي دافي، طمأنة ومعلومات موثوقة، من غير مبالغة.',more:['print-business-card-A','print-letterhead-A4','social-post-quote','pattern','social-linkedin-banner'],note:'الورق الرسمي والكارت مهمين (وصفات، تقارير). في السوشيال: نصايح وتوعية بالكاروسيل.'},
+ {id:'beauty',l:'تجميل وسالون وعناية',kw:['تجميل','سالون','صالون','مكياج','عنايه','شعر','بشره','عطور','spa','اظافر','beauty','salon','makeup','cosmetic','skincare','perfume','nails','hair'],
+  mood:'ناعم وأنيق ونسائي، لمسات ذهبية أو وردية، فخامة هادية',pal:['#b83b6e','#f4a6c0','#e8c07d','#2a1520','#fff4f6'],typo:'عناوين أنيقة (Serif Display أو خط بخفة)، مسافات واسعة، نص خفيف.',tone:'راقي وحنين، يعطي إحساس الدلع والثقة.',more:['print-business-card-B','pattern','social-post-quote','social-story-quote','print-letterhead-A4'],note:'حجز المواعيد من السوشيال: هايلايت (الخدمات، الأسعار، قبل وبعد).'},
+ {id:'fashion',l:'أزياء وملابس',kw:['ازياء','ملابس','فاشون','موضه','عبايات','احذيه','شنط','اكسسوار','براند ملابس','fashion','clothing','apparel','wear','boutique','streetwear','shoes','bags'],
+  mood:'محرري (Editorial)، تباين عالي، مساحات بيضاء، تفاصيل راقية',pal:['#111111','#c9a46a','#e9e4dc','#1b1b1b','#faf8f4'],typo:'عناوين Display كبيرة بأوزان متباينة، نص صغير بمسافات حروف خفيفة.',tone:'واثق ومختصر، قليل كلام وصورة كبيرة.',more:['print-business-card-B','pattern','social-story-quote','social-post-quote','social-youtube-banner'],note:'الصور هي البطل: القوالب لازم تسيب مساحة للصور. فكر في باترن بالشعار للتغليف.'},
+ {id:'tech',l:'تقنية وبرمجة وتطبيقات',kw:['تقنيه','برمجه','تطبيق','موقع','سوفت','ذكاء','سحابه','ستارت اب','منصه','tech','software','app','saas','startup','ai','digital','platform','developer','it '],
+  mood:'حديث وجريء، تدرجات لونية، شكل منتج، نظيف ومنظّم',pal:['#4f46e5','#06b6d4','#a3e635','#0b1020','#f5f7ff'],typo:'خط Sans هندسي بوزن عريض للعناوين ونص نظيف، أرقام واضحة.',tone:'مباشر وذكي وواثق، مفيش كلام فاضي.',more:['social-linkedin-banner','social-x-header','social-youtube-banner','social-youtube-thumbnail','print-business-card-B'],note:'لينكدإن وX أهم منصات هنا. الكاروسيل مناسب للشرح خطوة بخطوة.'},
+ {id:'realestate',l:'عقارات وتشييد',kw:['عقار','عقارات','شقق','مقاولات','تشييد','بناء','تطوير عقاري','ايجار','كومبوند','فلل','real estate','property','construction','developer','apartments','villa','architecture','interior','ديكور'],
+  mood:'فخامة وثبات وثقة، خطوط حادة، ألوان داكنة مع ذهبي',pal:['#0f3d5e','#c8a55a','#8aa4b8','#0a1a26','#f5f3ee'],typo:'عناوين رصينة بوزن عريض، حروف كبيرة، مسافات منتظمة.',tone:'رسمي واثق بيبني الثقة، أرقام ومساحات وأسعار واضحة.',more:['print-business-card-A','print-business-card-B','print-letterhead-A4','pattern','social-linkedin-banner'],note:'المطبوعات والملفات الرسمية مهمة (كتالوج، كروت المبيعات).'},
+ {id:'education',l:'تعليم وكورسات وأكاديميات',kw:['تعليم','كورس','دوره','اكاديميه','مدرسه','جامعه','تدريب','محاضر','مدرس','دروس','education','course','academy','school','university','training','tutor','learning','bootcamp'],
+  mood:'ودود وملهم، ألوان زاهية متزنة، إحساس بالتقدم',pal:['#2457d6','#ffb703','#2ec4b6','#101a3a','#f4f7ff'],typo:'عناوين واضحة بوزن عريض، نص مقروء بحجم كبير، ترقيم وخطوات.',tone:'مشجّع وبسيط وواضح، فيه وعد بنتيجة.',more:['social-youtube-banner','social-youtube-thumbnail','social-post-quote','print-letterhead-A4','print-business-card-A'],note:'كاروسيل الشرح والصور المصغرة ليوتيوب أهم حاجة. شهادات الحضور تحتاج ورق رسمي.'},
+ {id:'fitness',l:'جيم ورياضة ولياقة',kw:['جيم','لياقه','رياضه','تمارين','كمال اجسام','مدرب','تغذيه','دايت','كروس فيت','يوجا','gym','fitness','workout','sport','coach','training','crossfit','yoga','nutrition'],
+  mood:'قوة وطاقة وحركة، تباين عالي، ألوان نارية على خلفية داكنة',pal:['#e63946','#f4a100','#c6ff00','#0d0d0f','#f4f4f4'],typo:'خطوط Display ثقيلة جداً (Black)، حروف كبيرة، أرقام بارزة.',tone:'محفّز وقصير وحماسي، أوامر بسيطة.',more:['social-story-quote','social-post-quote','social-youtube-thumbnail','pattern','print-business-card-B'],note:'ستوري وريلز وصور مصغرة أهم من المطبوعات. باترن بالشعار للمنتجات والتيشيرتات.'},
+ {id:'legal',l:'استشارات ومحاسبة وقانون ومالية',kw:['محامي','قانون','محاسب','محاسبه','استشارات','مالي','ماليه','تمويل','بنك','تامين','ضرائب','مكتب','legal','law','lawyer','accounting','consulting','finance','insurance','bank','audit','tax','advisory'],
+  mood:'رصين وموثوق، بسيط وكلاسيكي، مساحات منظمة',pal:['#14304f','#b08d57','#5c7a99','#0c1a2b','#f6f4ef'],typo:'خط Serif أو Sans رصين، عناوين متوسطة الوزن، مسافات سطور كبيرة.',tone:'رسمي ومحترم ودقيق، مفيش مبالغة.',more:['print-business-card-A','print-business-card-B','print-letterhead-A4','social-linkedin-banner','pattern'],note:'المطبوعات والورق الرسمي هما الأساس. لينكدإن هو منصة الظهور.'},
+ {id:'ecommerce',l:'متاجر وتجارة إلكترونية',kw:['متجر','تجاره','تسوق','منتجات','اونلاين','شحن','توصيل','سلة','ستور','store','shop','ecommerce','e-commerce','online','products','retail','shopify','dropshipping'],
+  mood:'حيوي وبيعي، ألوان جريئة، عروض وأسعار بارزة',pal:['#7c3aed','#ff5d8f','#ffd23f','#1a1033','#faf7ff'],typo:'عناوين عريضة وأسعار كبيرة، نص بسيط وواضح.',tone:'مباشر وسريع، عروض ومواعيد انتهاء، دعوة واضحة للشراء.',more:['social-post-quote','social-story-quote','social-youtube-banner','pattern','print-business-card-A'],note:'قوالب العروض والستوري أهم. الباترن مناسب للتغليف والاستيكرز.'},
+ {id:'travel',l:'سفر وسياحة وفنادق',kw:['سفر','سياحه','فندق','رحلات','حج','عمره','منتجع','طيران','travel','tourism','hotel','trip','resort','airline','tour','vacation','hospitality'],
+  mood:'حر ومبهج، ألوان البحر والغروب، صور واسعة',pal:['#0077b6','#ff8f3f','#00b4a6','#0a2540','#f3fbff'],typo:'عناوين عريضة بحروف مريحة، ممكن لمسة خط يد للعناوين الفرعية.',tone:'ملهم وحالم، يبيع التجربة مش بس السعر.',more:['social-youtube-banner','social-youtube-thumbnail','social-story-quote','print-business-card-A','pattern'],note:'الصور الكبيرة والكاروسيل للبرامج والمسارات.'},
+ {id:'kids',l:'أطفال وألعاب وحضانات',kw:['اطفال','طفل','العاب','حضانه','مدرسه ابتدائيه','ملاهي','كرتون','kids','children','toys','nursery','kindergarten','baby','play'],
+  mood:'مرح ومليان ألوان، أشكال مدورة، إحساس آمن',pal:['#ff6b35','#3a86ff','#ffd60a','#2d2a4a','#fffbf0'],typo:'خطوط مدورة عريضة، حروف كبيرة، مسافات كبيرة.',tone:'بسيط ولطيف ومرح، موجه للأهل والأطفال معاً.',more:['pattern','social-story-quote','social-youtube-thumbnail','print-business-card-A'],note:'الباترن بالشعار قوي في التغليف والتيشيرتات.'},
+ {id:'auto',l:'سيارات وصيانة',kw:['سيارات','سياره','معرض سيارات','صيانه','قطع غيار','ورشه','موتوسيكل','cars','car','auto','automotive','garage','motor','tires','detailing'],
+  mood:'قوي وحاد، تباين أسود وأحمر، إحساس سرعة وجودة',pal:['#c1121f','#1d1d1f','#9aa0a6','#0b0b0c','#f2f2f2'],typo:'خطوط ثقيلة ومائلة قليلاً، عناوين كبيرة، أرقام وأسعار واضحة.',tone:'واثق ومباشر، تفاصيل وأرقام.',more:['print-business-card-B','print-letterhead-A4','social-youtube-thumbnail','social-story-quote','pattern'],note:'كروت وفواتير المطبوعات مهمة، والصور المصغرة للمراجعات.'},
+ {id:'agency',l:'إعلام ودعاية وأجنسي',kw:['اعلان','دعايه','تسويق','سوشيال ميديا','ميديا','انتاج','تصوير','اجنسي','براندنج','ماركتنج','agency','marketing','media','production','branding','creative','advertising','studio','design'],
+  mood:'جريء وتجريبي، تدرجات وألوان قوية، شخصية واضحة',pal:['#ff3d5a','#7b2ff7','#ffe14d','#12101f','#f6f3ff'],typo:'عناوين Display جريئة بوزن Black وتباين أحجام قوي.',tone:'واثق وفيه شخصية وخفة دم، من غير تقليد.',more:['social-linkedin-banner','social-youtube-banner','social-post-quote','print-business-card-B','pattern'],note:'القوالب نفسها بتتعرض كشغل: كاروسيل وستوري بتبيّن مستواك.'},
+ {id:'charity',l:'جمعيات ومحتوى ديني وخيري',kw:['جمعيه','خيري','تبرع','مسجد','قران','حديث','اسلامي','ديني','دعوه','وقف','charity','foundation','donation','nonprofit','ngo','islamic','mosque','religious'],
+  mood:'هادي ووقور، ألوان خضراء وذهبية، ثقة وبساطة',pal:['#1f6f54','#d4af37','#7fb59c','#0f2a22','#f6f3e8'],typo:'خط عربي واضح بوزن متوسط، عناوين جليلة بدون زحمة، ويفضل خط مصحف للآيات.',tone:'هادي وصادق ومحترم، من غير مبالغة.',more:['social-story-quote','social-post-quote','social-youtube-banner','print-letterhead-A4','pattern'],note:'بوستات الاقتباس والستوري هي الأساس. الآيات بخط مصحف مش بخط العناوين.'},
+ {id:'events',l:'مناسبات وتصوير وأفراح',kw:['مناسبات','افراح','فرح','زفاف','حفلات','تنظيم','تصوير','مصور','فوتوغراف','ايفنت','wedding','events','event','photography','photographer','planner','party'],
+  mood:'أنيق وعاطفي، دفء وذهبي، تفاصيل ناعمة',pal:['#2b2d42','#d4a373','#e9c46a','#14151f','#faf5ec'],typo:'عناوين أنيقة Display مع نص خفيف، مسافات واسعة.',tone:'عاطفي وراقي، يبيع الإحساس والذكرى.',more:['print-business-card-B','print-letterhead-A4','social-story-quote','social-post-quote','pattern'],note:'الكارت والتغليف مهمين (دعوات، كروت شكر). السوشيال: معرض أعمال بالكاروسيل.'}
+];
+const MODS=[
+ {kw:['فاخر','فخم','لاكشري','راقي','بريميوم','luxury','premium','elegant','exclusive'],note:'جمهور فاخر: خلفيات داكنة، لمسة ذهبية، مساحات واسعة، قلّل الزحمة والألوان.',pal:null},
+ {kw:['شباب','شبابي','جيل','تيك توك','youth','gen z','young','trendy'],note:'جمهور شبابي: ألوان أجرأ، حركة وتدرجات، جمل قصيرة وعامية.'},
+ {kw:['عائل','اسره','اسر','family','families'],note:'جمهور عائلات: دفء وبساطة، ألوان مريحة، وضوح قبل الجرأة.'},
+ {kw:['خليج','سعود','الرياض','جده','الامارات','دبي','الكويت','قطر','gulf','saudi','dubai','uae'],note:'سوق الخليج: التزم بالاتجاه من اليمين لليسار، لهجة بيضاء خليجية، وراعِ الذوق المحلي (ألوان رصينة، وضوح، لمسة فخامة).'},
+ {kw:['نساء','بنات','سيدات','حريمي','women','ladies','female'],note:'جمهور نسائي: ألوان ناعمة ودافية وتفاصيل أنيقة.'}
+];
+const nz=s=>String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+let SUG=null;
+function scoreBrief(txt){
+ const n=' '+nz(txt)+' ';
+ const sc=NICHES.map(x=>({x,s:x.kw.reduce((a,k)=>a+(n.includes(nz(k))?1:0),0)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s);
+ const mods=MODS.filter(m=>m.kw.some(k=>n.includes(nz(k))));
+ return{sc,mods};
+}
+function renderSug(){
+ const o=$('sugout');if(!SUG){o.hidden=true;return}
+ const n=SUG.cur;o.hidden=false;
+ const chips=SUG.all.map(x=>`<span class="chip${x.id===n.id?' on':''}" data-id="${x.id}">${x.l}</span>`).join('');
+ const keys=[...new Set([...CORE,...n.more,...(n.id==='food'||n.id==='beauty'||n.id==='fitness'||n.id==='ecommerce'||n.id==='kids'||n.id==='events'||n.id==='fashion'?SOC:['social-avatar-brand','social-avatar-light','social-post-announcement','social-story'])])];
+ SUG.keys=keys;
+ const names=keys.map(k=>{const f=FILES.find(f=>f[0]===k);return f?f[1]:null}).filter(Boolean);
+ o.innerHTML=`<div class="sug"><h3>المجال المتوقع: ${n.l}</h3><div class="chips">${chips}</div>
+ <p><b>المود والاتجاه:</b> ${n.mood}</p><p><b>الألوان المقترحة:</b></p><div class="pal">${n.pal.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div>
+ <p><b>الخطوط:</b> ${n.typo}</p><p><b>النبرة:</b> ${n.tone}</p><p><b>ملاحظة:</b> ${n.note}</p>
+ ${SUG.mods.map(m=>`<p><b>تعديل حسب الجمهور:</b> ${m.note}</p>`).join('')}
+ <p><b>القوالب المقترحة (${names.length}):</b> ${names.join('، ')}</p>
+ <div class="top"><button type="button" id="sgPal">طبّق الألوان</button><button type="button" id="sgTpl" class="sec">اختار القوالب دي</button><button type="button" id="sgAll" class="sec">طبّق الاتنين</button></div>
+ <div class="hint">اقتراح قواعد بسيطة. لسه تقدر تغيّر أي لون أو قالب بعد التطبيق.</div></div>`;
+ o.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{SUG.cur=SUG.all.find(x=>x.id===c.dataset.id);renderSug()});
+ $('sgPal').onclick=applyPal;$('sgTpl').onclick=applyTpl;$('sgAll').onclick=()=>{applyPal();applyTpl()};
+}
+function applyPal(){const p=SUG.cur.pal;ROLES.forEach(([k],i)=>{$('t_'+k).value=p[i];$('c_'+k).value=p[i]});refreshAuto(true)}
+function applyTpl(){document.querySelectorAll('#tpls input').forEach(c=>c.checked=SUG.keys.includes(c.dataset.k))}
+$('suggest').onclick=()=>{
+ const txt=$('brief').value.trim();
+ if(!txt){alert('اكتب وصف العميل الأول.');return}
+ const {sc,mods}=scoreBrief(txt);
+ if(!sc.length){SUG={all:[NICHES[0]],cur:null,mods};$('sugout').hidden=false;$('sugout').innerHTML=`<div class="sug"><h3>معرفتش أحدد المجال</h3><p>اكتب أكتر عن نشاط العميل (مثلاً: مطعم، عيادة أسنان، متجر ملابس، شركة برمجة...) أو اختار مجال من القايمة:</p><div class="chips">${NICHES.map(x=>`<span class="chip" data-id="${x.id}">${x.l}</span>`).join('')}</div></div>`;
+  $('sugout').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{SUG={all:NICHES.slice(),cur:NICHES.find(x=>x.id===c.dataset.id),mods};renderSug()});return}
+ const all=sc.slice(0,4).map(o=>o.x);
+ SUG={all,cur:all[0],mods};renderSug();
+};
+
+
+// ---- art-direction engine (rule based)
+const DIRS={
+ minimal:{l:'مينيمال',pill:'sharp',iconRx:60,deco:'none',hs:0.92,texture:'none',post:'minimal',card:'B',
+  why:'مساحة بيضاء كتير، عنصر واحد بارز، وصفر زخرفة. ده بيزوّد الهدوء والثقة ويخلي الرسالة هي البطل.',
+  apply:'شيلنا الدوائر الزخرفية، حدّينا الزوايا، صغّرنا العناوين شوية (0.92)، واخترنا قالب بوست مينيمال وكارت داكن بسيط.',
+  guide:['حافظ على مسافات متساوية بنظام 8px','استخدم لونين على الأكتر في الشاشة الواحدة','العنوان هو العنصر الأكبر الوحيد']},
+ luxury:{l:'فخم / لاكشري',pill:'sharp',iconRx:0,deco:'lines',hs:0.95,texture:'none',post:'minimal',card:'B',
+  why:'خلفيات داكنة ولمسة ذهبية وخطوط رفيعة بدل الأشكال الممتلئة، ومسافات واسعة. الفخامة بتيجي من التحكم والندرة مش من الزحمة.',
+  apply:'حوّلنا الدوائر لحلقات خطوط رفيعة، زوايا حادة، بوست إطار رفيع على خلفية داكنة، وكارت داكن.',
+  guide:['لون التمييز (الذهبي) بنسبة أقل من 10%','عناوين Display خفيفة أو متوسطة مع مسافات حروف خفيفة','الصورة أو الفراغ قبل الزخرفة']},
+ bold:{l:'جريء وقوي',pill:'full',iconRx:220,deco:'circles',hs:1.08,texture:'none',post:'announce',card:'A',
+  why:'ألوان قوية وتباين عالي وأشكال كبيرة وعناوين ضخمة. مناسب لما المطلوب انتباه سريع وطاقة.',
+  apply:'كبّرنا العناوين (1.08)، دوائر ممتلئة كبيرة، أزرار دائرية كاملة، وقالب بوست إعلان بخلفية البراند.',
+  guide:['نسبة 60/30/10 بين اللون الأساسي والثانوي والمميز','عنوان واحد كبير جداً مقابل نص صغير (تباين الأحجام)','محاذاة لحافة واحدة قوية']},
+ playful:{l:'مرح',pill:'full',iconRx:300,deco:'circles',hs:1.05,texture:'dots',post:'announce',card:'A',
+  why:'أشكال مدورة وألوان زاهية ونقط خفيفة كملمس. بيدّي إحساس الود والخفة.',
+  apply:'زوايا دائرية كاملة، دوائر زخرفية، ملمس نقاط خفيف على الخلفيات، وقالب بوست إعلان.',
+  guide:['استخدم أشكال دائرية متكررة','ألوان زاهية بس بخلفية فاتحة للنصوص','جمل قصيرة وعامية']},
+ editorial:{l:'مجلات / Editorial',pill:'sharp',iconRx:0,deco:'lines',hs:1.0,texture:'none',post:'split',card:'B',
+  why:'تقسيم الصفحة لأعمدة وخطوط رفيعة وتباين أحجام الخطوط. ده بيدّي إحساس المجلة والذوق الرفيع.',
+  apply:'خطوط رفيعة بدل الدوائر، زوايا حادة، بوست مقسوم بعمودين، وكارت داكن.',
+  guide:['شبكة أعمدة (2 أو 3) وخط أساس ثابت','جمّع النصوص في كتل واضحة','استخدم مسافة بيضاء كبيرة حول العنوان']},
+ retro:{l:'ريترو',pill:'soft',iconRx:120,deco:'circles',hs:1.0,texture:'dots',post:'split',card:'A',
+  why:'ألوان دافية باهتة وأشكال مدورة وملمس نقاط يشبه الطباعة القديمة.',
+  apply:'زوايا ناعمة، دوائر زخرفية، ملمس نقاط، وبوست مقسوم.',
+  guide:['ألوان دافية بتشبّع أقل','ملمس طباعة خفيف','خطوط سميكة بأحرف واضحة']},
+ corporate:{l:'مؤسسي رصين',pill:'soft',iconRx:80,deco:'lines',hs:0.97,texture:'none',post:'split',card:'A',
+  why:'تنظيم وثقة: شبكة واضحة وألوان محدودة وزوايا ناعمة بدون زخرفة ثقيلة.',
+  apply:'حلقات رفيعة بدل الدوائر الممتلئة، زوايا ناعمة، بوست مقسوم، وكارت وش وضهر تقليدي.',
+  guide:['محاذاة صارمة لشبكة ثابتة','تدرج هرمي من 3 مستويات: عنوان، نص، تفاصيل','ألوان محدودة ومتكررة']},
+ tech:{l:'تقني حديث',pill:'soft',iconRx:160,deco:'circles',hs:1.05,texture:'none',post:'announce',card:'B',
+  why:'تدرجات وأشكال هندسية ووضوح عالي. بيدّي إحساس المنتج الحديث.',
+  apply:'زوايا ناعمة، دوائر هندسية، بوست إعلان، وكارت داكن.',
+  guide:['خطوط Sans هندسية','تدرجات هادية بلونين','أرقام وبيانات بحجم بارز']}
+};
+const NICHE_DIR={food:'bold',clinic:'minimal',beauty:'luxury',fashion:'editorial',tech:'tech',realestate:'corporate',education:'bold',fitness:'bold',legal:'corporate',ecommerce:'playful',travel:'playful',kids:'playful',auto:'bold',agency:'editorial',charity:'minimal',events:'luxury'};
+const DIR_NICHE_WHY={food:'الأكل بيتباع بالشهية والطاقة، فالاتجاه الجريء بيخلي العروض تبان.',clinic:'العيادات محتاجة هدوء وثقة، فالمينيمال بيخلي المكان يحس نظيف وموثوق.',beauty:'التجميل بيتباع بالإحساس الراقي، فالفخامة بالخطوط الرفيعة والذهبي.',fashion:'الأزياء محتاجة بروز الصورة وتباين الخطوط، فالأسلوب المجلات هو الأنسب.',tech:'التقنية محتاجة وضوح وحداثة، فالاتجاه التقني بيدّي إحساس المنتج.',realestate:'العقارات بتبني الثقة بالتنظيم، فالمؤسسي الرصين.',education:'التعليم محتاج طاقة ووضوح، فالجريء بيوصل بسرعة.',fitness:'الرياضة طاقة وقوة، فالجريء هو الأنسب.',legal:'الاستشارات محتاجة رصانة، فالمؤسسي.',ecommerce:'المتاجر بتحتاج حيوية وعروض بارزة، فالمرح مناسب.',travel:'السفر بيبيع الحلم والبهجة، فالمرح بألوان البحر.',kids:'الأطفال محتاجين أشكال مدورة وألوان زاهية، فالمرح.',auto:'السيارات قوة وسرعة، فالجريء.',agency:'الأجنسي لازم يظهر ذوق وشخصية، فالأسلوب المجلات.',charity:'المحتوى الخيري والديني محتاج هدوء ووقار، فالمينيمال.',events:'المناسبات عاطفة وأناقة، فالفخم.'};
+const DESIGN_PRINCIPLES=[
+ ['الشبكة (Grid)','قسّم الصفحة لأعمدة وهوامش ثابتة (مثلاً 12 عمود)، وحافظ على مسافات من مضاعفات 8. كل عنصر يلتزم بالشبكة.'],
+ ['النسبة الذهبية (1 : 1.618)','قسّم المساحة 62% للعنصر الرئيسي و38% للثانوي. اتطبقت هنا في أغلفة السوشيال (اللوجو 38%، النص 62%).'],
+ ['قاعدة الثلث','حط نقطة الاهتمام على تقاطعات الثلث مش في المنتصف تماماً، إلا في التصميم المتماثل الرسمي.'],
+ ['التدرج الهرمي (Hierarchy)','3 مستويات بس: عنوان كبير، نص متوسط، تفاصيل صغيرة. العين لازم تعرف تبدأ منين.'],
+ ['المساحة البيضاء','الفراغ مش فاضي، هو اللي بيدّي التصميم فخامة وراحة. ابدأ بمساحة أكتر مما تظن.'],
+ ['التوازن','متماثل (رسمي وثابت) أو غير متماثل (حيوي). وزّن العنصر الثقيل بعنصر أخف لكن أبعد.'],
+ ['المحاذاة','اختار حافة واحدة (يمين في العربي) وارجع لها. المحاذاة العشوائية أسرع طريق لشكل غير محترف.'],
+ ['التباين (Contrast)','نص على خلفية بنسبة تباين 4.5:1 على الأقل. الأداة بتفحص ألوانك وتحذرك.'],
+ ['الخطوط (Type Pairing)','خطين على الأكتر: عناوين بشخصية وخط نص هادي. وزّع الأوزان (Black للعنوان، Regular للنص).'],
+ ['المقياس (Scale)','نسبة بين أحجام الخطوط ثابتة (1.25 أو 1.5). فرق الحجم الواضح أحسن من فرق صغير محير.'],
+ ['المحاذاة البصرية','الدايرة والمثلث بيحتاجوا يتجاوزوا الحد شوية عشان يبانوا متحاذيين مع المربع. اعتمد على عينك مش القياس بس.'],
+ ['العمق والملمس','ظل خفيف، تدرج هادي، أو ملمس نقاط يكسر التسطح من غير زحمة.'],
+ ['المسافات المتسقة','نفس الهامش حوالين كل التصاميم، ونفس المسافة بين العناصر المتشابهة.'],
+ ['التفكير التصميمي','افهم العميل، حدد المشكلة، جرّب اتجاهين، اختار واحد، واختبره مع جمهور حقيقي قبل ما تعتمده.']
+];
+const DIRSEL=$('dirsel');
+DIRSEL.innerHTML='<option value="auto">تلقائي (من البريف)</option>'+Object.entries(DIRS).map(([k,v])=>`<option value="${k}">${v.l}</option>`).join('');
+function currentDirKey(){const v=DIRSEL.value;if(v!=='auto')return v;if(SUG&&SUG.cur){let k=NICHE_DIR[SUG.cur.id]||'bold';if(SUG.mods.some(m=>m.kw.includes('luxury')))k='luxury';else if(SUG.mods.some(m=>m.kw.includes('youth'))&&k!=='playful')k='bold';return k}return 'bold'}
+function dirPick(){const k=currentDirKey();const d=DIRS[k];return {...d,id:k}}
+function contrastIssues(){
+ const pairs=[['tDark','bgLight'],['tDark','bgQuote'],['tDark','bgLetter'],['tDark','bgCardBack'],['tLight','bgBrand'],['tLight','bgDark'],['tLight','bgPost'],['tLight','bgStory1'],['tLight','bgStory2']];
+ return pairs.map(([a,b])=>({a,b,r:ratio(P[a],P[b])})).filter(x=>x.r<4.5);
+}
+function renderDesignNotes(){
+ const d=P.sty,k=d.id,nich=SUG&&SUG.cur;
+ const iss=contrastIssues();
+ let why=`<div class="sug"><h3>الاتجاه المختار: ${d.l}</h3>`;
+ why+=`<p><b>ليه الاتجاه ده؟</b> ${nich&&DIRSEL.value==='auto'?(DIR_NICHE_WHY[nich.id]||''):(DIRSEL.value==='auto'?'مفيش بريف، فاستخدمنا اتجاه جريء متوازن كبداية.':'انت اخترت الاتجاه ده بإيدك.')} ${d.why}</p>`;
+ why+=`<p><b>اللي اتطبق فعلاً في الملفات:</b> ${d.apply} وكمان: تقسيم ذهبي 62/38 في أغلفة السوشيال، واختيار لون النص حسب التباين.</p>`;
+ why+=`<p><b>إرشادات للمصمم (مش بتتطبق تلقائي):</b> ${d.guide.join('، ')}.</p>`;
+ if(iss.length)why+=`<p style="color:#b3261e"><b>تحذير تباين:</b> ${iss.map(x=>`${x.a} على ${x.b} (${x.r.toFixed(1)}:1)`).join('، ')}. المطلوب 4.5:1 على الأقل. <button type="button" class="sm" id="fixc">صلّح تلقائي</button></p>`;
+ else why+=`<p style="color:#1a7f37"><b>فحص التباين:</b> كل أزواج النص والخلفية فوق 4.5:1.</p>`;
+ why+='<div class="hint">الأداة بتختار الاتجاه بقواعد ثابتة حسب المجال والجمهور، مش ذكاء اصطناعي. القرار النهائي ليك.</div></div>';
+ $('dirnotes').innerHTML=why;
+ const f=$('fixc');if(f)f.onclick=()=>{iss.forEach(x=>{const dark=['tDark'].includes(x.a);const bgl=lum(P[x.b]);const c=bgl>.4?'#111111':'#ffffff';$('x_'+x.a).value=c;$('xc_'+x.a).value=c;$('x_'+x.a).dataset.auto='0'});generate()};
+}
+$('princ').innerHTML=DESIGN_PRINCIPLES.map(([a,b])=>`<div class="pc"><b>${a}</b><p>${b}</p></div>`).join('');
+DIRSEL.onchange=()=>{if(!$('out').hidden)generate()};
+
 let OUT=[];
 function readP(){
- P={name:$('name').value.trim()||'براندي',tag:$('tag').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim(),web:$('web').value.trim(),addr:$('addr').value.trim(),head:$('head').value.trim()||'عنوان البوست',sub:$('sub').value.trim(),quote:$('quote').value.trim()||'اقتباس',author:$('author').value.trim(),hf:$('hf').value.trim()||'Cairo',bf:$('bf').value.trim()||'Cairo',hw:$('hw').value,bw:$('bw').value,embed:$('embed').checked};
+ P={name:$('name').value.trim()||'براندي',tag:$('tag').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim(),web:$('web').value.trim(),addr:$('addr').value.trim(),head:$('head').value.trim()||'عنوان البوست',sub:$('sub').value.trim(),quote:$('quote').value.trim()||'اقتباس',author:$('author').value.trim(),hf:$('hf').value.trim()||'Cairo',bf:$('bf').value.trim()||'Cairo',hw:$('hw').value,bw:$('bw').value,embed:$('embed').checked,guides:$('guides').checked,mode:document.querySelector('input[name=mode]:checked').value};
  ROLES.forEach(([k,l,d])=>{P[k]=normHex($('t_'+k).value)||d});
  EXTRA.forEach(e=>{P[e.k]=normHex($('x_'+e.k).value)||e.def()});
+ P.sty=dirPick();
 }
 function generate(){
  readP();OUT=[];$('res').innerHTML='';
- let lastSec='';FILES.forEach(([n,label,fn,sec])=>{
+ let lastSec='';let idx=0;FILES.filter(f=>{const c=document.querySelector('#tpls input[data-k="'+f[0]+'"]');return c?c.checked:(f[4]==='all'||P.mode==='both'||P.mode===f[4])}).forEach(([n0,label,fn,sec])=>{const n=String(++idx).padStart(2,'0')+'-'+n0;
   if(sec!==lastSec){lastSec=sec;$('res').insertAdjacentHTML('beforeend',`<div class="sech">${sec}</div>`)}
   let s;try{s=fn()}catch(e){console.error(n,e);s=svg(800,200,T(780,100,'حصل خطأ في '+label,{size:30}),'err')}
   s='<?xml version="1.0" encoding="UTF-8"?>\n'+s;OUT.push({name:n+'.svg',svg:s,label});
@@ -478,7 +795,7 @@ function generate(){
   $('res').appendChild(d);
  });
  $('res').querySelectorAll('button[data-n]').forEach(b=>b.onclick=()=>{const o=OUT.find(x=>x.name===b.dataset.n+'.svg');dl(o.name,new Blob([o.svg],{type:'image/svg+xml'}))});
- $('out').hidden=false;
+ $('out').hidden=false;renderDesignNotes();
 }
 function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},2000)}
 // ---- zip (store)
