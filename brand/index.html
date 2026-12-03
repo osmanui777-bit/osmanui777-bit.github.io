@@ -34,6 +34,9 @@ button.sm{padding:7px 14px;font-size:14px}
 .item .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:8px}
 .item .bar b{font-size:15px}
 .notes li{margin-bottom:6px;font-size:14px}
+select{padding:10px;border:1px solid #d6d2ca;border-radius:10px;font:inherit;background:#fff}
+.frow{display:grid;grid-template-columns:1.3fr 1.3fr 130px auto;gap:8px;align-items:center;margin-bottom:6px;font-size:13px}
+.sech{grid-column:1/-1;font-size:20px;font-weight:800;margin:14px 0 0}
 .hint{font-size:12px;opacity:.65;margin-top:4px}
 .top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 </style>
@@ -66,7 +69,29 @@ button.sm{padding:7px 14px;font-size:14px}
 </div>
 
 <div class="card">
-<h2>٣) البيانات والنصوص</h2>
+<h2>٣) الخطوط</h2>
+<div class="drop" id="dropF">اضغط هنا لرفع ملفات الخط (ممكن تختار كل الأوزان مرة واحدة: Regular / Bold / Black ...)</div>
+<input type="file" id="ffont" accept=".otf,.ttf,.woff,.woff2" multiple hidden>
+<div id="fontlist" style="margin-top:12px"></div>
+<div class="grid2" style="margin-top:12px">
+<div><label>خط العناوين (اسم العيلة)</label><div class="col"><input type="text" id="hf" value="Thmanyah Serif Display" dir="ltr" list="fams" style="text-align:right"><select id="hw"></select></div></div>
+<div><label>خط النصوص (اسم العيلة)</label><div class="col"><input type="text" id="bf" value="Thmanyah Serif Display" dir="ltr" list="fams" style="text-align:right"><select id="bw"></select></div></div>
+</div>
+<datalist id="fams"></datalist>
+<div style="margin-top:10px"><label style="font-weight:400"><input type="checkbox" id="embed"> ضمّن الخطوط جوه ملفات الـSVG (الملفات هتكبر، المتصفح بيعرضها بالخط، الإليستريتور محتاج الخط منزّل)</label>
+<label style="font-weight:400"><input type="checkbox" id="zipfonts" checked> ضمّ ملفات الخطوط في الـZIP</label></div>
+<div class="hint">الإليستريتور بيقرأ اسم الخط والوزن، فلازم الخط يكون منزّل على جهازك بنفس الاسم. لو الاسم مش متطابق غيّره هنا.</div>
+</div>
+
+<div class="card">
+<h2>٤) ألوان النصوص والخلفيات</h2>
+<div class="grid3" id="extra"></div>
+<div style="margin-top:12px"><button class="sec sm" id="autoall" type="button">رجّع الكل تلقائي من ألوان البراند</button></div>
+<div class="hint">كل لون بيتبع ألوان البراند لحد ما تغيّره بإيدك.</div>
+</div>
+
+<div class="card">
+<h2>٥) البيانات والنصوص</h2>
 <div class="grid2">
 <div><label>اسم البراند</label><input type="text" id="name" value="نخبة"></div>
 <div><label>الشعار اللفظي (Tagline)</label><input type="text" id="tag" value="جودة تصنع الفرق"></div>
@@ -78,8 +103,6 @@ button.sm{padding:7px 14px;font-size:14px}
 <div><label>نص فرعي للبوست</label><input type="text" id="sub" value="عروض خاصة طول الأسبوع"></div>
 <div><label>اقتباس لقالب الاقتباس</label><input type="text" id="quote" value="التميز عادة مش حدث عابر"></div>
 <div><label>اسم صاحب الاقتباس</label><input type="text" id="author" value="فريق نخبة"></div>
-<div><label>اسم الخط (لازم يكون منزّل عندك)</label><input type="text" id="font" value="Thmanyah Serif Display" dir="ltr" style="text-align:right"></div>
-<div><label>ملف الخط للمعاينة فقط (اختياري)</label><input type="file" id="ffont" accept=".otf,.ttf,.woff,.woff2"><div class="hint">الملفات بتتصدّر باسم الخط، وبتتفتح بنفس الخط في الإليستريتور لو منزّل عندك.</div></div>
 </div>
 <div style="margin-top:16px" class="top"><button id="go">اطلع الهوية</button></div>
 </div>
@@ -145,7 +168,6 @@ function bind(drop,inp,pv,set){
  $(inp).onchange=async e=>{try{const l=await readLogo(e.target.files[0]);set(l);if(l){$(pv).src=l.thumb;$(pv).hidden=false}}catch(x){alert('مقدرتش أقرأ الملف ده. جرّب SVG أو PNG تاني.')}};
 }
 bind('drop1','f1','pv1',l=>L1=l);bind('drop2','f2','pv2',l=>L2=l);
-$('ffont').onchange=async e=>{const f=e.target.files[0];if(!f)return;const buf=await f.arrayBuffer();const ff=new FontFace($('font').value.trim()||'CustomFont',buf);await ff.load();document.fonts.add(ff);if(!$('out').hidden)generate();};
 
 // ---- logo markup. variant: null (original) or hex (single colour)
 function recolor(s,c){
@@ -179,26 +201,28 @@ function symbol(L,variant,id){
 }
 
 // ---- svg helpers
-const FF=()=>`'${P.font}', 'Thmanyah Serif Display', Cairo, 'Noto Sans Arabic', Tahoma, sans-serif`;
+const FB=()=>`'${P.bf}', Cairo, 'Noto Sans Arabic', Tahoma, sans-serif`;
+const FH=()=>`'${P.hf}', Cairo, 'Noto Sans Arabic', Tahoma, sans-serif`;
+const FF=FB;
 function T(x,y,txt,o={}){
- return `<text id="${o.id||'text'}" x="${x}" y="${y}" font-family="${esc(FF())}" font-size="${o.size||32}" font-weight="${o.weight||400}" fill="${o.fill||P.dark}" text-anchor="${o.anchor||'end'}"${o.op?` fill-opacity="${o.op}"`:''} xml:lang="ar">${esc(/[\u0600-\u06FF]/.test(txt)?'\u200F'+txt+'\u200F':txt)}</text>`;
+ return `<text id="${o.id||'text'}" x="${x}" y="${y}" font-family="${esc((o.weight||400)>=600?FH():FB())}" font-size="${o.size||32}" font-weight="${(o.weight||400)>=600?P.hw:P.bw}" fill="${o.fill||P.tDark}" text-anchor="${o.anchor||'end'}"${o.op?` fill-opacity="${o.op}"`:''} xml:lang="ar">${esc(/[\u0600-\u06FF]/.test(txt)?'\u200F'+txt+'\u200F':txt)}</text>`;
 }
 function wrap(txt,n){const w=String(txt).split(/\s+/),out=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>n&&c){out.push(c);c=x}else c=(c+' '+x).trim()});if(c)out.push(c);return out}
 function lines(x,y,txt,n,o,lh){return wrap(txt,n).map((l,i)=>T(x,y+i*lh,l,o)).join('')}
 function R(x,y,w,h,fill,o={}){return `<rect${o.id?` id="${o.id}"`:''} x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${o.rx?` rx="${o.rx}"`:''}${o.op?` fill-opacity="${o.op}"`:''}${o.stroke?` stroke="${o.stroke}" stroke-width="${o.sw||2}"${o.dash?` stroke-dasharray="${o.dash}"`:''}`:''}/>`}
 function C(cx,cy,r,fill,o={}){return `<circle${o.id?` id="${o.id}"`:''} cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${o.op?` fill-opacity="${o.op}"`:''}/>`}
 const G=(id,b)=>`<g id="${id}">${b}</g>`;
-const on=bg=>lum(bg)>.45?P.dark:'#ffffff';
-const onL=bg=>lum(bg)>.45?P.dark:P.light;
+const on=bg=>lum(bg)>.45?P.tDark:P.tLight;
+const onL=on;
 function svg(w,h,body,title,mm){
  const size=mm?`width="${mm[0]}mm" height="${mm[1]}mm"`:`width="${w}" height="${h}"`;
- return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ${size} viewBox="0 0 ${w} ${h}" direction="ltr" font-family="${esc(FF())}"><title>${esc(title)}</title>${body}</svg>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ${size} viewBox="0 0 ${w} ${h}" direction="ltr" font-family="${esc(FB())}">${fontDefs()}<title>${esc(title)}</title>${body}</svg>`;
 }
 const MARK=()=>L2||L1;
 
 // ---- generators
 function gPalette(){
- const W=1600,H=1000;let b=G('background',R(0,0,W,H,P.light));
+ const W=1600,H=1000;let b=G('background',R(0,0,W,H,P.bgLight));
  b+=G('title',T(W-80,120,'لوحة الألوان',{size:64,weight:800})+T(W-80,170,P.name,{size:30,op:.6}));
  let sw='';const cw=270,gap=30,x0=W-80-cw;
  ROLES.forEach(([k,l],i)=>{
@@ -216,20 +240,20 @@ function gPalette(){
 }
 function gLogo(kind){
  const W=1600,H=1000;let bg,v,cap,bgc;
- if(kind==='light'){bgc=P.light;v=null;cap='على خلفية فاتحة (الألوان الأصلية)'}
- if(kind==='dark'){bgc=P.dark;v=P.light;cap='على خلفية داكنة (لون واحد فاتح)'}
- if(kind==='primary'){bgc=P.primary;v='#ffffff';cap='على اللون الأساسي (أبيض)'}
+ if(kind==='light'){bgc=P.bgLight;v=null;cap='على خلفية فاتحة (الألوان الأصلية)'}
+ if(kind==='dark'){bgc=P.bgDark;v=P.tLight;cap='على خلفية داكنة (لون واحد فاتح)'}
+ if(kind==='primary'){bgc=P.bgBrand;v=P.tLight;cap='على اللون الأساسي (أبيض)'}
  if(kind==='mono'){bgc='#ffffff';v='#000000';cap='أبيض وأسود (لون واحد)'}
  let b=G('background',R(0,0,W,H,bgc))+logo(L1,v,{x:300,y:230,w:1000,h:540});
  b+=G('caption',T(W/2,930,cap,{size:28,fill:on(bgc),anchor:'middle',op:.6}));
  return svg(W,H,b,'Logo '+kind);
 }
 function gIcon(){
- const S=1000;let b=G('background',R(0,0,S,S,P.primary,{rx:220}))+logo(MARK(),'#ffffff',{x:200,y:200,w:600,h:600});
+ const S=1000;let b=G('background',R(0,0,S,S,P.bgBrand,{rx:220}))+logo(MARK(),P.tLight,{x:200,y:200,w:600,h:600});
  return svg(S,S,b,'Icon');
 }
 function gPattern(){
- const S=1600,id='pm'+uid(),M=MARK();let b=G('background',R(0,0,S,S,P.primary));
+ const S=1600,id='pm'+uid(),M=MARK();let b=G('background',R(0,0,S,S,P.bgBrand));
  const m=logoSize(M),cell=400;let u='';
  const bw=220,f=fit(m,{x:0,y:0,w:bw,h:bw});
  for(let r=0;r<5;r++)for(let c=-1;c<5;c++){
@@ -237,7 +261,7 @@ function gPattern(){
   const alt=(r+c)%2===0;
   u+=`<use href="#${id}${alt?'a':'b'}" x="${(cx-f.w/2).toFixed(1)}" y="${(cy-f.h/2).toFixed(1)}" width="${f.w.toFixed(1)}" height="${f.h.toFixed(1)}"/>`;
  }
- const defs=`<defs>${symbol(M,P.light,id+'a').replace(/<symbol id="[^"]+"/,`<symbol id="${id}a" opacity="0.22"`)}${symbol(M,P.accent,id+'b').replace(/<symbol id="[^"]+"/,`<symbol id="${id}b" opacity="0.5"`)}</defs>`;
+ const defs=`<defs>${symbol(M,P.tLight,id+'a').replace(/<symbol id="[^"]+"/,`<symbol id="${id}a" opacity="0.22"`)}${symbol(M,P.accent,id+'b').replace(/<symbol id="[^"]+"/,`<symbol id="${id}b" opacity="0.5"`)}</defs>`;
  return svg(S,S,defs+b+G('pattern',u),'Pattern');
 }
 function contactRows(x,y,gap,fill,size,dotFill){
@@ -248,10 +272,10 @@ function contactRows(x,y,gap,fill,size,dotFill){
 function gCard(){
  const W=2300,H=700;let b=G('artboard',R(0,0,W,H,'#d9d5cc'));
  // front
- let f=R(50,50,1050,600,P.primary,{id:'card-front-bg'})+R(50,590,1050,60,P.accent,{id:'accent-bar'})+C(1000,150,260,P.secondary,{op:.25,id:'shape'})+logo(L1,'#ffffff',{x:250,y:150,w:650,h:260})+T(575,500,P.tag,{size:36,fill:onL(P.primary),anchor:'middle',op:.9,id:'tagline'});
+ let f=R(50,50,1050,600,P.bgBrand,{id:'card-front-bg'})+R(50,590,1050,60,P.accent,{id:'accent-bar'})+C(1000,150,260,P.secondary,{op:.25,id:'shape'})+logo(L1,P.tLight,{x:250,y:150,w:650,h:260})+T(575,500,P.tag,{size:36,fill:on(P.bgBrand),anchor:'middle',op:.9,id:'tagline'});
  b+=`<clipPath id="cf"><rect x="50" y="50" width="1050" height="600"/></clipPath>`+G('front',`<g clip-path="url(#cf)">${f}</g>`);
  // back
- let k=R(1200,50,1050,600,P.light,{id:'card-back-bg'})+R(1200,50,24,600,P.primary,{id:'side-bar'})+R(1224,50,10,600,P.accent,{id:'side-bar-2'});
+ let k=R(1200,50,1050,600,P.bgCardBack,{id:'card-back-bg'})+R(1200,50,24,600,P.primary,{id:'side-bar'})+R(1224,50,10,600,P.accent,{id:'side-bar-2'});
  k+=T(2170,190,'اسم صاحب الكارت',{size:62,weight:800,id:'person-name'})+T(2170,255,'المسمى الوظيفي  |  '+P.name,{size:30,fill:P.primary,weight:600,id:'job'});
  k+=R(1620,290,550,3,P.secondary,{id:'divider'});
  k+=contactRows(2150,370,70,P.dark,30,P.secondary);
@@ -260,7 +284,7 @@ function gCard(){
  return svg(W,H,b,'Business card',[W*25.4/300*1.0,H*25.4/300*1.0].map(v=>v.toFixed(1)));
 }
 function gLetter(){
- const W=794,H=1123;let b=G('background',R(0,0,W,H,'#ffffff'));
+ const W=794,H=1123;let b=G('background',R(0,0,W,H,P.bgLetter));
  b+=G('header',R(0,0,W,16,P.primary)+R(0,16,W,5,P.accent)+logo(L1,null,{x:W-60-230,y:50,w:230,h:90})+T(60,100,P.tag,{size:15,fill:P.primary,anchor:'start',weight:600,id:'tagline'}));
  b+=G('body',T(W-60,230,'التاريخ:  ٠١ / ٠١ / ٢٠٢٧',{size:15})+T(W-60,270,'السادة / ...............................',{size:17,weight:800})+T(W-60,310,'تحية طيبة وبعد،',{size:16})+[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>R(60+(i%5===4?200:0),350+i*30,W-120-(i%5===4?200:0),8,P.dark,{op:.1,id:'line'})).join('')+T(60,820,'وتفضلوا بقبول فائق الاحترام،',{size:16,anchor:'start'})+T(60,860,P.name,{size:20,weight:800,anchor:'start',fill:P.primary}));
  b+=G('footer',R(60,1010,W-120,2,P.primary)+contactRows(W-60,1052,0,P.dark,13,P.secondary).replace(/x="/g,'x="')+R(0,H-16,W,16,P.primary));
@@ -270,15 +294,15 @@ function gLetter(){
  return svg(W,H,b,'Letterhead',[210,297]);
 }
 function gPost1(){
- const S=1080;let b=G('background',R(0,0,S,S,P.primary)+C(1000,120,360,P.secondary,{op:.9,id:'circle-1'})+C(80,1000,260,P.accent,{op:.9,id:'circle-2'})+C(1000,120,220,P.primary,{op:.35,id:'circle-3'}));
- b+=logo(L1,'#ffffff',{x:S-80-260,y:70,w:260,h:130});
- b+=G('headline',lines(S-90,520,P.head,12,{size:104,weight:800,fill:'#ffffff',id:'headline'},130));
- b+=G('sub',T(S-90,520+wrap(P.head,12).length*130+30,P.sub,{size:42,fill:onL(P.primary),op:.9,id:'subtitle'}));
+ const S=1080;let b=G('background',R(0,0,S,S,P.bgPost)+C(1000,120,360,P.secondary,{op:.9,id:'circle-1'})+C(80,1000,260,P.accent,{op:.9,id:'circle-2'})+C(1000,120,220,P.primary,{op:.35,id:'circle-3'}));
+ b+=logo(L1,P.tLight,{x:S-80-260,y:70,w:260,h:130});
+ b+=G('headline',lines(S-90,520,P.head,12,{size:104,weight:800,fill:P.tLight,id:'headline'},130));
+ b+=G('sub',T(S-90,520+wrap(P.head,12).length*130+30,P.sub,{size:42,fill:on(P.bgPost),op:.9,id:'subtitle'}));
  b+=G('cta',R(S-90-420,910,420,86,P.accent,{rx:43,id:'pill'})+T(S-90-210,968,P.web||P.name,{size:34,weight:800,fill:on(P.accent),anchor:'middle',id:'cta-text'}));
  return svg(S,S,b,'Social post');
 }
 function gPost2(){
- const S=1080;let b=G('background',R(0,0,S,S,P.light)+R(0,0,S,26,P.primary)+R(0,26,S,10,P.accent));
+ const S=1080;let b=G('background',R(0,0,S,S,P.bgQuote)+R(0,0,S,26,P.primary)+R(0,26,S,10,P.accent));
  b+=G('quote-mark',T(S-90,330,'”',{size:420,weight:800,fill:P.secondary,id:'mark'}));
  b+=G('quote',lines(S-90,520,P.quote,16,{size:86,weight:800,fill:P.dark,id:'quote-text'},116));
  const y=520+wrap(P.quote,16).length*116;
@@ -288,16 +312,16 @@ function gPost2(){
 }
 function gStory(){
  const W=1080,H=1920;const gid=uid()+'g';
- let b=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.primary}"/><stop offset="1" stop-color="${P.dark}"/></linearGradient></defs>`+G('background',R(0,0,W,H,`url(#${gid})`)+C(900,1500,420,P.secondary,{op:.25,id:'circle-1'})+C(100,400,240,P.accent,{op:.18,id:'circle-2'}));
- b+=logo(L1,'#ffffff',{x:W/2-190,y:230,w:380,h:170});
- b+=G('headline',lines(W/2,820,P.head,11,{size:118,weight:800,fill:'#ffffff',anchor:'middle',id:'headline'},150));
- b+=G('sub',T(W/2,820+wrap(P.head,11).length*150+20,P.sub,{size:48,fill:'#ffffff',anchor:'middle',op:.85,id:'subtitle'}));
- b+=G('cta',R(W/2-260,1560,520,110,P.accent,{rx:55,id:'button'})+T(W/2,1632,'اعرف أكتر',{size:46,weight:800,fill:on(P.accent),anchor:'middle',id:'cta-text'})+T(W/2,1740,P.web||'',{size:34,fill:'#ffffff',anchor:'middle',op:.8,id:'handle'}));
+ let b=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.bgStory1}"/><stop offset="1" stop-color="${P.bgStory2}"/></linearGradient></defs>`+G('background',R(0,0,W,H,`url(#${gid})`)+C(900,1500,420,P.secondary,{op:.25,id:'circle-1'})+C(100,400,240,P.accent,{op:.18,id:'circle-2'}));
+ b+=logo(L1,P.tLight,{x:W/2-190,y:230,w:380,h:170});
+ b+=G('headline',lines(W/2,820,P.head,11,{size:118,weight:800,fill:P.tLight,anchor:'middle',id:'headline'},150));
+ b+=G('sub',T(W/2,820+wrap(P.head,11).length*150+20,P.sub,{size:48,fill:P.tLight,anchor:'middle',op:.85,id:'subtitle'}));
+ b+=G('cta',R(W/2-260,1560,520,110,P.accent,{rx:55,id:'button'})+T(W/2,1632,'اعرف أكتر',{size:46,weight:800,fill:on(P.accent),anchor:'middle',id:'cta-text'})+T(W/2,1740,P.web||'',{size:34,fill:P.tLight,anchor:'middle',op:.8,id:'handle'}));
  return svg(W,H,b,'Story');
 }
 function gGuide(){
- const W=1600,H=2900;let b=G('background',R(0,0,W,H,P.light));
- b+=G('cover',R(0,0,W,560,P.primary)+C(1450,100,330,P.secondary,{op:.85})+C(150,560,160,P.accent,{op:.9})+logo(L1,'#ffffff',{x:W-100-420,y:90,w:420,h:200})+T(W-100,430,'دليل الهوية البصرية',{size:88,weight:800,fill:'#ffffff',id:'title'})+T(W-100,500,P.name+'  |  '+P.tag,{size:34,fill:onL(P.primary),op:.9,id:'subtitle'}));
+ const W=1600,H=2900;let b=G('background',R(0,0,W,H,P.bgLight));
+ b+=G('cover',R(0,0,W,560,P.bgBrand)+C(1450,100,330,P.secondary,{op:.85})+C(150,560,160,P.accent,{op:.9})+logo(L1,P.tLight,{x:W-100-420,y:90,w:420,h:200})+T(W-100,430,'دليل الهوية البصرية',{size:88,weight:800,fill:P.tLight,id:'title'})+T(W-100,500,P.name+'  |  '+P.tag,{size:34,fill:on(P.bgBrand),op:.9,id:'subtitle'}));
  const H2=(y,t,n)=>G('heading-'+n,T(W-100,y,t,{size:54,weight:800,id:'h'})+R(W-100-160,y+22,160,8,P.secondary,{id:'rule'}));
  // 1 logo
  b+=H2(680,'١. الشعار',1);
@@ -309,36 +333,144 @@ function gGuide(){
  b+=G('colors-section',sw);
  // 3 type
  b+=H2(1880,'٣. الخطوط',3);
- b+=G('type-section',R(100,1960,W-200,430,'#ffffff',{rx:24,stroke:'#e2ded6'})+T(W-150,2060,P.font,{size:34,fill:P.primary,weight:600,id:'font-name'})+T(W-150,2190,'أبجد هوز حطي كلمن',{size:110,weight:800,id:'specimen'})+T(W-150,2290,'١٢٣٤٥٦٧٨٩٠  Aa Bb Cc 1234567890',{size:46,op:.7,id:'specimen-2'})+T(W-150,2360,'العناوين بخط عريض، والنصوص بخط عادي بمسافات أسطر مريحة.',{size:26,op:.55}));
+ b+=G('type-section',R(100,1960,W-200,430,'#ffffff',{rx:24,stroke:'#e2ded6'})+T(W-150,2060,P.hf,{size:34,fill:P.primary,weight:600,id:'font-name'})+T(W-150,2190,'أبجد هوز حطي كلمن',{size:110,weight:800,id:'specimen'})+T(W-150,2290,'١٢٣٤٥٦٧٨٩٠  Aa Bb Cc 1234567890',{size:46,op:.7,id:'specimen-2'})+T(W-150,2360,'العناوين بخط عريض، والنصوص بخط عادي بمسافات أسطر مريحة.',{size:26,op:.55}));
  // 4 usage
  b+=H2(2520,'٤. استخدام الشعار',4);
- let us='';[[P.light,null,'فاتح'],[P.dark,P.light,'داكن'],[P.primary,'#ffffff','الأساسي']].forEach(([bg,v,l],i)=>{const x=W-100-460-i*(460+30);us+=G('usage-'+i,R(x,2600,460,200,bg,{rx:18})+(lum(bg)>.85?R(x,2600,460,200,'none',{rx:18,stroke:'#d6d2ca'}):'')+logo(L1,v,{x:x+60,y:2630,w:340,h:110})+T(x+230,2782,l,{size:22,fill:on(bg),anchor:'middle',op:.6}))});
+ let us='';[[P.bgLight,null,'فاتح'],[P.bgDark,P.tLight,'داكن'],[P.bgBrand,P.tLight,'الأساسي']].forEach(([bg,v,l],i)=>{const x=W-100-460-i*(460+30);us+=G('usage-'+i,R(x,2600,460,200,bg,{rx:18})+(lum(bg)>.85?R(x,2600,460,200,'none',{rx:18,stroke:'#d6d2ca'}):'')+logo(L1,v,{x:x+60,y:2630,w:340,h:110})+T(x+230,2782,l,{size:22,fill:on(bg),anchor:'middle',op:.6}))});
  b+=G('usage-section',us);
  return svg(W,H,b,'Brand guidelines');
 }
+
+function gCardB(){
+ const W=2300,H=700;let b=G('artboard',R(0,0,W,H,'#d9d5cc'));
+ b+=`<clipPath id="cb1"><rect x="50" y="50" width="1050" height="600"/></clipPath>`+G('front',`<g clip-path="url(#cb1)">`+R(50,50,1050,600,P.bgDark,{id:'card-front-bg'})+C(200,600,330,P.bgBrand,{id:'shape-1'})+C(1000,60,180,P.secondary,{op:.35,id:'shape-2'})+logo(L1,P.tLight,{x:650,y:215,w:360,h:200})+R(1010,430,40,6,P.accent,{id:'accent'})+`</g>`);
+ let k=R(1200,50,1050,600,P.bgCardBack,{id:'card-back-bg'})+R(1200,590,1050,60,P.bgBrand,{id:'footer-bar'});
+ k+=T(2150,200,'اسم صاحب الكارت',{size:60,weight:800,id:'person-name'})+T(2150,262,'المسمى الوظيفي',{size:30,fill:P.tAccent,weight:600,id:'job'});
+ k+=contactRows(2150,360,64,P.tDark,28,P.secondary);
+ k+=T(2150,625,P.name,{size:28,fill:on(P.bgBrand),weight:800,id:'brand'});
+ b+=G('back',k);
+ return svg(W,H,b,'Business card B',[W*25.4/300,H*25.4/300].map(v=>v.toFixed(1)));
+}
+function gPost3(){
+ const S=1080;let b=G('background',R(0,0,S,S,P.bgLight)+R(0,0,400,S,P.bgBrand,{id:'panel'})+C(200,900,230,P.secondary,{op:.6,id:'circle-1'})+C(330,520,70,P.accent,{id:'circle-2'}));
+ b+=logo(L1,P.tLight,{x:50,y:60,w:300,h:140});
+ b+=G('headline',lines(S-70,360,P.head,10,{size:96,weight:800,fill:P.tDark,id:'headline'},124));
+ const y=360+wrap(P.head,10).length*124;
+ b+=G('sub',R(S-70-110,y-40,110,8,P.secondary,{id:'rule'})+lines(S-70,y+30,P.sub,20,{size:40,fill:P.tAccent,weight:600,id:'subtitle'},56));
+ b+=G('cta',R(S-70-440,930,440,84,P.bgBrand,{rx:42,id:'pill'})+T(S-70-220,987,P.web||P.name,{size:32,weight:800,fill:on(P.bgBrand),anchor:'middle',id:'cta-text'}));
+ return svg(S,S,b,'Social post split');
+}
+function gStory2(){
+ const W=1080,H=1920;
+ let b=G('background',R(0,0,W,H,P.bgBrand)+C(980,260,380,P.secondary,{op:.35,id:'circle-1'})+C(60,1700,300,P.accent,{op:.25,id:'circle-2'}));
+ b+=G('quote-mark',T(W-90,520,'”',{size:520,weight:800,fill:P.accent,id:'mark'}));
+ b+=G('quote',lines(W-90,800,P.quote,12,{size:100,weight:800,fill:P.tLight,id:'quote-text'},138));
+ const y=800+wrap(P.quote,12).length*138;
+ b+=G('author',R(W-90-130,y+10,130,8,P.accent,{id:'rule'})+T(W-90,y+90,P.author,{size:44,fill:on(P.bgBrand),op:.85,weight:600,id:'author'}));
+ b+=logo(L1,P.tLight,{x:W/2-190,y:1570,w:380,h:170});
+ return svg(W,H,b,'Story quote');
+}
+
 const FILES=[
- ['01-color-palette','لوحة الألوان',gPalette],
- ['02-logo-light','اللوجو: خلفية فاتحة',()=>gLogo('light')],
- ['03-logo-dark','اللوجو: خلفية داكنة',()=>gLogo('dark')],
- ['04-logo-primary','اللوجو: على الأساسي',()=>gLogo('primary')],
- ['05-logo-mono','اللوجو: أبيض وأسود',()=>gLogo('mono')],
- ['06-icon','الأيقونة',gIcon],
- ['07-pattern','الباترن',gPattern],
- ['08-business-card','كارت شخصي (وش وضهر)',gCard],
- ['09-letterhead','ورق رسمي A4',gLetter],
- ['10-social-post-announcement','بوست إعلان',gPost1],
- ['11-social-post-quote','بوست اقتباس',gPost2],
- ['12-social-story','ستوري',gStory],
- ['13-brand-guidelines','صفحة Brand Guidelines',gGuide]
+ ['01-color-palette','لوحة الألوان',gPalette,'الألوان واللوجو'],
+ ['02-logo-light','اللوجو: خلفية فاتحة',()=>gLogo('light'),'الألوان واللوجو'],
+ ['03-logo-dark','اللوجو: خلفية داكنة',()=>gLogo('dark'),'الألوان واللوجو'],
+ ['04-logo-primary','اللوجو: على الأساسي',()=>gLogo('primary'),'الألوان واللوجو'],
+ ['05-logo-mono','اللوجو: أبيض وأسود',()=>gLogo('mono'),'الألوان واللوجو'],
+ ['06-icon','الأيقونة',gIcon,'الألوان واللوجو'],
+ ['07-pattern','الباترن',gPattern,'الألوان واللوجو'],
+ ['08-business-card-A','كارت شخصي A (وش وضهر)',gCard,'المطبوعات'],
+ ['09-business-card-B','كارت شخصي B (داكن)',gCardB,'المطبوعات'],
+ ['10-letterhead','ورق رسمي A4',gLetter,'المطبوعات'],
+ ['11-social-post-announcement','بوست إعلان',gPost1,'السوشيال ميديا'],
+ ['12-social-post-split','بوست مقسوم',gPost3,'السوشيال ميديا'],
+ ['13-social-post-quote','بوست اقتباس',gPost2,'السوشيال ميديا'],
+ ['14-social-story','ستوري إعلان',gStory,'السوشيال ميديا'],
+ ['15-social-story-quote','ستوري اقتباس',gStory2,'السوشيال ميديا'],
+ ['16-brand-guidelines','صفحة Brand Guidelines',gGuide,'دليل الهوية']
 ];
+
+// ---- extra colour controls (auto follow brand colours until edited)
+const EXTRA=[
+ {k:'tDark',l:'لون النص على الفاتح',def:()=>cv('dark')},
+ {k:'tLight',l:'لون النص على الداكن',def:()=>'#ffffff'},
+ {k:'tAccent',l:'لون العناوين الفرعية',def:()=>cv('primary')},
+ {k:'bgLight',l:'خلفية فاتحة',def:()=>cv('light')},
+ {k:'bgDark',l:'خلفية داكنة',def:()=>cv('dark')},
+ {k:'bgBrand',l:'خلفية البراند (كروت، باترن، غلاف)',def:()=>cv('primary')},
+ {k:'bgCardBack',l:'خلفية ضهر الكارت',def:()=>cv('light')},
+ {k:'bgLetter',l:'خلفية الورق الرسمي',def:()=>'#ffffff'},
+ {k:'bgPost',l:'خلفية بوست الإعلان',def:()=>cv('primary')},
+ {k:'bgQuote',l:'خلفية بوست الاقتباس',def:()=>cv('light')},
+ {k:'bgStory1',l:'ستوري: أول التدرج',def:()=>cv('primary')},
+ {k:'bgStory2',l:'ستوري: آخر التدرج',def:()=>cv('dark')}
+];
+const cv=k=>normHex($('t_'+k).value)||ROLES.find(r=>r[0]===k)[2];
+EXTRA.forEach(e=>{
+ $('extra').insertAdjacentHTML('beforeend',`<div><label>${e.l}</label><div class="col"><input type="color" id="xc_${e.k}"><input type="text" id="x_${e.k}" dir="ltr"></div></div>`);
+ const c=$('xc_'+e.k),t=$('x_'+e.k);t.dataset.auto='1';
+ c.oninput=()=>{t.value=c.value;t.dataset.auto='0'};
+ t.oninput=()=>{t.dataset.auto='0';const h=normHex(t.value);if(h)c.value=h};
+});
+function refreshAuto(force){EXTRA.forEach(e=>{const t=$('x_'+e.k);if(force)t.dataset.auto='1';if(t.dataset.auto==='1'){t.value=e.def();$('xc_'+e.k).value=t.value}})}
+ROLES.forEach(([k])=>{$('c_'+k).addEventListener('input',()=>refreshAuto());$('t_'+k).addEventListener('input',()=>refreshAuto())});
+$('autoall').onclick=()=>refreshAuto(true);
+refreshAuto(true);
+
+// ---- fonts
+const FONTS=[];
+const WN={100:'Thin',200:'ExtraLight',300:'Light',400:'Regular',500:'Medium',600:'SemiBold',700:'Bold',800:'ExtraBold',900:'Black'};
+['hw','bw'].forEach(id=>{$(id).innerHTML=Object.entries(WN).map(([w,n])=>`<option value="${w}">${w} ${n}</option>`).join('');});
+$('hw').value='800';$('bw').value='400';
+function guessWeight(n){n=n.toLowerCase();if(/black|heavy|اسود/.test(n))return 900;if(/extra.?bold|ultra.?bold/.test(n))return 800;if(/semi.?bold|demi/.test(n))return 600;if(/bold/.test(n))return 700;if(/medium/.test(n))return 500;if(/extra.?light|ultra.?light/.test(n))return 200;if(/thin|hairline/.test(n))return 100;if(/light/.test(n))return 300;return 400}
+function guessFamily(n){return n.replace(/\.[^.]+$/,'').replace(/[-_ ](black|heavy|extra.?bold|ultra.?bold|semi.?bold|demi.?bold|bold|medium|regular|extra.?light|ultra.?light|light|thin|hairline|italic)/ig,'').replace(/[-_]+/g,' ').trim()}
+const b64=u8=>{let s='';const n=8192;for(let i=0;i<u8.length;i+=n)s+=String.fromCharCode.apply(null,u8.subarray(i,i+n));return btoa(s)};
+async function regFont(f){
+ if(f.ff){try{document.fonts.delete(f.ff)}catch(e){}}
+ try{f.ff=new FontFace(f.family,f.buf.slice(0),{weight:String(f.weight)});await f.ff.load();document.fonts.add(f.ff);f.err=''}catch(e){f.err='الملف ده مش خط صالح'}
+}
+function drawFonts(){
+ $('fontlist').innerHTML='';
+ FONTS.forEach((f,i)=>{
+  const d=document.createElement('div');d.className='frow';
+  d.innerHTML=`<span dir="ltr" style="text-align:right">${esc(f.file.name)}${f.err?' ⚠ '+f.err:''}</span><input type="text" dir="ltr" value="${esc(f.family)}" style="text-align:right"><select>${Object.entries(WN).map(([w,n])=>`<option value="${w}"${+w===f.weight?' selected':''}>${w} ${n}</option>`).join('')}</select><button class="sm sec" type="button">حذف</button>`;
+  const [fam,sel,del]=[d.children[1],d.children[2],d.children[3]];
+  fam.onchange=async()=>{f.family=fam.value.trim();await regFont(f);syncFam();afterFont()};
+  sel.onchange=async()=>{f.weight=+sel.value;await regFont(f);afterFont()};
+  del.onclick=()=>{try{document.fonts.delete(f.ff)}catch(e){}FONTS.splice(i,1);drawFonts();syncFam();afterFont()};
+  $('fontlist').appendChild(d);
+ });
+}
+function syncFam(){const fams=[...new Set(FONTS.map(f=>f.family))];$('fams').innerHTML=fams.map(x=>`<option value="${esc(x)}">`).join('')}
+function afterFont(){if(!$('out').hidden)generate()}
+$('dropF').onclick=()=>$('ffont').click();
+$('ffont').onchange=async e=>{
+ const first=!FONTS.length;
+ for(const file of e.target.files){const f={file,buf:await file.arrayBuffer(),family:guessFamily(file.name)||'Custom',weight:guessWeight(file.name)};await regFont(f);FONTS.push(f)}
+ e.target.value='';drawFonts();syncFam();
+ if(first&&FONTS.length){const fam=FONTS[0].family;$('hf').value=fam;$('bf').value=fam;const ws=FONTS.filter(f=>f.family===fam).map(f=>f.weight);
+  const near=(t)=>ws.reduce((a,b)=>Math.abs(b-t)<Math.abs(a-t)?b:a);$('hw').value=near(800);$('bw').value=near(400)}
+ afterFont();
+};
+$('hf').onchange=$('bf').onchange=$('hw').onchange=$('bw').onchange=$('embed').onchange=afterFont;
+function fontDefs(){
+ if(!P.embed||!FONTS.length)return '';
+ const used=FONTS.filter(f=>(f.family===P.hf&&f.weight==P.hw)||(f.family===P.bf&&f.weight==P.bw));
+ if(!used.length)return '';
+ const mime={otf:'font/otf',ttf:'font/ttf',woff:'font/woff',woff2:'font/woff2'};
+ return '<defs><style>'+used.map(f=>{if(!f.b64)f.b64=b64(new Uint8Array(f.buf));const ex=f.file.name.split('.').pop().toLowerCase();return `@font-face{font-family:'${f.family}';font-weight:${f.weight};src:url(data:${mime[ex]||'font/otf'};base64,${f.b64})}`}).join('')+'</style></defs>';
+}
+
 let OUT=[];
 function readP(){
- P={name:$('name').value.trim()||'براندي',tag:$('tag').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim(),web:$('web').value.trim(),addr:$('addr').value.trim(),head:$('head').value.trim()||'عنوان البوست',sub:$('sub').value.trim(),quote:$('quote').value.trim()||'اقتباس',author:$('author').value.trim(),font:$('font').value.trim()||'Thmanyah Serif Display'};
+ P={name:$('name').value.trim()||'براندي',tag:$('tag').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim(),web:$('web').value.trim(),addr:$('addr').value.trim(),head:$('head').value.trim()||'عنوان البوست',sub:$('sub').value.trim(),quote:$('quote').value.trim()||'اقتباس',author:$('author').value.trim(),hf:$('hf').value.trim()||'Cairo',bf:$('bf').value.trim()||'Cairo',hw:$('hw').value,bw:$('bw').value,embed:$('embed').checked};
  ROLES.forEach(([k,l,d])=>{P[k]=normHex($('t_'+k).value)||d});
+ EXTRA.forEach(e=>{P[e.k]=normHex($('x_'+e.k).value)||e.def()});
 }
 function generate(){
  readP();OUT=[];$('res').innerHTML='';
- FILES.forEach(([n,label,fn])=>{
+ let lastSec='';FILES.forEach(([n,label,fn,sec])=>{
+  if(sec!==lastSec){lastSec=sec;$('res').insertAdjacentHTML('beforeend',`<div class="sech">${sec}</div>`)}
   let s;try{s=fn()}catch(e){console.error(n,e);s=svg(800,200,T(780,100,'حصل خطأ في '+label,{size:30}),'err')}
   s='<?xml version="1.0" encoding="UTF-8"?>\n'+s;OUT.push({name:n+'.svg',svg:s,label});
   const d=document.createElement('div');d.className='item';
@@ -363,8 +495,9 @@ function makeZip(files){
  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/zip'});
 }
-$('zipbtn').onclick=()=>{const enc=new TextEncoder();const files=OUT.map(o=>({name:'brand-kit/'+o.name,data:enc.encode(o.svg)}));
- const pal='Brand colors\n'+ROLES.map(([k,l])=>`${k}: ${P[k]}`).join('\n')+'\nfont: '+P.font+'\n';files.push({name:'brand-kit/colors.txt',data:enc.encode(pal)});
+$('zipbtn').onclick=()=>{readP();const enc=new TextEncoder();const files=OUT.map(o=>({name:'brand-kit/'+o.name,data:enc.encode(o.svg)}));
+ const pal='Brand colors\n'+ROLES.map(([k,l])=>`${k}: ${P[k]}`).join('\n')+'\nheading font: '+P.hf+' '+P.hw+'\nbody font: '+P.bf+' '+P.bw+'\n'+EXTRA.map(e=>e.k+': '+P[e.k]).join('\n')+'\n';files.push({name:'brand-kit/colors.txt',data:enc.encode(pal)});
+ if($('zipfonts').checked)FONTS.forEach(f=>files.push({name:'brand-kit/fonts/'+f.file.name,data:new Uint8Array(f.buf)}));
  dl('brand-kit.zip',makeZip(files));$('zipmsg').textContent='تم تجهيز الملف.'};
 $('go').onclick=generate;
 </script>
