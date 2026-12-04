@@ -564,12 +564,76 @@ const gCardAF=()=>cardWrap('Business card front A',b=>fullR(b,-b,600+2*b,P.bgBra
 const gCardAB=()=>cardWrap('Business card back A',b=>fullR(b,-b,600+2*b,P.bgCardBack,'card-back-bg')+R(-b,-b,24+b,600+2*b,P.primary,{id:'side-bar'})+R(24,-b,10,600+2*b,P.accent,{id:'side-bar-2'})+T(970,140,'اسم صاحب الكارت',{size:62,weight:800,id:'person-name'})+T(970,205,'المسمى الوظيفي  |  '+P.name,{size:30,fill:P.primary,weight:600,id:'job'})+R(420,240,550,3,P.secondary,{id:'divider'})+contactRows(950,320,70,P.dark,30,P.secondary)+logo(L1,null,{x:100,y:430,w:260,h:130},'logo'));
 const gCardBF=()=>cardWrap('Business card front B',b=>fullR(b,-b,600+2*b,P.bgDark,'card-front-bg')+C(150,550,330,P.bgBrand,{id:'shape-1'})+C(950,10,180,P.secondary,{op:.35,id:'shape-2'})+logo(L1,P.tLight,{x:600,y:165,w:360,h:200})+R(960,380,40,6,P.accent,{id:'accent'}));
 const gCardBB=()=>cardWrap('Business card back B',b=>fullR(b,-b,600+2*b,P.bgCardBack,'card-back-bg')+fullR(b,540,60+b,P.bgBrand,'footer-bar')+T(950,150,'اسم صاحب الكارت',{size:60,weight:800,id:'person-name'})+T(950,212,'المسمى الوظيفي',{size:30,fill:P.tAccent,weight:600,id:'job'})+contactRows(950,310,64,P.tDark,28,P.secondary)+T(950,578,P.name,{size:28,fill:on(P.bgBrand),weight:800,id:'brand'}));
+// ---- logo variants, type sheet, email signature, invoice/quote
+function gLogoVariants(){
+ const W=2400,H=1320,cw=720,ch=560,M=80,G_=40;let b=G('background',R(0,0,W,H,'#ebe8e1'));
+ const hasMark=!!L2;
+ const cells=[];
+ const cell=(i,bg,lbl,fn)=>{const col=i%3,row=Math.floor(i/3),x=W-M-cw-col*(cw+G_),y=M+row*(ch+G_);
+  b+=G('variant-'+(i+1),R(x,y,cw,ch,bg,{rx:24,id:'panel'})+fn(x,y)+T(x+cw-30,y+ch-30,lbl,{size:28,fill:on(bg),op:.6,id:'caption'}))};
+ const nm=(x,y,sz,c,anc)=>T(x,y,P.name,{size:sz,weight:800,fill:c,anchor:anc||'end',id:'wordmark'});
+ cell(0,'#ffffff','أفقي (أيقونة + الاسم)'+(hasMark?'':' – اللوجو الأساسي'),(x,y)=>hasMark?logo(L2,null,{x:x+cw-80-190,y:y+ch/2-130,w:190,h:190})+nm(x+cw-80-190-30,y+ch/2+25,P.name.length>10?84:110,P.dark):logo(L1,null,{x:x+60,y:y+120,w:cw-120,h:240}));
+ cell(1,'#ffffff','عمودي (أيقونة فوق الاسم)'+(hasMark?'':' – اللوجو الأساسي'),(x,y)=>hasMark?logo(L2,null,{x:x+cw/2-130,y:y+80,w:260,h:260})+nm(x+cw/2,y+440,P.name.length>10?80:104,P.dark,'middle'):logo(L1,null,{x:x+160,y:y+90,w:cw-320,h:320}));
+ cell(2,P.bgBrand,'الأيقونة لوحدها',(x,y)=>logo(MARK(),P.tLight,{x:x+cw/2-170,y:y+90,w:340,h:340}));
+ cell(3,'#ffffff','فافيكون (16 / 32 / 48 / 64 بكسل، مكبّرة ٣×)',(x,y)=>{let s='',cx=x+cw-70;[16,32,48,64].forEach(px=>{const z=px*3;cx-=z;const cy=y+ch/2-z/2-10;s+=R(cx,cy,z,z,P.bgBrand,{rx:Math.round(z*.22),id:'favicon-'+px})+logo(MARK(),P.tLight,{x:cx+z*.16,y:cy+z*.16,w:z*.68,h:z*.68});s+=T(cx+z/2,cy+z+44,px+'px',{size:24,fill:'#555',anchor:'middle'});cx-=30});return s});
+ cell(4,'#ffffff','أسود (لون واحد)',(x,y)=>logo(L1,'#000000',{x:x+60,y:y+120,w:cw-120,h:240}));
+ cell(5,'#111111','أبيض على داكن (لون واحد)',(x,y)=>logo(L1,'#ffffff',{x:x+60,y:y+120,w:cw-120,h:240}));
+ return svg(W,H,b,'Logo variants');
+}
+function gTypeSheet(){
+ const W=1600,H=2000;let b=G('background',R(0,0,W,H,P.bgLight));
+ b+=G('header',R(0,0,W,300,P.bgBrand)+T(W-100,150,'نظام الخطوط',{size:84,weight:800,fill:P.tLight,id:'title'})+T(W-100,215,P.name+'  |  '+P.hf+' + '+P.bf,{size:32,fill:on(P.bgBrand),op:.85,id:'sub'})+logo(L1,P.tLight,{x:100,y:70,w:340,h:160}));
+ b+=G('specimen',T(W-100,520,'أبجد هوز حطي كلمن',{size:130,weight:800,fill:P.primary,id:'specimen'})+T(W-100,590,'خط العناوين: '+P.hf+'  ·  وزن '+P.hw,{size:30,op:.65})+T(W-100,660,'ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي',{size:40})+T(W-100,725,'٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩   0 1 2 3 4 5 6 7 8 9',{size:40})+T(W-100,790,'خط النصوص: '+P.bf+'  ·  وزن '+P.bw,{size:30,op:.65}));
+ const rows=[['عنوان رئيسي (H1)',96,800,120,'96 / 120'],['عنوان فرعي (H2)',64,800,80,'64 / 80'],['عنوان صغير (H3)',44,600,60,'44 / 60'],['نص كبير',32,400,52,'32 / 52'],['نص عادي',26,400,42,'26 / 42'],['تعليق صغير',20,400,32,'20 / 32']];
+ let y=930,g='';
+ rows.forEach(([lbl,sz,w,lh,spec],i)=>{g+=R(100,y-sz-6,W-200,2,'#d6d2ca')+T(W-100,y+lh*0.2,i<2?P.head:(i===2?P.sub||'عنوان صغير':(i<5?'ده نص تجريبي بيوضح شكل الفقرات وحجم السطر في التصميمات':'تعليق صغير أو ملاحظة تحت الصورة')),{size:sz,weight:w,fill:i<3?P.dark:P.dark,id:'sample'});g+=T(150,y+lh*0.2,spec+' px',{size:24,anchor:'start',op:.55,fill:'#555'})+T(150,y+lh*0.2+34,lbl,{size:22,anchor:'start',op:.55,fill:'#555'});y+=lh+sz*0.35+38});
+ b+=G('hierarchy',g);
+ // colour on type
+ const yy=Math.min(y+10,1830);
+ b+=G('on-colour',[[P.bgBrand,'على لون البراند'],[P.bgDark,'على الداكن'],[P.bgBrand==P.primary?P.secondary:P.accent,'على المميز']].map(([c,l],i)=>{const w=470,x=W-100-w-i*(w+45);return R(x,yy,w,220,c,{rx:20})+T(x+w-30,yy+110,'عنوان تجريبي',{size:56,weight:800,fill:on(c)})+T(x+w-30,yy+170,l,{size:24,fill:on(c),op:.8})}).join(''));
+ return svg(W,H,b,'Type sheet');
+}
+function gEmailSig(){
+ const W=1200,H=420;let b=G('background',R(0,0,W,H,'#ffffff'));
+ b+=R(W-30,0,30,H,P.primary,{id:'side-bar'})+R(W-40,0,10,H,P.accent,{id:'side-bar-2'});
+ b+=logo(L1,null,{x:W-100-300,y:60,w:300,h:150});
+ b+=T(W-100,270,'اسم صاحب التوقيع',{size:54,weight:800,id:'person-name'})+T(W-100,320,'المسمى الوظيفي  |  '+P.name,{size:30,fill:P.primary,weight:600,id:'job'});
+ b+=R(560,60,3,300,P.secondary,{id:'divider'});
+ b+=contactRows(500,130,74,P.dark,32,P.secondary);
+ if(!P.phone&&!P.email&&!P.web&&!P.addr)b+=T(500,130,'(املأ بيانات التواصل)',{size:30,op:.5});
+ return svg(W,H,b,'Email signature');
+}
+function gDoc(kind){
+ const W=794,H=1123,isQ=kind==='quote',title=isQ?'عرض سعر':'فاتورة';let b=G('background',R(0,0,W,H,P.bgLetter));
+ b+=R(0,0,W,16,P.primary,{id:'top-bar'})+R(0,16,W,5,P.accent,{id:'top-bar-2'});
+ b+=G('header',logo(L1,null,{x:W-50-210,y:48,w:210,h:84})+T(50,92,P.name,{size:20,weight:800,anchor:'start',fill:P.primary})+T(50,118,P.tag,{size:13,anchor:'start',op:.7}));
+ b+=G('title',T(W-50,215,title,{size:54,weight:800,fill:P.primary,id:'doc-title'})+R(W-50-120,228,120,6,P.secondary,{id:'rule'}));
+ const ln=(x,y,w)=>R(x,y,w,1.5,'#cfcac0');
+ b+=G('meta',[[isQ?'رقم العرض':'رقم الفاتورة',0],['التاريخ',1],[isQ?'صالح حتى':'تاريخ الاستحقاق',2]].map(([l,i])=>T(300,190+i*30,l+':',{size:14,weight:800,anchor:'end'})+ln(60,194+i*30,230)).join(''));
+ b+=G('client',T(W-50,285,isQ?'مقدّم إلى':'فاتورة إلى',{size:15,weight:800,fill:P.primary})+[0,1,2].map(i=>ln(W-50-300,320+i*28,300)).join('')+T(W-50,310,'اسم العميل / الشركة',{size:13,op:.35}));
+ // table
+ const cols=[['البند',300],['الكمية',80],['السعر',150],['الإجمالي',164]];let x=W-50,ty=380,tb='';
+ tb+=R(50,ty,694,38,P.bgBrand,{id:'table-head'});
+ cols.forEach(([l,w])=>{tb+=T(x-14,ty+25,l,{size:15,weight:800,fill:on(P.bgBrand)});x-=w});
+ for(let i=0;i<8;i++){const y=ty+38+i*40;if(i%2)tb+=R(50,y,694,40,mix(P.bgLetter,P.primary,.06),{id:'row-bg'});tb+=ln(50,y+40,694)}
+ tb+=T(W-64,ty+38+27,'وصف الخدمة أو المنتج',{size:14,op:.3});
+ b+=G('table',tb);
+ // totals
+ const tY=ty+38+8*40+30;
+ b+=G('totals',[['الإجمالي الفرعي',0],[isQ?'الضريبة (إن وجدت)':'الضريبة',1]].map(([l,i])=>T(330,tY+22+i*34,l,{size:15,anchor:'end'})+ln(50,tY+30+i*34,280)).join('')+R(50,tY+76,280,48,P.primary,{rx:P.sty.pill==='sharp'?0:8,id:'total-box'})+T(318,tY+108,'الإجمالي',{size:19,weight:800,fill:on(P.primary)}));
+ b+=G('notes',T(W-50,tY+22,isQ?'الشروط والملاحظات':'ملاحظات وطرق الدفع',{size:15,weight:800,fill:P.primary})+[0,1,2,3].map(i=>ln(W-50-330,tY+56+i*30,330)).join(''));
+ let fr='',xs=W-60;[['phone'],['email'],['web']].forEach(([k])=>{if(!P[k])return;fr+=G('contact-'+k,C(xs-4,1048,4,P.secondary)+T(xs-16,1053,P[k],{size:13}));xs-=230});
+ b+=G('footer',R(60,1010,W-120,2,P.primary)+fr+T(60,1053,P.addr,{size:13,anchor:'start'})+R(0,H-16,W,16,P.primary));
+ return svg(W,H,b,title+' A4',[210,297]);
+}
+const gInvoice=()=>gDoc('invoice'),gQuote=()=>gDoc('quote');
 const FILES=[
  ['color-palette','لوحة الألوان',gPalette,'الألوان واللوجو','all'],
  ['logo-light','اللوجو: خلفية فاتحة',()=>gLogo('light'),'الألوان واللوجو','all'],
  ['logo-dark','اللوجو: خلفية داكنة',()=>gLogo('dark'),'الألوان واللوجو','all'],
  ['logo-primary','اللوجو: على الأساسي',()=>gLogo('primary'),'الألوان واللوجو','all'],
  ['logo-mono','اللوجو: أبيض وأسود',()=>gLogo('mono'),'الألوان واللوجو','all'],
+ ['logo-variants','نسخ الشعار: أفقي، عمودي، أيقونة، فافيكون، لون واحد (2400×1320)',gLogoVariants,'الألوان واللوجو','all'],
  ['icon','الأيقونة',gIcon,'الألوان واللوجو','all'],
  ['pattern','الباترن',gPattern,'الألوان واللوجو','all'],
  ['pat-dots','باترن نقط (سيملس)',gPatDots,'الباترنز والتكستشر','all'],
@@ -611,6 +675,10 @@ const FILES=[
  ['social-post-x','بوست X (1600×900)',gXPost,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
  ['social-pinterest-pin','بن بنترست (1000×1500)',gPin,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
  ['social-tiktok-cover','غلاف تيك توك / ريلز (1080×1920)',gTT,'السوشيال: المحتوى (بوست وستوري وكاروسيل)','social'],
+ ['type-sheet','ورقة نظام الخطوط (1600×2000)',gTypeSheet,'دليل الهوية','all'],
+ ['email-signature','توقيع الإيميل (1200×420)',gEmailSig,'المراسلات والمستندات','all'],
+ ['invoice-A4','فاتورة A4 (210×297 مم)',gInvoice,'المراسلات والمستندات','all'],
+ ['quote-A4','عرض سعر A4 (210×297 مم)',gQuote,'المراسلات والمستندات','all'],
  ['brand-guidelines','صفحة Brand Guidelines',gGuide,'دليل الهوية','all']
 ];
 
@@ -904,11 +972,11 @@ function generate(){
   let s;try{s=fn()}catch(e){console.error(n,e);s=svg(800,200,T(780,100,'حصل خطأ في '+label,{size:30}),'err')}
   s='<?xml version="1.0" encoding="UTF-8"?>\n'+s;OUT.push({name:n+'.svg',svg:s,label});
   const d=document.createElement('div');d.className='item';
-  d.innerHTML=`<div class="pv">${s.replace(/^<\?xml[^>]*>\n/,'')}</div><div class="bar"><b>${label}</b><button class="sm" data-n="${n}">تحميل SVG</button>${/-(pat|tex)-/.test(n)?`<button class="sm sec" data-png="${n}">PNG</button>`:''}</div>`;
+  d.innerHTML=`<div class="pv">${s.replace(/^<\?xml[^>]*>\n/,'')}</div><div class="bar"><b>${label}</b><button class="sm" data-n="${n}">تحميل SVG</button>${/(-pat-|-tex-|signature)/.test(n)?`<button class="sm sec" data-png="${n}">PNG</button>`:''}</div>`;
   $('res').appendChild(d);
  });
  $('res').querySelectorAll('button[data-n]').forEach(b=>b.onclick=()=>{const o=OUT.find(x=>x.name===b.dataset.n+'.svg');dl(o.name,new Blob([o.svg],{type:'image/svg+xml'}))});
- $('res').querySelectorAll('button[data-png]').forEach(b=>b.onclick=async()=>{const o=OUT.find(x=>x.name===b.dataset.png+'.svg');const url=URL.createObjectURL(new Blob([o.svg],{type:'image/svg+xml'}));const im=await loadImg(url);const c=document.createElement('canvas');c.width=1600;c.height=1600;c.getContext('2d').drawImage(im,0,0,1600,1600);c.toBlob(bl=>dl(b.dataset.png+'.png',bl),'image/png')});
+ $('res').querySelectorAll('button[data-png]').forEach(b=>b.onclick=async()=>{const o=OUT.find(x=>x.name===b.dataset.png+'.svg');const url=URL.createObjectURL(new Blob([o.svg],{type:'image/svg+xml'}));const im=await loadImg(url);const c=document.createElement('canvas');const vm=o.svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);c.width=Math.round(vm[1]);c.height=Math.round(vm[2]);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(bl=>dl(b.dataset.png+'.png',bl),'image/png')});
  $('out').hidden=false;renderDesignNotes();
 }
 function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},2000)}
