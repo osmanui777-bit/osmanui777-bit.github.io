@@ -453,9 +453,12 @@
     world.style.transform = 'translate(' + view.x + 'px, ' + view.y + 'px) scale(' + view.s + ')';
   }
 
+  var CONTENT_W = 784;
+
   function home() {
     var w = canvas.clientWidth || 900;
-    view = { x: 0, y: 0, s: Math.min(1, +(w / 820).toFixed(2)) };
+    var s = Math.min(1, +((w - 32) / CONTENT_W).toFixed(2));
+    view = { x: Math.max(0, Math.round((w - CONTENT_W * s) / 2)), y: 0, s: s };
     applyView();
   }
 
