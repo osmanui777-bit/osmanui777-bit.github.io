@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مساعد البرومت</title>
+<meta name="description" content="مساعد برومت للصور الإعلانية: فكرة، برومت إنجليزي، برومت سلبي، و٣ أفكار تانية.">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="pw-page">
+  <header class="pw-head">
+    <h1>مساعد البرومت</h1>
+    <p>اكتب فكرة الصورة، اختار المقاس، واضغط «ابني البرومتات». هيطلعلك برومت إنجليزي جاهز، وتحته البرومت السلبي، ومعاه ٣ أفكار تانية تبعتها للديزاينر.</p>
+  </header>
+
+  <div class="pw-bar">
+    <button class="pw-btn is-quiet" data-act="zoom-in" aria-label="تكبير">＋</button>
+    <button class="pw-btn is-quiet" data-act="zoom-out" aria-label="تصغير">－</button>
+    <button class="pw-btn is-quiet" data-act="reset">إعادة العرض</button>
+    <button class="pw-btn is-quiet" data-act="fit">عرض الكل</button>
+    <span class="pw-spacer"></span>
+    <button class="pw-btn is-primary" data-act="copy-all" disabled>انسخ الأربعة</button>
+  </div>
+
+  <div class="pw-canvas" id="canvas">
+    <div class="pw-world" id="world">
+      <svg class="pw-edges" id="edges" width="820" height="1460" aria-hidden="true"></svg>
+    </div>
+  </div>
+
+  <p class="pw-foot">التوليد مش هنا: انسخ البرومت والزقه في ميوز أو أي أداة توليد صور. ولو عايز المساعد يولّدهم، ابعتله البرومت على واتساب.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
