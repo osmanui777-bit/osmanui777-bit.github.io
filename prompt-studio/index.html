@@ -271,11 +271,18 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
 #prompt{min-height:150px}
 
 .adv-panel[hidden]{display:none !important}
-/* all 10 presets visible, two rows of five */
-.presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;overflow:visible}
-.preset{width:auto}
-.preset img{height:66px}
+/* preset tabs + horizontal strip inside each group */
+.presets{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding-bottom:6px}
+.preset{width:84px}
+.preset img{height:70px}
 .preset span{font-size:10px}
+.preset-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.tab{
+  border:1px solid var(--line);background:#0b0d11;color:var(--muted);border-radius:9px;
+  padding:5px 11px;font-size:11.5px;cursor:pointer;transition:.15s;font-family:inherit
+}
+.tab:hover{color:var(--text);border-color:#333a47}
+.tab.on{border-color:rgba(217,162,74,.6);color:var(--accent-2);background:var(--accent-soft)}
 
 </style>
 </head>
@@ -329,8 +336,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     </div>
 
     <div class="sec">
-      <label class="lbl" for="briefEn">الوصف بالإنجليزي <em>مولّد تلقائي — عدّله لو حبيت</em></label>
-      <textarea id="briefEn" placeholder="Scene description in English"></textarea>
+      <textarea id="briefEn" hidden aria-hidden="true"></textarea>
       <div class="ref-meta" id="transNote"></div>
     </div>
 
@@ -405,7 +411,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
         <span class="frame-corner bl"></span><span class="frame-corner br"></span>
         <div class="frame-tag" id="frameTag">50mm · EYE LEVEL · 4:5</div>
       </div>
-      <div class="stage-hint">اسحب = لف حوالين الموديل · كليك على أي جزء تختاره · سكرول = قرب/بعد</div>
+      <div class="stage-hint">اسحب على أي مفصل تحرّكه · اسحب في الفراغ تلف الكاميرا · كليك تختار المفصل</div>
     </div>
 
     <div class="presets-wrap">
@@ -413,19 +419,21 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
         <span class="eyebrow">الوضعية</span>
         <span class="presets-note">اضغط وضعية — البرومت بيتغيّر فورًا</span>
       </div>
+      <div class="preset-tabs" id="presetTabs"></div>
       <div class="presets" id="presets"></div>
     </div>
 
     <div class="controls">
       <div class="controls-head">
         <span class="eyebrow">الكاميرا</span>
-        <button class="ghost-btn sm" id="advBtn">تعديل متقدم</button>
       </div>
       <div class="sliders" id="camSliders"></div>
     </div>
 
-    <div class="controls adv-panel" id="advPanel" hidden>
-      <div class="eyebrow">المفصل المختار</div>
+    <div class="controls" id="jointPanel">
+      <div class="controls-head">
+        <span class="eyebrow">المفصل المختار — كليك على أي جزء في المجسم</span>
+      </div>
       <div class="chips" id="jointChips"></div>
       <div class="sliders" id="jointSliders"></div>
       <button class="mini-link" id="resetPose">رجّع الوضعية زي ما كانت</button>
@@ -435,7 +443,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   <!-- ===== شمال: البرومت ===== -->
   <section class="panel panel-out">
     <div class="panel-head">
-      <h2>البرومت الأساسي</h2>
+      <h2>البرومت النهائي</h2>
       <button class="copy-btn" id="copyBtn">نسخ</button>
     </div>
     <div class="prompt-wrap">
@@ -444,11 +452,6 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     <div class="change-note"><span class="ic">◆</span><span id="changeText">أول توليد.</span></div>
     <button class="ghost-btn" id="regenBtn">توليد تاني</button>
 
-    <details class="details" id="detailsBox">
-      <summary>تفاصيل إضافية (الوضعية الرقمية والكاميرا والعدسة)</summary>
-      <pre id="details" dir="ltr"></pre>
-      <button class="ghost-btn sm" id="copyDetails">نسخ التفاصيل</button>
-    </details>
 
     <div class="out-meta">
       <span id="wordCount">0 كلمة</span>
@@ -505,7 +508,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     "مدينة": "a city", "مبنى": "a building", "سلم": "stairs", "كورنيش": "a corniche",
     "نخيل": "palm trees", "ثلج": "snow", "مطر": "rain", "خلفية": "background", "أرضية": "floor",
     "يقف": "standing", "واقف": "standing", "يقف بثبات": "standing firmly",
-    "لابس": "wearing", "لابسة": "wearing", "حاطط": "wearing", "ماسك": "holding",
+    "لابس": "wearing", "لابسة": "wearing", "لبس": "wearing", "لابسين": "wearing", "حاطط": "wearing", "ماسك": "holding",
     "بيتكلم": "talking", "بيضحك": "laughing", "بيقف": "standing", "بيمشي": "walking",
     "ماشيه": "walking", "ماشية": "walking", "بتبتسم": "smiling", "بيبتسم": "smiling",
     "بثبات": "firmly", "اضاءه": "lighting", "اضاءه ناعمه": "soft lighting",
@@ -947,6 +950,30 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     }
   }
 
+
+  var JOINT_AXES = {
+    torso: { y: "bend", x: "twist" }, head: { y: "nod", x: "turn" },
+    shR: { y: "raise", x: "fwd" }, shL: { y: "raise", x: "fwd" },
+    elR: { y: "bend" }, elL: { y: "bend" },
+    hipR: { y: "fwd", x: "out" }, hipL: { y: "fwd", x: "out" },
+    knR: { y: "bend" }, knL: { y: "bend" }
+  };
+  var AXIS_RANGE = {
+    "torso.bend": [-40, 45], "torso.twist": [-45, 45], "torso.side": [-30, 30],
+    "head.turn": [-80, 80], "head.nod": [-35, 35], "head.tilt": [-35, 35],
+    "shR.raise": [-20, 145], "shR.fwd": [-55, 90], "shL.raise": [-20, 145], "shL.fwd": [-55, 90],
+    "elR.bend": [0, 150], "elL.bend": [0, 150],
+    "hipR.fwd": [-45, 90], "hipR.out": [-10, 45], "hipL.fwd": [-45, 90], "hipL.out": [-10, 45],
+    "knR.bend": [0, 130], "knL.bend": [0, 130]
+  };
+  var dragJoint = null, dragStart = {};
+  function setAxisClamped(joint, axis, value) {
+    var r = AXIS_RANGE[joint + "." + axis] || [-180, 180];
+    var v = Math.max(r[0], Math.min(r[1], value));
+    if (!stage.pose[joint]) stage.pose[joint] = {};
+    stage.pose[joint][axis] = v;
+  }
+
   function pick(ev) {
     var rect = canvas.getBoundingClientRect();
     pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
@@ -1006,11 +1033,36 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
       dragging = true; lastX = e.clientX; lastY = e.clientY;
       downX = e.clientX; downY = e.clientY;
       canvas.setPointerCapture(e.pointerId);
+      var hitJoint = pick(e);
+      if (hitJoint) {
+        dragJoint = hitJoint;
+        stage.select(hitJoint);
+        dragStart = {};
+        var axes = JOINT_AXES[hitJoint] || {};
+        Object.keys(axes).forEach(function (k) {
+          dragStart[axes[k]] = (stage.pose[hitJoint] && stage.pose[hitJoint][axes[k]]) || 0;
+        });
+      } else {
+        dragJoint = null;
+      }
     });
     canvas.addEventListener("pointermove", function (e) {
       if (!dragging) return;
       var dx = e.clientX - lastX, dy = e.clientY - lastY;
       lastX = e.clientX; lastY = e.clientY;
+      if (dragJoint) {
+        var axes = JOINT_AXES[dragJoint] || {};
+        var totalX = e.clientX - downX, totalY = e.clientY - downY;
+        if (axes.y && dragStart[axes.y] !== undefined) {
+          setAxisClamped(dragJoint, axes.y, dragStart[axes.y] - totalY * 0.55);
+        }
+        if (axes.x && dragStart[axes.x] !== undefined && Math.abs(totalX) > 2) {
+          setAxisClamped(dragJoint, axes.x, dragStart[axes.x] + totalX * 0.45);
+        }
+        applyPose();
+        stage.onChange("pose");
+        return;
+      }
       stage.cam.az = (stage.cam.az + dx * 0.45 + 360) % 360;
       stage.cam.elev = Math.max(-40, Math.min(85, stage.cam.elev - dy * 0.3));
       applyCamera();
@@ -1018,6 +1070,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     });
     canvas.addEventListener("pointerup", function (e) {
       dragging = false;
+      dragJoint = null;
       var moved = Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY);
       if (moved < 6) {
         var j = pick(e);
@@ -1292,14 +1345,44 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   }
 
 
-  /* ---------- brief cleanup: scene sentence, never pose instructions ---------- */
-  var ACTION_RE = /^(standing|sitting|seated|walking|leaning|looking\b.*|facing\b.*|holding\b.*|turned\b.*|back to camera|arms?\b.*|hands?\b.*|legs?\b.*|head\b.*|in hand|mid-stride|posed\b.*|gazing\b.*|smiling\b.*|running\b.*)$/i;
+  /* ---------- brief cleanup: one clean scene sentence, no pose instructions ---------- */
+  var ACTION_RE = /^(standing|sitting|seated|walking|leaning|looking|facing|holding|carrying|turned|back to camera|arms?\b|hands?\b|legs?\b|head\b|in hand|mid-stride|posed|gazing|smiling|running|standing\b)/i;
   var PLACE_RE = /^(in|on|at|inside|outside|behind|beside|under|above|between|around|in front of|next to)\b/i;
-  var MOOD_WORDS = { luxurious:1, luxury:1, calm:1, premium:1, elegant:1, warm:1, dramatic:1, moody:1, minimal:1, minimalistic:1, natural:1, bright:1, dark:1, clean:1, soft:1, rich:1, quiet:1, bold:1, fresh:1, timeless:1, modern:1 };
-  var COLOR_WORDS = { white:1, black:1, brown:1, beige:1, navy:1, grey:1, gray:1, blue:1, green:1, red:1, gold:1, golden:1, silver:1, cream:1, olive:1, burgundy:1, tan:1, charcoal:1, sand:1, ivory:1 };
+  var MOOD_WORDS = { luxurious:1, luxury:1, calm:1, premium:1, elegant:1, warm:1, dramatic:1, moody:1, minimal:1, minimalistic:1,
+    natural:1, bright:1, dark:1, clean:1, soft:1, rich:1, quiet:1, bold:1, fresh:1, timeless:1, modern:1, professional:1,
+    sporty:1, cinematic:1, editorial:1, street:1, classic:1, chic:1, relaxed:1, confident:1, serious:1, friendly:1, mood:1 };
+  var COLOR_WORDS = { white:1, black:1, brown:1, beige:1, navy:1, grey:1, gray:1, blue:1, green:1, red:1, gold:1, golden:1,
+    silver:1, cream:1, olive:1, burgundy:1, tan:1, charcoal:1, sand:1, ivory:1, maroon:1, purple:1, pink:1, yellow:1,
+    orange:1, teal:1, mint:1, turquoise:1 };
+  var GARMENT = { trousers:1, pants:1, jeans:1, chinos:1, shorts:1, "t-shirt":1, tshirt:1, shirt:1, thobe:1, bisht:1,
+    kandura:1, abaya:1, jacket:1, coat:1, blazer:1, suit:1, dress:1, skirt:1, hoodie:1, sweater:1, blouse:1, vest:1,
+    scarf:1, shawl:1, ghutra:1, shemagh:1, cap:1, hat:1, shoes:1, sneakers:1, boots:1, sunglasses:1, glasses:1,
+    belt:1, kaftan:1, uniform:1, robe:1, cloak:1, watch:1, gloves:1, socks:1, sandals:1, loafers:1 };
+
+  function stripArticle(s) { return s.replace(/^(a|an|the)\s+/i, "").trim(); }
+  function isColorWord(w) { return !!COLOR_WORDS[w]; }
+  function isAdjWord(w) { return !!(COLOR_WORDS[w] || MOOD_WORDS[w]); }
+  function garmentOf(item) {
+    var words = item.toLowerCase().replace(/[^a-z\s-]/g, "").split(/\s+/);
+    for (var i = 0; i < words.length; i++) if (GARMENT[words[i]]) return words[i];
+    return null;
+  }
+  function withArticle(item, garment) {
+    var s = item.trim();
+    if (/^(a|an|the|his|her|their)\s+/i.test(s)) return s;
+    var g = garment || garmentOf(s) || "";
+    if (g && !/s$/.test(g)) return "a " + s;
+    return s;
+  }
+  function addAdjectiveToPlace(placeItem, adj) {
+    var withArticle = placeItem.replace(/^(\S+\s+(?:a|an|the)\s+)/i, function (m) { return m + adj + " "; });
+    if (withArticle !== placeItem) return withArticle;
+    return placeItem.replace(/^(\S+\s+)/, function (m) { return m + adj + " "; });
+  }
 
   function joinList(a) {
-    if (a.length <= 1) return a.join("");
+    if (!a.length) return "";
+    if (a.length === 1) return a[0];
     if (a.length === 2) return a[0] + " and " + a[1];
     return a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
   }
@@ -1309,40 +1392,61 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     if (!b) return "";
     var parts = b.split(/\s*,\s*/).filter(Boolean);
     var subject = [], place = [], mood = [], wardrobe = [], props = [];
-    var inWardrobe = false, inProps = false;
-    parts.forEach(function (item) {
-      var low = item.toLowerCase();
-      if (ACTION_RE.test(low)) { inWardrobe = false; inProps = false; return; }
-      if (PLACE_RE.test(low)) { inProps = false; place.push(item); return; }
-      if (/^wearing\b/i.test(low)) {
-        inWardrobe = true; inProps = false;
-        var restW = item.replace(/^wearing\s+/i, "");
-        if (!/^wearing$/i.test(restW)) restW.split(/ and /i).forEach(function (x) { if (x) wardrobe.push(x); });
-        return;
-      }
-      if (/^(styled with|carrying)\b/i.test(low)) {
-        inWardrobe = false; inProps = true;
-        var restP = item.replace(/^(styled with|carrying)\s+/i, "");
-        restP.split(/ and /i).forEach(function (x) { if (x) props.push(x); });
-        return;
-      }
-      if (MOOD_WORDS[low] || (/ and /.test(low) && low.split(/ and /).every(function (w) { return MOOD_WORDS[w]; }))) {
-        low.split(/ and /).forEach(function (w) { if (MOOD_WORDS[w]) mood.push(w); });
-        inWardrobe = false; inProps = false; return;
-      }
-      if (inWardrobe) {
-        if (COLOR_WORDS[low] && wardrobe.length) {
-          var prev = wardrobe[wardrobe.length - 1];
-          wardrobe[wardrobe.length - 1] = prev.replace(/^(a|an|the)\s+/i, function (m) { return m; }) && /^(a|an|the)\s/i.test(prev)
-            ? prev.replace(/^(a|an|the)\s+/i, "$1 " + item + " ")
-            : item + " " + prev;
-          return;
+    for (var i = 0; i < parts.length; i++) {
+      var item = parts[i], low = item.toLowerCase().trim();
+      var next = (i + 1 < parts.length) ? parts[i + 1].toLowerCase().trim() : "";
+
+      if (ACTION_RE.test(low)) continue;
+
+      if (PLACE_RE.test(low)) {
+        var placeItem = item;
+        while (i + 1 < parts.length && isAdjWord(parts[i + 1].toLowerCase().trim())) {
+          placeItem = addAdjectiveToPlace(placeItem, parts[i + 1].toLowerCase().trim());
+          i++;
         }
-        wardrobe.push(item); return;
+        place.push(placeItem);
+        continue;
       }
-      if (!subject.length) { subject.push(item); return; }
-      props.push(item);
-    });
+
+      if (/^(styled with|carrying)\b/i.test(low)) {
+        var restP = item.replace(/^(styled with|carrying)\s+/i, "");
+        if (!/^(styled with|carrying)$/i.test(restP)) {
+          restP.split(/ and /i).forEach(function (x) { if (x) props.push(x.trim()); });
+        }
+        continue;
+      }
+      if (/^wearing\b/i.test(low)) {
+        var restW = item.replace(/^wearing\s+/i, "");
+        if (!/^wearing$/i.test(restW)) {
+          restW.split(/ and /i).forEach(function (x) { if (x) wardrobe.push(withArticle(stripArticle(x.trim()))); });
+        }
+        continue;
+      }
+
+      if (isColorWord(low)) {
+        if (wardrobe.length) wardrobe[wardrobe.length - 1] = low + " " + stripArticle(wardrobe[wardrobe.length - 1]);
+        else if (props.length) props[props.length - 1] = low + " " + stripArticle(props[props.length - 1]);
+        else if (place.length) place[place.length - 1] = addAdjectiveToPlace(place[place.length - 1], low);
+        continue;
+      }
+
+      if (MOOD_WORDS[low] || (/ and /.test(low) && low.split(/ and /).every(function (w) { return MOOD_WORDS[w.trim()]; }))) {
+        low.split(/ and /).forEach(function (w) { if (MOOD_WORDS[w.trim()]) mood.push(w.trim()); });
+        continue;
+      }
+
+      var g = garmentOf(item);
+      if (g) {
+        var wear = stripArticle(item);
+        if (next && isColorWord(next)) { wear = next + " " + wear; i++; }
+        wardrobe.push(withArticle(wear, g));
+        continue;
+      }
+
+      if (!subject.length) { subject.push(item); continue; }
+      props.push(withArticle(item));
+    }
+
     var s = subject.join(" ").trim();
     if (place.length) s += " " + joinList(place);
     if (wardrobe.length) s += ", wearing " + joinList(wardrobe);
@@ -1352,7 +1456,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
       mood.forEach(function (m) { var k = m.toLowerCase(); if (!seen[k]) { seen[k] = 1; uniq.push(m); } });
       s += ", " + joinList(uniq);
     }
-    return s.replace(/\s+/g, " ").trim();
+    return s.replace(/\s+/g, " ").replace(/\s+,/g, ",").trim();
   }
 
   function primary(st) {
@@ -1428,7 +1532,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
 })();
 
 ;
-/* UI wiring: preset poses, advanced joint editing, two-layer prompt output. */
+/* UI wiring: grouped preset poses, advanced joint editing, one prompt output. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var Stage = window.Stage;
@@ -1442,47 +1546,81 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     hipL: { fwd: 0, out: 0, twist: 0 }, knL: { bend: 2 }
   };
 
-  var PRESETS = [
-    { id: "stand", label: "واقف", patch: {} },
-    { id: "pocket", label: "إيده في جيبه", patch: {
-      shR: { raise: 4, fwd: 16 }, elR: { bend: 48 }, shL: { raise: 4, fwd: 16 }, elL: { bend: 48 },
-      torso: { bend: 2 }, knR: { bend: 4 } } },
-    { id: "walk", label: "ماشي", patch: {
-      hipR: { fwd: 26, out: 2 }, knR: { bend: 14 }, hipL: { fwd: -20 }, knL: { bend: 32 },
-      shR: { fwd: -18 }, elR: { bend: 24 }, shL: { fwd: 18 }, elL: { bend: 26 }, torso: { twist: 7, bend: 3 } } },
-    { id: "sit", label: "قاعد", patch: {
-      rootY: -0.40, hipR: { fwd: 84, out: 6 }, knR: { bend: 86 }, hipL: { fwd: 80, out: 4 }, knL: { bend: 90 },
-      torso: { bend: -4 }, shR: { raise: 6, fwd: 24 }, elR: { bend: 40 }, shL: { raise: 6, fwd: 24 }, elL: { bend: 40 } } },
-    { id: "wall", label: "مايل على حيطة", patch: {
-      torso: { side: 11, twist: -6 }, shR: { raise: 96, fwd: 26 }, elR: { bend: 62 },
-      shL: { raise: 6, fwd: 10 }, elL: { bend: 26 }, hipR: { out: 10 }, knR: { bend: 12 },
-      hipL: { fwd: -4 }, head: { tilt: 6, turn: -8 } } },
-    { id: "product", label: "ماسك منتج قدامه", patch: {
-      shR: { raise: -12, fwd: 52, twist: 0 }, elR: { bend: 88 }, shL: { raise: -12, fwd: 48, twist: 0 }, elL: { bend: 84 },
-      head: { nod: 6 }, torso: { bend: 3 } } },
-    { id: "back", label: "باين من ضهره وبيتلف", patch: {
-      rootRotY: 160, torso: { twist: 12 }, head: { turn: 44 },
-      shR: { raise: 10, fwd: 8 }, elR: { bend: 18 }, shL: { raise: 8, fwd: 6 }, elL: { bend: 16 } } },
-    { id: "side", label: "بيبص على جنبه", patch: {
-      head: { turn: 56 }, torso: { twist: 12 }, shR: { raise: 4, fwd: 6 }, elR: { bend: 14 }, hipR: { fwd: 6, out: 4 } } },
-    { id: "onehand", label: "مرفوع إيد واحدة", patch: {
-      shR: { raise: 138, fwd: 10 }, elR: { bend: 16 }, shL: { raise: 6, fwd: 8 }, elL: { bend: 14 },
-      head: { nod: -6 }, torso: { side: -4 } } },
-    { id: "relax", label: "استرخاء", patch: {
-      torso: { twist: 4, side: 6 }, shL: { raise: 14, fwd: 6 }, elL: { bend: 28 },
-      shR: { raise: 4 }, elR: { bend: 12 }, hipR: { out: 10 }, knR: { bend: 14 }, head: { turn: 6, tilt: -8 } } }
+  /* shorthand: [raise,fwd] shoulder, bend elbow, [fwd,out] hip, bend knee, [bend,twist,side] torso, [nod,turn,tilt] head */
+  function P(o) {
+    var f = JSON.parse(JSON.stringify(BASE));
+    if (o.rootY) f.rootY = o.rootY;
+    if (o.rootRotY) f.rootRotY = o.rootRotY;
+    if (o.torso) { f.torso.bend = o.torso[0] || 0; f.torso.twist = o.torso[1] || 0; f.torso.side = o.torso[2] || 0; }
+    if (o.head) { f.head.nod = o.head[0] || 0; f.head.turn = o.head[1] || 0; f.head.tilt = o.head[2] || 0; }
+    if (o.shR) { f.shR.raise = o.shR[0]; f.shR.fwd = o.shR[1]; }
+    if (o.shL) { f.shL.raise = o.shL[0]; f.shL.fwd = o.shL[1]; }
+    if (o.elR !== undefined) f.elR.bend = o.elR;
+    if (o.elL !== undefined) f.elL.bend = o.elL;
+    if (o.hipR) { f.hipR.fwd = o.hipR[0]; f.hipR.out = o.hipR[1] || 0; }
+    if (o.hipL) { f.hipL.fwd = o.hipL[0]; f.hipL.out = o.hipL[1] || 0; }
+    if (o.knR !== undefined) f.knR.bend = o.knR;
+    if (o.knL !== undefined) f.knL.bend = o.knL;
+    return f;
+  }
+
+  var GROUPS = [
+    { id: "stand", label: "واقف" },
+    { id: "walk", label: "ماشي" },
+    { id: "sit", label: "قاعد" },
+    { id: "talk", label: "بيتكلم ويشرح" },
+    { id: "product", label: "ماسك منتج" }
   ];
 
-  function buildFull(patch) {
-    var full = JSON.parse(JSON.stringify(BASE));
-    Object.keys(patch).forEach(function (k) {
-      if (k === "rootY" || k === "rootRotY") { full[k] = patch[k]; return; }
-      if (!full[k]) full[k] = {};
-      Object.keys(patch[k]).forEach(function (ax) { full[k][ax] = patch[k][ax]; });
-    });
-    return full;
-  }
-  PRESETS.forEach(function (p) { p.full = buildFull(p.patch); });
+  var PRESETS = [
+    /* ---------- واقف ---------- */
+    { id: "stand", group: "stand", label: "واقف", pose: P({}) },
+    { id: "pocket", group: "stand", label: "إيد في جيبه", pose: P({ shR: [4, 16], elR: 48, shL: [4, 16], elL: 48, torso: [2] }) },
+    { id: "clasped", group: "stand", label: "إيدين متشبكين", pose: P({ shR: [-10, 38], elR: 74, shL: [-10, 38], elL: 74, torso: [3] }) },
+    { id: "chest", group: "stand", label: "إيدين على الصدر", pose: P({ shR: [-8, 42], elR: 114, shL: [-8, 42], elL: 114, torso: [-2] }) },
+    { id: "handwall", group: "stand", label: "إيد على الحيطة", pose: P({ shR: [88, 20], elR: 18, shL: [4, 6], elL: 14, torso: [0, 0, 6], hipR: [0, 8] }) },
+    { id: "leanwall", group: "stand", label: "مايل على حيطة", pose: P({ shR: [96, 26], elR: 62, shL: [6, 10], elL: 26, torso: [0, -6, 11], hipR: [0, 10], knR: 12, head: [0, -8, 6] }) },
+    { id: "leanchair", group: "stand", label: "مستند على كرسي", pose: P({ rootY: -0.06, torso: [8, 0, 5], shR: [70, 30], elR: 40, shL: [8, 12], elL: 20, hipR: [12, 6], knR: 20, hipL: [-6, 0], knL: 8 }) },
+    { id: "back", group: "stand", label: "ظهره للكاميرا", pose: P({ rootRotY: 160, torso: [0, 8], head: [0, 30], shR: [6, 4], elR: 14, shL: [6, 4], elL: 14 }) },
+    { id: "lookback", group: "stand", label: "بيتلف وبيبص ورا", pose: P({ rootRotY: 130, torso: [0, 20], head: [0, 40], shR: [8, 10], elR: 20, shL: [8, 10], elL: 20 }) },
+    { id: "lookdown", group: "stand", label: "باصص تحت", pose: P({ torso: [6], head: [26], shR: [2, 10], elR: 18, shL: [2, 10], elL: 18 }) },
+    { id: "lookup", group: "stand", label: "راسه لفوق", pose: P({ torso: [-4], head: [-22], shR: [4, 6], elR: 12, shL: [4, 6], elL: 12 }) },
+
+    /* ---------- ماشي ---------- */
+    { id: "walk", group: "walk", label: "مشي عادي", pose: P({ hipR: [26, 2], knR: 14, hipL: [-20, 0], knL: 32, shR: [0, -18], elR: 24, shL: [0, 18], elL: 26, torso: [3, 7] }) },
+    { id: "walkfast", group: "walk", label: "مشي سريع", pose: P({ hipR: [38, 3], knR: 22, hipL: [-30, 0], knL: 50, shR: [0, -30], elR: 60, shL: [0, 30], elL: 62, torso: [6, 10] }) },
+    { id: "walkin", group: "walk", label: "بيدخل الفريم", pose: P({ rootRotY: -60, hipR: [24, 2], knR: 12, hipL: [-18, 0], knL: 30, shR: [0, -14], elR: 20, shL: [0, 14], elL: 22, torso: [3, 6] }) },
+    { id: "walkout", group: "walk", label: "طالع منه", pose: P({ rootRotY: 120, hipR: [22, 2], knR: 12, hipL: [-16, 0], knL: 28, shR: [0, -12], elR: 18, shL: [0, 12], elL: 20, torso: [3, 4] }) },
+    { id: "walkphone", group: "walk", label: "بيمشي وبيتكلم في التليفون", pose: P({ hipR: [22, 2], knR: 12, hipL: [-16, 0], knL: 28, shR: [-10, 34], elR: 96, shL: [0, 16], elL: 24, head: [0, -6, 6] }) },
+    { id: "walkbag", group: "walk", label: "بيمشي وبيمسك شنطة", pose: P({ hipR: [24, 2], knR: 14, hipL: [-18, 0], knL: 30, shR: [0, 10], elR: 26, shL: [0, -16], elL: 22, torso: [3, 4, 4] }) },
+
+    /* ---------- قاعد ---------- */
+    { id: "sitchair", group: "sit", label: "على كرسي", pose: P({ rootY: -0.40, hipR: [84, 6], knR: 86, hipL: [80, 4], knL: 90, torso: [-4], shR: [-6, 24], elR: 40, shL: [-6, 24], elL: 40 }) },
+    { id: "sitfloor", group: "sit", label: "على الأرض", pose: P({ rootY: -0.62, hipR: [88, 14], knR: 100, hipL: [86, 12], knL: 104, torso: [6], shR: [-8, 30], elR: 60, shL: [-8, 30], elL: 60 }) },
+    { id: "sitbed", group: "sit", label: "على سرير", pose: P({ rootY: -0.34, hipR: [78, 8], knR: 92, hipL: [76, 6], knL: 96, torso: [4], shR: [-6, 26], elR: 44, shL: [-6, 26], elL: 44 }) },
+    { id: "sitstairs", group: "sit", label: "على سلم", pose: P({ rootY: -0.30, hipR: [72, 10], knR: 84, hipL: [70, 8], knL: 88, torso: [8], shR: [-8, 28], elR: 56, shL: [-8, 28], elL: 56 }) },
+    { id: "sitcross", group: "sit", label: "رجل على رجل", pose: P({ rootY: -0.40, hipR: [80, 10], knR: 92, hipL: [86, -4], knL: 96, torso: [-3], shR: [-6, 22], elR: 38, shL: [-6, 22], elL: 38 }) },
+    { id: "sitlean", group: "sit", label: "متكي لورا", pose: P({ rootY: -0.42, hipR: [76, 8], knR: 80, hipL: [74, 6], knL: 84, torso: [-16], head: [-6], shR: [-4, 14], elR: 28, shL: [-4, 14], elL: 28 }) },
+    { id: "sitfwd", group: "sit", label: "مايل لقدام وإيديه على ركبته", pose: P({ rootY: -0.44, hipR: [88, 8], knR: 88, hipL: [86, 6], knL: 92, torso: [34], head: [10], shR: [-6, 46], elR: 70, shL: [-6, 46], elL: 70 }) },
+
+    /* ---------- بيتكلم ويشرح ---------- */
+    { id: "point", group: "talk", label: "بيشاور بإيده", pose: P({ shR: [52, 66], elR: 14, shL: [-4, 14], elL: 30, torso: [0, -8], head: [0, -6] }) },
+    { id: "board", group: "talk", label: "بيشرح على بورد", pose: P({ rootRotY: 20, shR: [78, 40], elR: 24, shL: [10, 20], elL: 36, torso: [0, -14], head: [0, -10] }) },
+    { id: "laptop", group: "talk", label: "ماسك لابتوب", pose: P({ shR: [-10, 52], elR: 88, shL: [-10, 52], elL: 88, head: [12], torso: [4] }) },
+    { id: "writing", group: "talk", label: "بيكتب", pose: P({ shR: [-8, 54], elR: 84, shL: [-6, 50], elL: 80, head: [18], torso: [8] }) },
+    { id: "think", group: "talk", label: "بيفكر وإيده على دقنه", pose: P({ shR: [-4, 40], elR: 124, shL: [-8, 30], elL: 70, head: [4, 0, 8] }) },
+    { id: "laugh", group: "talk", label: "بيضحك", pose: P({ torso: [-8], head: [-10], shR: [-4, 30], elR: 70, shL: [-4, 30], elL: 70 }) },
+    { id: "surprised", group: "talk", label: "بيتعجب", pose: P({ torso: [-6], head: [-8], shR: [16, 40], elR: 96, shL: [16, 40], elL: 96 }) },
+
+    /* ---------- ماسك منتج ---------- */
+    { id: "product", group: "product", label: "قدامه بجزمتين", pose: P({ shR: [-12, 52], elR: 88, shL: [-12, 48], elL: 84 }) },
+    { id: "productface", group: "product", label: "بيرفعه لمستوى الوش", pose: P({ shR: [-6, 66], elR: 110, shL: [-6, 62], elL: 106, head: [8] }) },
+    { id: "productoffer", group: "product", label: "بيقدمه للكاميرا", pose: P({ shR: [-14, 72], elR: 30, shL: [-14, 68], elL: 28, torso: [6] }) },
+    { id: "productlook", group: "product", label: "بيبصله", pose: P({ shR: [-10, 56], elR: 100, shL: [-10, 52], elL: 96, head: [20], torso: [6] }) },
+    { id: "productside", group: "product", label: "بيمسكه على جنبه", pose: P({ shR: [6, 20], elR: 30, shL: [-4, 12], elL: 20, head: [0, -14], torso: [0, -6] }) },
+    { id: "productopen", group: "product", label: "بيفتحه", pose: P({ shR: [-8, 58], elR: 94, shL: [-8, 54], elL: 90, head: [14] }) },
+    { id: "productflat", group: "product", label: "بيفرشه", pose: P({ shR: [-16, 60], elR: 24, shL: [-16, 56], elL: 22, torso: [10], head: [12] }) }
+  ];
 
   var JOINTS = [
     { id: "torso", label: "الجذع", axes: [
@@ -1498,7 +1636,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
       { k: "fwd", label: "أمام/خلف", min: -55, max: 90 }] },
     { id: "elR", label: "الكوع الأيمن", axes: [{ k: "bend", label: "انثناء الكوع", min: 0, max: 150 }] },
     { id: "shL", label: "الكتف الأيسر", axes: [
-      { k: "raise", label: "رفع الذراع", min: 0, max: 145 },
+      { k: "raise", label: "رفع الذراع", min: -20, max: 145 },
       { k: "fwd", label: "أمام/خلف", min: -55, max: 90 }] },
     { id: "elL", label: "الكوع الأيسر", axes: [{ k: "bend", label: "انثناء الكوع", min: 0, max: 150 }] },
     { id: "hipR", label: "الفخذ الأيمن", axes: [
@@ -1513,12 +1651,12 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
 
   var state = {
     hasRef: false, manualEn: false, lastSnapshot: null, selected: "torso",
-    presetId: "product", firstPaint: true, advanced: false
+    presetId: "product", firstPaint: true, advanced: false, group: "product"
   };
   var el = {
-    brief: $("brief"), briefEn: $("briefEn"), prompt: $("prompt"), details: $("details"),
+    brief: $("brief"), briefEn: $("briefEn"), prompt: $("prompt"),
     change: $("changeText"), wordCount: $("wordCount"), outMeta: $("outMeta"), frameTag: $("frameTag"),
-    presets: $("presets"), jointChips: $("jointChips"), jointSliders: $("jointSliders"),
+    presets: $("presets"), tabs: $("presetTabs"), jointChips: $("jointChips"), jointSliders: $("jointSliders"),
     camSliders: $("camSliders"), toast: $("toast"), transNote: $("transNote")
   };
 
@@ -1531,10 +1669,38 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   }
   function growTA(t) { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 4, 260) + "px"; }
 
-  /* ---------- presets ---------- */
-  function renderPresets(thumbs) {
+  /* ---------- preset groups ---------- */
+  var thumbCache = {};
+
+  function renderTabs() {
+    el.tabs.innerHTML = "";
+    GROUPS.forEach(function (g) {
+      var b = document.createElement("button");
+      b.className = "tab" + (g.id === state.group ? " on" : "");
+      b.dataset.group = g.id;
+      b.textContent = g.label;
+      b.onclick = function () { setGroup(g.id); };
+      el.tabs.appendChild(b);
+    });
+  }
+
+  function setGroup(id) {
+    state.group = id;
+    Array.prototype.forEach.call(el.tabs.children, function (b) {
+      b.classList.toggle("on", b.dataset.group === id);
+    });
+    renderPresets();
+    var first = PRESETS.filter(function (p) { return p.group === id; })[0];
+    if (first && !PRESETS.filter(function (p) { return p.id === state.presetId && p.group === id; }).length) {
+      selectPreset(first.id);
+    }
+  }
+
+  function renderPresets() {
+    var list = PRESETS.filter(function (p) { return p.group === state.group; });
+    var thumbs = thumbCache[state.group];
     el.presets.innerHTML = "";
-    PRESETS.forEach(function (p, i) {
+    list.forEach(function (p, i) {
       var b = document.createElement("button");
       b.className = "preset" + (p.id === state.presetId ? " on" : "");
       b.dataset.preset = p.id;
@@ -1548,18 +1714,36 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
       b.onclick = function () { selectPreset(p.id); };
       el.presets.appendChild(b);
     });
+    if (!thumbs) buildThumbs(state.group);
+  }
+
+  function buildThumbs(groupId) {
+    var list = PRESETS.filter(function (p) { return p.group === groupId; });
+    setTimeout(function () {
+      try {
+        thumbCache[groupId] = Stage.makeThumbnails(list.map(function (x) { return { pose: x.pose }; }), 150, 190);
+        if (state.group === groupId) renderPresets();
+        Stage.setPoseFull(currentPose());
+      } catch (e) { console.warn("thumbnails failed", e); }
+    }, 30);
+  }
+
+  function currentPose() {
+    var p = PRESETS.filter(function (x) { return x.id === state.presetId; })[0];
+    return p ? p.pose : P({});
   }
 
   function selectPreset(id) {
     var p = PRESETS.filter(function (x) { return x.id === id; })[0];
     if (!p) return;
     state.presetId = id;
-    Stage.setPoseFull(p.full);
+    if (p.group !== state.group) { state.group = p.group; renderTabs(); renderPresets(); }
+    Stage.setPoseFull(p.pose);
     Array.prototype.forEach.call(el.presets.children, function (b) {
       b.classList.toggle("on", b.dataset.preset === id);
     });
     syncJointSliders();
-    generate("auto");
+    generate();
   }
 
   /* ---------- joints (advanced) ---------- */
@@ -1594,7 +1778,6 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   }
 
   function syncJointSliders() {
-    if (!state.advanced) return;
     var j = JOINTS.filter(function (x) { return x.id === state.selected; })[0];
     var wraps = el.jointSliders.querySelectorAll(".slider");
     j.axes.forEach(function (ax, i) {
@@ -1657,7 +1840,6 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     var st = snapshot();
     var text = window.PromptEngine.primary(st);
     el.prompt.textContent = text;
-    el.details.textContent = window.PromptEngine.details(st);
     var words = text.trim().split(/\s+/).filter(Boolean).length;
     el.wordCount.textContent = words + " كلمة";
     el.outMeta.textContent = Stage.focal + "MM · " + Stage.angle.toUpperCase() + " · " + Stage.ratio;
@@ -1682,10 +1864,12 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   var briefTimer;
   function translateBrief() {
     var res = window.arToEn(el.brief.value);
-    if (!state.manualEn) { el.briefEn.value = window.PromptEngine.cleanBrief(res.text) || res.text; growTA(el.briefEn); }
+    if (!state.manualEn) {
+      el.briefEn.value = window.PromptEngine.cleanBrief(res.text) || res.text;
+    }
     if (!el.brief.value.trim()) el.transNote.textContent = "";
-    else if (res.misses.length) el.transNote.innerHTML = "اتترجم " + res.matched + " كلمة · مش متعرّف على: <b>" + res.misses.slice(0, 6).join("، ") + "</b> — عدّل الوصف الإنجليزي لو محتاج.";
-    else el.transNote.textContent = "الترجمة التلقائية كاملة — راجعها وعدّلها لو حبيت.";
+    else if (res.misses.length) el.transNote.innerHTML = "مش متعرّف على: <b>" + res.misses.slice(0, 6).join("، ") + "</b> — جرّب تكتبها بطريقة تانية.";
+    else el.transNote.textContent = "";
   }
 
   /* ---------- copy ---------- */
@@ -1715,17 +1899,11 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     renderCamSliders();
     renderJointChips();
     renderJointSliders();
-    renderPresets(null);
+    renderTabs();
+    state.group = "product";
+    renderTabs();
+    renderPresets();
     selectPreset("product");
-
-    // thumbnails rendered from the same mannequin
-    setTimeout(function () {
-      try {
-        var thumbs = Stage.makeThumbnails(PRESETS.map(function (x) { return { pose: x.full }; }), 168, 200);
-        renderPresets(thumbs);
-        selectPreset(state.presetId);
-      } catch (e) { console.warn("thumbnails failed", e); }
-    }, 60);
 
     $("shot").onchange = function () { Stage.setShot(this.value); generate(); };
     $("focal").onchange = function () { Stage.setFocal(parseInt(this.value, 10)); generate(); };
@@ -1734,14 +1912,6 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     $("mood").onchange = function () { Stage.mood = this.value; generate(); };
     $("ratio").onchange = function () { Stage.setRatio(this.value); generate(); };
 
-    $("advBtn").onclick = function () {
-      state.advanced = !state.advanced;
-      $("advPanel").hidden = !state.advanced;
-      this.classList.toggle("on", state.advanced);
-      this.textContent = state.advanced ? "إخفاء التعديل المتقدم" : "تعديل متقدم";
-      if (state.advanced) { renderJointChips(); renderJointSliders(); Stage.refit(); }
-      else Stage.refit();
-    };
     $("resetPose").onclick = function () { selectPreset(state.presetId); toast("الوضعية رجعت زي ما كانت"); };
 
     el.brief.addEventListener("input", function () {
@@ -1749,7 +1919,6 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
       clearTimeout(briefTimer);
       briefTimer = setTimeout(function () { translateBrief(); generate(); }, 220);
     });
-    el.briefEn.addEventListener("input", function () { state.manualEn = true; growTA(el.briefEn); generate(); });
 
     Array.prototype.forEach.call(document.querySelectorAll("#briefExamples .chip"), function (b) {
       b.onclick = function () {
@@ -1792,10 +1961,9 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
       var b = this; b.classList.add("copied"); b.textContent = "اتنسخ ✓";
       setTimeout(function () { b.classList.remove("copied"); b.textContent = "نسخ"; }, 1500);
     };
-    $("copyDetails").onclick = function () { copyText(el.details.textContent, "التفاصيل اتنسخت"); };
     $("regenBtn").onclick = function () { generate(); toast("البرومت اتولّد من جديد"); };
 
-    el.brief.value = "موديل سعودي واقف في ممر رخام فخم، لابس ثوب أبيض وبشت بني، بيبص للكاميرا، عطر فخم في إيده، إحساس هادي وراقي";
+    el.brief.value = "موديل سعودي، لبس بنطلون أسود وتيشيرت أحمر، واقف في ممر رخام فخم، عطر فخم في إيده، بيبص للكاميرا، إحساس هادي واحترافي";
     translateBrief();
     growTA(el.briefEn);
     generate();
