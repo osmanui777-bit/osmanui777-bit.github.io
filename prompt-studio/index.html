@@ -127,7 +127,7 @@ select option{background:#12151a}
 .stage-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .stage-bar .eyebrow{margin-inline-end:auto}
 .viewport{
-  position:relative;flex:1;min-height:220px;border:1px solid var(--line);border-radius:var(--radius);
+  position:relative;flex:1;min-height:196px;border:1px solid var(--line);border-radius:var(--radius);
   background:
     linear-gradient(180deg,#0c0e12,#090a0d);
   display:grid;place-items:center;overflow:hidden;
@@ -873,7 +873,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   function fitFrame() {
     var RATIOS = { "1:1": 1, "4:5": 4 / 5, "9:16": 9 / 16, "16:9": 16 / 9 };
     var r = RATIOS[stage.ratio] || 0.8;
-    var pad = 26;
+    var pad = 14;
     var w = viewportEl.clientWidth - pad * 2;
     var h = viewportEl.clientHeight - pad * 2;
     if (w <= 0 || h <= 0) return;
@@ -1589,4 +1589,4 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
 
 </script>
 </body>
-      </html>
+</html>
