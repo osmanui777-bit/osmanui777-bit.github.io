@@ -328,6 +328,9 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   .camp-layout{grid-template-columns:1fr;height:auto}
 }
 
+/* hidden panels must really hide, whatever their display rule says */
+.layout[hidden],.camp-layout[hidden],.panel[hidden]{display:none !important}
+
 </style>
 </head>
 <body>
@@ -2402,4 +2405,4 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
 
 </script>
 </body>
-</html>
+  </html>
