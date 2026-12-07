@@ -289,6 +289,45 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
 .presets{min-height:106px;align-items:flex-start}
 .presets-wrap{flex:0 0 auto}
 
+/* ---------- mode tabs ---------- */
+.modes{display:flex;gap:8px;padding:0 18px 10px;max-width:1720px;margin:0 auto;width:100%}
+.mode-tab{
+  border:1px solid var(--line);background:#0b0d11;color:var(--muted);border-radius:10px;
+  padding:8px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s
+}
+.mode-tab:hover{color:var(--text);border-color:#333a47}
+.mode-tab.on{border-color:rgba(217,162,74,.65);color:var(--accent-2);background:var(--accent-soft)}
+
+/* ---------- campaign mode ---------- */
+.camp-layout{
+  display:grid;grid-template-columns:380px minmax(0,1fr);gap:14px;
+  padding:0 18px 18px;height:calc(100vh - 116px);max-width:1720px;margin:0 auto;width:100%
+}
+.camp-layout[hidden]{display:none !important}
+.camp-controls{overflow:auto}
+.camp-out{display:flex;flex-direction:column;gap:10px;overflow:auto}
+.camp-sub{font-size:11px;color:var(--muted-2);margin-top:3px}
+.camp-list{display:flex;flex-direction:column;gap:10px}
+.camp-card{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:11px 12px}
+.camp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.camp-title{display:flex;align-items:center;gap:8px;font-size:13px}
+.camp-title b{font-weight:600;color:var(--text)}
+.camp-role{font-size:10.5px;color:var(--accent-2);border:1px solid rgba(217,162,74,.4);border-radius:6px;padding:1px 6px;direction:ltr}
+.camp-actions{display:flex;align-items:center;gap:8px}
+.ratio-badge{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.camp-text{
+  margin:0;direction:ltr;text-align:left;font-family:var(--mono);font-size:12.2px;line-height:1.65;
+  color:#c4ccd6;white-space:pre-wrap;word-break:break-word
+}
+.btn.primary{
+  width:100%;border:1px solid rgba(217,162,74,.5);background:var(--accent-soft);color:var(--accent-2);
+  border-radius:10px;padding:10px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer
+}
+.btn.primary:hover{background:rgba(217,162,74,.2)}
+@media (max-width:900px){
+  .camp-layout{grid-template-columns:1fr;height:auto}
+}
+
 </style>
 </head>
 <body>
@@ -307,7 +346,13 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   </div>
 </header>
 
-<main class="layout">
+
+<div class="modes">
+  <button class="mode-tab on" data-mode="pose">وضع البوز</button>
+  <button class="mode-tab" data-mode="campaign">وضع الحملة</button>
+</div>
+
+<main class="layout" id="poseMode">
 
   <!-- ===== يمين: البريف ===== -->
   <section class="panel">
@@ -465,6 +510,63 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   </section>
 
 </main>
+<main class="camp-layout" id="campaignMode" hidden>
+  <section class="panel camp-controls">
+    <div class="panel-head"><h2>بريف الحملة</h2><span class="hint">عربي</span></div>
+
+    <div class="sec">
+      <label class="lbl" for="cBrief">وصف الحملة <em>المنتج، المكان، الإحساس</em></label>
+      <textarea id="cBrief" placeholder="مثال: حملة عطر فخم، زجاجة عطر كريستالية على رخام، إضاءة دافئة، إحساس راقي وهادي"></textarea>
+    </div>
+
+    <div class="sec">
+      <label class="lbl">نوع الحملة</label>
+      <div class="chips" id="cType"></div>
+    </div>
+
+    <div class="sec">
+      <label class="lbl">المنصات <em>اختار واحدة أو أكتر</em></label>
+      <div class="chips" id="cPlatforms"></div>
+    </div>
+
+    <div class="grid2">
+      <div><span>الإضاءة</span><select id="cLight"></select></div>
+      <div><span>الستايل</span><select id="cStyle"></select></div>
+    </div>
+
+    <div class="sec">
+      <label class="lbl" for="cPalette">البالِت <em>بيتكرر في كل البرومتات</em></label>
+      <input id="cPalette" type="text" dir="ltr">
+    </div>
+
+    <div class="sec">
+      <label class="lbl" for="cBg">الخلفية</label>
+      <input id="cBg" type="text" dir="ltr">
+    </div>
+
+    <div class="sec">
+      <label class="lbl">مكان مساحة النص</label>
+      <div class="chips" id="cSpace"></div>
+    </div>
+
+    <button class="btn primary" id="cGenerate">ولّد طقم الحملة</button>
+  </section>
+
+  <section class="panel camp-out">
+    <div class="controls-head">
+      <div>
+        <span class="eyebrow">طقم برومتات الحملة</span>
+        <div class="camp-sub" id="cCount">—</div>
+      </div>
+      <div class="camp-actions">
+        <button class="ghost-btn sm" id="cCopyAll">نسخ كل البرومتات</button>
+        <button class="ghost-btn sm" id="cDownload">تنزيل .txt</button>
+      </div>
+    </div>
+    <div id="cList" class="camp-list"></div>
+  </section>
+</main>
+
 
 <div class="toast" id="toast">تم النسخ</div>
 
@@ -1393,9 +1495,9 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     return a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
   }
 
-  function cleanBrief(raw) {
+  function parseBrief(raw) {
     var b = (raw || "").replace(/\s+/g, " ").trim().replace(/\.$/, "");
-    if (!b) return "";
+    if (!b) return { subject: [], place: [], wardrobe: [], props: [], mood: [] };
     var parts = b.split(/\s*,\s*/).filter(Boolean);
     var subject = [], place = [], mood = [], wardrobe = [], props = [];
     for (var i = 0; i < parts.length; i++) {
@@ -1453,16 +1555,26 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
       props.push(withArticle(item));
     }
 
-    var s = subject.join(" ").trim();
-    if (place.length) s += " " + joinList(place);
-    if (wardrobe.length) s += ", wearing " + joinList(wardrobe);
-    if (props.length) s += ", styled with " + joinList(props);
-    if (mood.length) {
+    return { subject: subject, place: place, wardrobe: wardrobe, props: props, mood: mood };
+  }
+
+  function joinBrief(p) {
+    var s = p.subject.join(" ").trim();
+    if (p.place.length) s += " " + joinList(p.place);
+    if (p.wardrobe.length) s += ", wearing " + joinList(p.wardrobe);
+    if (p.props.length) s += ", styled with " + joinList(p.props);
+    if (p.mood.length) {
       var uniq = [], seen = {};
-      mood.forEach(function (m) { var k = m.toLowerCase(); if (!seen[k]) { seen[k] = 1; uniq.push(m); } });
+      p.mood.forEach(function (m) { var k = m.toLowerCase(); if (!seen[k]) { seen[k] = 1; uniq.push(m); } });
       s += ", " + joinList(uniq);
     }
     return s.replace(/\s+/g, " ").replace(/\s+,/g, ",").trim();
+  }
+
+  function cleanBrief(raw) {
+    var parsed = parseBrief(raw);
+    if (!parsed.subject.length && !parsed.place.length && !parsed.wardrobe.length && !parsed.props.length) return "";
+    return joinBrief(parsed);
   }
 
   function primary(st) {
@@ -1530,11 +1642,317 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
 
   window.PromptEngine = {
     cleanBrief: cleanBrief,
+    parseBrief: parseBrief,
+    joinBrief: joinBrief,
+    stripArticle: stripArticle,
     primary: primary,
     details: details,
     diff: diff,
     posePhrase: posePhrase
   };
+})();
+
+;
+/* Campaign mode: one Arabic brief -> a consistent set of campaign prompts. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  var LIGHT_TXT = {
+    soft: "soft diffused key light with gentle shadow falloff",
+    hard: "hard direct key light with crisp-edged shadows",
+    golden: "warm low golden-hour sunlight raking across the scene",
+    studio: "clean three-point studio lighting with a soft key and gentle fill",
+    rim: "a strong rim light separating the subject from a dark background",
+    neon: "mixed cyan and magenta neon practicals over a dark ambient",
+    window: "a single natural window as the only source, soft directional falloff"
+  };
+  var STYLE_TXT = {
+    commercial: "clean commercial art direction with a polished finish",
+    editorial: "fashion editorial art direction with a magazine-grade finish",
+    luxury: "restrained luxury art direction with rich materials",
+    lifestyle: "natural lifestyle direction with true-to-life colour",
+    minimal: "minimal art direction with quiet composition and negative space",
+    cinematic: "cinematic colour grade with filmic contrast"
+  };
+
+  var TYPES = [
+    { id: "product", label: "إعلان منتج", style: "commercial", light: "studio",
+      palette: "a warm sand and ivory palette with brushed gold accents", bg: "a seamless matte studio backdrop" },
+    { id: "lifestyle", label: "لايف ستايل", style: "lifestyle", light: "golden",
+      palette: "a warm natural palette of sand, cream and olive", bg: "a real everyday setting with depth" },
+    { id: "branding", label: "براندنج", style: "luxury", light: "soft",
+      palette: "a restrained palette of deep charcoal and warm ivory", bg: "a minimal textured surface" },
+    { id: "offer", label: "أوفر سوشيال", style: "commercial", light: "hard",
+      palette: "a bold high-contrast palette with one strong accent colour", bg: "a clean graphic backdrop" }
+  ];
+
+  var PLATFORMS = [
+    { id: "igfeed", label: "Instagram feed", ratio: "4:5" },
+    { id: "story", label: "Story / Reels", ratio: "9:16" },
+    { id: "fb", label: "Facebook", ratio: "16:9" },
+    { id: "li", label: "LinkedIn", ratio: "16:9" },
+    { id: "x", label: "Twitter / X", ratio: "16:9" },
+    { id: "yt", label: "YouTube thumbnail", ratio: "16:9" }
+  ];
+
+  var SPACES = {
+    top: "Clean negative space across the upper third for headline copy.",
+    bottom: "Clean negative space across the lower third for headline copy.",
+    left: "Empty space on the left side for a text overlay.",
+    right: "Empty space on the right side for a text overlay.",
+    center: "A calm, uncluttered centre reserved for the headline."
+  };
+
+  var state = { type: "product", platforms: ["igfeed", "story"], space: "top" };
+
+  function ratioWord(r) { return r === "1:1" ? "square" : (r === "9:16" || r === "4:5") ? "vertical" : "horizontal"; }
+  function typeOf(id) { return TYPES.filter(function (t) { return t.id === id; })[0] || TYPES[0]; }
+  function primaryRatio() {
+    var p = PLATFORMS.filter(function (x) { return x.id === state.platforms[0]; })[0];
+    return p ? p.ratio : "4:5";
+  }
+  function art(s) {
+    var t = (s || "").trim();
+    if (!t) return "the product";
+    if (/^(a|an|the)\s/i.test(t)) return t;
+    return (/^[aeiou]/i.test(t) ? "an " : "a ") + t;
+  }
+
+  function joinList(a) {
+    if (!a.length) return "";
+    if (a.length === 1) return a[0];
+    if (a.length === 2) return a[0] + " and " + a[1];
+    return a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  }
+
+  function dedupe(list) {
+    var out = [], keys = [];
+    list.map(function (s) { return (s || "").trim(); }).filter(Boolean).forEach(function (x) {
+      var w = x.toLowerCase().replace(/[^a-z\s-]/g, "").split(/\s+/);
+      var key = w.slice(-2).join(" ");
+      if (keys.indexOf(key) >= 0) return;
+      keys.push(key); out.push(x);
+    });
+    return out;
+  }
+
+  function scene() {
+    var raw = window.arToEn($("cBrief").value);
+    var parsed = window.PromptEngine.parseBrief(raw.text);
+    var subject = [], place = parsed.place.slice(), wardrobe = parsed.wardrobe.slice(), props = [], mood = parsed.mood.slice();
+    parsed.subject.forEach(function (s) {
+      if (!/campaign|branding|social|media|offer/i.test(s)) subject.push(s);
+    });
+    parsed.props.forEach(function (p) {
+      if (/^(lighting|light)$/i.test(p.trim())) return;
+      props.push(p);
+    });
+    props = dedupe(props);
+    mood = dedupe(mood);
+
+    var main = subject.length ? subject.join(" ") : (props[0] || "");
+    var text = main;
+    if (place.length) text += (text ? " " : "") + joinList(place);
+    if (wardrobe.length) text += (text ? ", " : "") + "wearing " + joinList(wardrobe);
+    var rest = (subject.length ? props : props.slice(1));
+    if (rest.length) text += (text ? ", " : "") + "with " + joinList(rest);
+    var low = text.toLowerCase();
+    mood = mood.filter(function (m) { return low.indexOf(m.toLowerCase()) < 0; });
+    if (mood.length) text += (text ? ", " : "") + joinList(mood);
+    var hasHuman = /\b(model|man|woman|girl|boy|athlete|chef|doctor|bride|groom|family|person|people|hand)\b/i.test(text);
+    return { text: text.trim(), parsed: parsed, product: props[0] || "", hasHuman: hasHuman };
+  }
+
+  function lock(type, light, palette, bg) {
+    return "Consistent campaign look: " + (LIGHT_TXT[light] || LIGHT_TXT.soft) + ", " + palette + ", " +
+      bg + ", " + (STYLE_TXT[type.style] || STYLE_TXT.commercial) + ".";
+  }
+
+  function build() {
+    var t = typeOf(state.type);
+    var light = $("cLight").value || t.light;
+    var styleId = $("cStyle").value || t.style;
+    var palette = $("cPalette").value.trim() || t.palette;
+    var bg = $("cBg").value.trim() || t.bg;
+    var sc = scene();
+    var LOCK = lock({ style: styleId }, light, palette, bg);
+    var SPACE = SPACES[state.space] || SPACES.top;
+    var hero = primaryRatio();
+    var out = [];
+
+    out.push({
+      id: "hero", label: "الصورة الرئيسية (hero)", role: "Hero", ratio: hero,
+      text: "Hero campaign image, " + ratioWord(hero) + " composition: " + (sc.text || "a premium product scene") + ". " + LOCK + " " + SPACE
+    });
+
+    out.push({
+      id: "product", label: "صورة المنتج", role: "Product", ratio: "1:1",
+      text: "Product-only campaign shot: " + art(sc.product) + " isolated and centred on " + bg + ", nothing else in frame. " + LOCK + " " + SPACE
+    });
+
+    out.push({
+      id: "lifestyle", label: "لايف ستايل بموديل", role: "Lifestyle", ratio: "4:5",
+      text: "Lifestyle campaign frame, vertical composition: " +
+        (sc.hasHuman ? sc.text : "a model using " + art(sc.product) + " against " + bg) + ". " + LOCK + " " + SPACE
+    });
+
+    out.push({
+      id: "texture", label: "خلفية / تكستشر", role: "Background", ratio: "16:9",
+      text: "Background plate for the campaign, no people and no product: " + bg + " built from the same materials and palette. " + LOCK + " " + SPACE
+    });
+
+    out.push({
+      id: "detail", label: "تفاصيل مقربة", role: "Detail", ratio: "1:1",
+      text: "Close-up detail frame of " + art(sc.product) + ", showing material, texture and finish. " + LOCK + " " + SPACE
+    });
+
+    if (state.platforms.indexOf("story") >= 0) {
+      out.push({
+        id: "story", label: "نسخة ستوري", role: "Story", ratio: "9:16",
+        text: "Vertical story frame, tall composition: " + (sc.text || "the campaign scene") + ", with room for a short line of text at the top. " + LOCK + " " + SPACE
+      });
+    }
+    return out;
+  }
+
+  function copyText(txt, label) {
+    var done = function () { toast(label); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { fallback(txt, label); });
+    } else fallback(txt, label);
+  }
+  function fallback(txt, label) {
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(label); } catch (e) { toast("النسخ مش متاح — حدد النص وانسخه"); }
+    document.body.removeChild(ta);
+  }
+  var toastTimer;
+  function toast(msg) {
+    var el = $("toast");
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1600);
+  }
+
+  var lastSet = [];
+
+  function render() {
+    lastSet = build();
+    var list = $("cList");
+    list.innerHTML = "";
+    lastSet.forEach(function (p) {
+      var card = document.createElement("article");
+      card.className = "camp-card";
+      card.innerHTML = '<div class="camp-head"><div class="camp-title"><b>' + p.label + '</b><span class="camp-role">' + p.role + '</span></div>' +
+        '<div class="camp-actions"><span class="ratio-badge" dir="ltr">' + p.ratio + '</span>' +
+        '<button class="ghost-btn sm camp-copy">نسخ</button></div></div>' +
+        '<pre class="camp-text" dir="ltr"></pre>';
+      card.querySelector(".camp-text").textContent = p.text;
+      card.querySelector(".camp-copy").onclick = function () { copyText(p.text, "اتنسخ"); };
+      list.appendChild(card);
+    });
+    $("cCount").textContent = lastSet.length + " برومت · نفس الإضاءة والستايل والبالِت";
+  }
+
+  function chips(container, items, isOn, onPick) {
+    container.innerHTML = "";
+    items.forEach(function (it) {
+      var b = document.createElement("button");
+      b.className = "chip" + (isOn(it) ? " on" : "");
+      b.textContent = it.label;
+      b.onclick = function () { onPick(it); renderChips(); render(); };
+      container.appendChild(b);
+    });
+  }
+
+  function renderChips() {
+    chips($("cType"), TYPES, function (t) { return t.id === state.type; }, function (t) {
+      state.type = t.id;
+      var cfg = typeOf(t.id);
+      $("cLight").value = cfg.light;
+      $("cStyle").value = cfg.style;
+      $("cPalette").value = cfg.palette;
+      $("cBg").value = cfg.bg;
+    });
+    chips($("cPlatforms"), PLATFORMS, function (p) { return state.platforms.indexOf(p.id) >= 0; }, function (p) {
+      var i = state.platforms.indexOf(p.id);
+      if (i >= 0) { if (state.platforms.length > 1) state.platforms.splice(i, 1); }
+      else state.platforms.push(p.id);
+    });
+    chips($("cSpace"), [
+      { id: "top", label: "فوق" }, { id: "bottom", label: "تحت" }, { id: "left", label: "شمال" },
+      { id: "right", label: "يمين" }, { id: "center", label: "وسط" }
+    ], function (s) { return s.id === state.space; }, function (s) { state.space = s.id; });
+  }
+
+  function allText() {
+    var t = typeOf(state.type);
+    var head = "CAMPAIGN PROMPT SET — " + t.label + " · platforms: " +
+      state.platforms.map(function (id) { var p = PLATFORMS.filter(function (x) { return x.id === id; })[0]; return p ? p.label : id; }).join(", ") + "\n";
+    return head + "\n" + lastSet.map(function (p) {
+      return "=== " + p.role.toUpperCase() + " (" + p.ratio + ") ===\n" + p.text;
+    }).join("\n\n") + "\n";
+  }
+
+  function boot() {
+    $("cLight").innerHTML = Object.keys(LIGHT_TXT).map(function (k) {
+      return '<option value="' + k + '">' + ({ soft: "Soft", hard: "Hard", golden: "Golden", studio: "Studio", rim: "Rim", neon: "Neon", window: "Window" })[k] + "</option>";
+    }).join("");
+    $("cStyle").innerHTML = Object.keys(STYLE_TXT).map(function (k) {
+      return '<option value="' + k + '">' + ({ commercial: "Commercial", editorial: "Editorial", luxury: "Luxury", lifestyle: "Lifestyle", minimal: "Minimal", cinematic: "Cinematic" })[k] + "</option>";
+    }).join("");
+
+    var cfg = typeOf(state.type);
+    $("cLight").value = cfg.light;
+    $("cStyle").value = cfg.style;
+    $("cPalette").value = cfg.palette;
+    $("cBg").value = cfg.bg;
+    $("cBrief").value = "حملة عطر فخم، زجاجة عطر كريستالية على رخام، إضاءة دافئة، إحساس راقي وهادي";
+
+    renderChips();
+    render();
+    bootModes();
+
+    var t;
+    $("cBrief").addEventListener("input", function () {
+      clearTimeout(t); t = setTimeout(render, 250);
+    });
+    ["cLight", "cStyle", "cPalette", "cBg"].forEach(function (id) {
+      $(id).addEventListener("input", render);
+      $(id).addEventListener("change", render);
+    });
+    $("cGenerate").onclick = function () { render(); toast("الطقم اتولّد من جديد"); };
+    $("cCopyAll").onclick = function () { copyText(allText(), "كل البرومتات اتنسخت"); };
+    $("cDownload").onclick = function () {
+      var blob = new Blob([allText()], { type: "text/plain;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "campaign-prompts.txt";
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      toast("الملف اتنزل");
+    };
+  }
+
+  function bootModes() {
+    var tabs = document.querySelectorAll(".mode-tab");
+    Array.prototype.forEach.call(tabs, function (b) {
+      b.onclick = function () {
+        var mode = b.dataset.mode;
+        Array.prototype.forEach.call(tabs, function (x) { x.classList.toggle("on", x === b); });
+        document.getElementById("poseMode").hidden = mode !== "pose";
+        document.getElementById("campaignMode").hidden = mode !== "campaign";
+        if (mode === "pose" && window.Stage && window.Stage.refit) setTimeout(function () { window.Stage.refit(); }, 40);
+        if (mode === "campaign") render();
+      };
+    });
+  }
+
+  window.CampaignMode = { boot: boot, render: render };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();
 
 ;
