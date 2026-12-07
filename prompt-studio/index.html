@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>استوديو البرومت — OS MAN</title>
 <meta name="description" content="أداة لبناء برومت إنجليزي دقيق للصور: بريف عربي أو صورة مرجعية + وضعية على مجسم 3D وزاوية كاميرا.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./fonts.css">
 <style>
 /* Os Man — Prompt Studio */
 :root{
@@ -407,8 +405,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
 
 <div class="toast" id="toast">تم النسخ</div>
 
-<script src="./three.min.js"></script>
-<script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"><\/script>');</script>
+<script src="./engine.js"></script>
 <script>
 /* Arabic -> English glossary for the scene brief.
    Covers the vocabulary of ads, fashion, product and portrait photography.
@@ -600,7 +597,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
 ;
 /* 3D stage: articulated mannequin, camera rig, lighting presets. */
 (function () {
-  var THREE = window.THREE;
+  var THREE = null;
   var stage = {
     pose: {
       torso: { bend: 0, twist: 0, side: 0 },
@@ -904,6 +901,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   }
 
   stage.init = function (opts) {
+    THREE = window.THREE;
     canvas = opts.canvas; frameEl = opts.frame; viewportEl = opts.viewport;
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(27, 1, 0.05, 100);
@@ -1473,6 +1471,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   }
 
   /* ---------- init ---------- */
+  function boot() {
   Stage.init({ canvas: $("scene"), frame: $("frame"), viewport: $("viewport") });
   Stage.onChange = function (kind) {
     if (kind === "select") { state.selected = Stage.selected; renderJointChips(); renderJointSliders(); return; }
@@ -1585,6 +1584,8 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   setTimeout(function () { Stage.refit(); }, 400);
   window.addEventListener("load", function () { Stage.refit(); });
   if (window.ResizeObserver) new ResizeObserver(function () { Stage.refit(); }).observe($("viewport"));
+  }
+  if (window.THREE) boot(); else document.addEventListener("engine-ready", boot);
 })();
 
 </script>
