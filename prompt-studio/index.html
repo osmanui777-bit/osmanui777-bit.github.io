@@ -66,7 +66,8 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 /* ---------- layout ---------- */
 .layout{
   display:grid;grid-template-columns:348px minmax(0,1fr) 404px;gap:12px;
-  padding:12px;height:calc(100vh - 62px);align-items:stretch;
+  grid-template-rows:minmax(0,1fr);
+  padding:12px;height:calc(100vh - 62px);align-items:stretch;overflow:hidden;
 }
 .panel{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -122,11 +123,11 @@ select option{background:#12151a}
 .mini-link{background:none;border:0;color:var(--accent);font-size:11.5px;cursor:pointer;padding:0}
 
 /* ---------- stage ---------- */
-.stage{display:flex;flex-direction:column;gap:10px;min-height:0}
+.stage{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
 .stage-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .stage-bar .eyebrow{margin-inline-end:auto}
 .viewport{
-  position:relative;flex:1;min-height:300px;border:1px solid var(--line);border-radius:var(--radius);
+  position:relative;flex:1;min-height:220px;border:1px solid var(--line);border-radius:var(--radius);
   background:
     linear-gradient(180deg,#0c0e12,#090a0d);
   display:grid;place-items:center;overflow:hidden;
@@ -218,7 +219,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
 
 /* responsive */
 @media (max-width:1240px){
-  .layout{grid-template-columns:1fr 1fr;height:auto}
+  .layout{grid-template-columns:1fr 1fr;height:auto;grid-template-rows:auto;overflow:visible}
   .stage{grid-column:1/-1;order:-1}
   .stage .viewport{height:58vh;min-height:360px}
   .panel{max-height:none}
@@ -1588,4 +1589,4 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
 
 </script>
 </body>
-</html>
+      </html>
