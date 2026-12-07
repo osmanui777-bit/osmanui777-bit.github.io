@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>استوديو البرومت — OS MAN</title>
-<meta name="description" content="أداة لبناء برومت إنجليزي دقيق للصور: بريف عربي أو صورة مرجعية + وضعية على مجسم 3D وزاوية كاميرا.">
+<meta name="description" content="أداة لبناء برومت إنجليزي دقيق للصور: بريف عربي أو صورة مرجعية + وضعية جاهزة على مجسم 3D وزاوية كاميرا.">
 <link rel="stylesheet" href="./fonts.css">
 <style>
 /* Os Man — Prompt Studio */
@@ -230,6 +230,53 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   .panel{padding:12px}
 }
 
+/* ---------- preset pose thumbnails ---------- */
+.presets-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 10px 8px}
+.presets-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.presets-note{font-size:10.5px;color:var(--muted-2)}
+.presets{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.presets::-webkit-scrollbar{height:6px}
+.presets::-webkit-scrollbar-thumb{background:#242a34;border-radius:6px}
+.preset{
+  flex:0 0 auto;width:88px;background:#0b0d11;border:1px solid var(--line);border-radius:11px;
+  padding:5px 5px 4px;cursor:pointer;display:flex;flex-direction:column;gap:3px;align-items:center;
+  transition:.15s;color:var(--muted);
+}
+.preset img{width:100%;height:74px;object-fit:cover;border-radius:7px;background:#0a0c0f;display:block}
+.preset span{font-size:10.5px;line-height:1.25;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.preset:hover{border-color:#333a47;color:var(--text)}
+.preset.on{border-color:rgba(217,162,74,.65);color:var(--accent-2);background:var(--accent-soft)}
+
+/* ---------- controls head + advanced ---------- */
+.controls-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ghost-btn.sm{padding:5px 10px;font-size:11.5px;border-radius:8px}
+.ghost-btn.on{border-color:rgba(217,162,74,.55);color:var(--accent-2);background:var(--accent-soft)}
+.adv-panel{border-color:#2a3140}
+
+/* ---------- details block ---------- */
+.details{border:1px solid var(--line-soft);border-radius:11px;background:var(--surface-2);padding:0;overflow:hidden}
+.details summary{
+  cursor:pointer;list-style:none;padding:10px 12px;font-size:12px;color:var(--muted);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.details summary::-webkit-details-marker{display:none}
+.details summary::after{content:"+";color:var(--accent);font-size:14px}
+.details[open] summary::after{content:"−"}
+.details[open] summary{border-bottom:1px solid var(--line-soft);color:var(--text)}
+.details pre{
+  margin:0;padding:11px 12px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.4px;
+  line-height:1.62;color:#b9c1cc;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto;
+}
+.details .ghost-btn{margin:0 12px 11px}
+#prompt{min-height:150px}
+
+.adv-panel[hidden]{display:none !important}
+/* all 10 presets visible, two rows of five */
+.presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;overflow:visible}
+.preset{width:auto}
+.preset img{height:66px}
+.preset span{font-size:10px}
+
 </style>
 </head>
 <body>
@@ -261,7 +308,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
       <label class="lbl" for="brief">وصف المشهد <em>اكتب زي ما بتحكي للفوتوغرافر</em></label>
       <textarea id="brief" placeholder="مثال: موديل سعودي واقف في ممر رخام، لابس ثوب أبيض وبشت بني، بيبص للكاميرا، الإحساس فخم وهادي، عطر في إيده."></textarea>
       <div class="chips" id="briefExamples">
-        <button class="chip" data-brief="موديل سعودي واقف في ممر رخام فخم، لابس ثوب أبيض وبشت بني، بيبص للكاميرا، عطر فخم في إيده، إضاءة هادية">عطر فخم</button>
+        <button class="chip" data-brief="موديل سعودي واقف في ممر رخام فخم، لابس ثوب أبيض وبشت بني، بيبص للكاميرا، عطر فخم في إيده، إحساس هادي وراقي">عطر فخم</button>
         <button class="chip" data-brief="بنت شابة في الشارع وقت الغروب، لابسة عباية سوداء وحجاب، ماشية وبتبتسم، جو دافي وطبيعي">ستريت ستايل</button>
         <button class="chip" data-brief="لاعب رياضي في استوديو غامق، لبس رياضي أسود، واقف بثبات وبيبص للكاميرا، إضاءة درامية">رياضي</button>
         <button class="chip" data-brief="منتج عطر على رخام أبيض مع ورد، خلفية رمادية هادية، إضاءة ناعمة، إحساس فخم">منتج</button>
@@ -291,8 +338,8 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
       <div class="kv">
         <div><span>نوع الشوت</span>
           <select id="shot">
-            <option value="wide">Wide — جسم كامل</option>
-            <option value="medium" selected>Medium — نص الجسم</option>
+            <option value="wide" selected>Wide — جسم كامل</option>
+            <option value="medium">Medium — نص الجسم</option>
             <option value="closeup">Close-up — صدر ووش</option>
             <option value="portrait">Portrait — بورتريه</option>
           </select>
@@ -351,16 +398,6 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
 
   <!-- ===== النص: المجسم ===== -->
   <section class="stage">
-    <div class="stage-bar">
-      <span class="eyebrow">الوضعية</span>
-      <button class="chip" data-pose="stand">وقفة محايدة</button>
-      <button class="chip" data-pose="hip">إيد على الوسط</button>
-      <button class="chip" data-pose="walk">ماشي</button>
-      <button class="chip" data-pose="present">بيقدّم منتج</button>
-      <button class="chip" data-pose="relax">استرخاء</button>
-      <button class="chip" data-pose="reset" style="margin-inline-start:auto">صفّر الوضعية</button>
-    </div>
-
     <div class="viewport" id="viewport">
       <div class="frame" id="frame">
         <canvas id="scene"></canvas>
@@ -371,30 +408,48 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
       <div class="stage-hint">اسحب = لف حوالين الموديل · كليك على أي جزء تختاره · سكرول = قرب/بعد</div>
     </div>
 
+    <div class="presets-wrap">
+      <div class="presets-head">
+        <span class="eyebrow">الوضعية</span>
+        <span class="presets-note">اضغط وضعية — البرومت بيتغيّر فورًا</span>
+      </div>
+      <div class="presets" id="presets"></div>
+    </div>
+
     <div class="controls">
+      <div class="controls-head">
+        <span class="eyebrow">الكاميرا</span>
+        <button class="ghost-btn sm" id="advBtn">تعديل متقدم</button>
+      </div>
+      <div class="sliders" id="camSliders"></div>
+    </div>
+
+    <div class="controls adv-panel" id="advPanel" hidden>
       <div class="eyebrow">المفصل المختار</div>
       <div class="chips" id="jointChips"></div>
       <div class="sliders" id="jointSliders"></div>
-      <div class="divider"></div>
-      <div class="eyebrow">الكاميرا</div>
-      <div class="sliders" id="camSliders"></div>
+      <button class="mini-link" id="resetPose">رجّع الوضعية زي ما كانت</button>
     </div>
   </section>
 
   <!-- ===== شمال: البرومت ===== -->
   <section class="panel panel-out">
     <div class="panel-head">
-      <h2>البرومت</h2>
-      <button class="copy-btn" id="copyBtn">نسخ البرومت</button>
+      <h2>البرومت الأساسي</h2>
+      <button class="copy-btn" id="copyBtn">نسخ</button>
     </div>
     <div class="prompt-wrap">
       <pre id="prompt" dir="ltr"></pre>
     </div>
     <div class="change-note"><span class="ic">◆</span><span id="changeText">أول توليد.</span></div>
-    <div style="display:flex;gap:8px">
-      <button class="ghost-btn" id="regenBtn" style="flex:1">توليد تاني</button>
-      <button class="ghost-btn" id="copyEnBtn" style="flex:1">نسخ الوصف</button>
-    </div>
+    <button class="ghost-btn" id="regenBtn">توليد تاني</button>
+
+    <details class="details" id="detailsBox">
+      <summary>تفاصيل إضافية (الوضعية الرقمية والكاميرا والعدسة)</summary>
+      <pre id="details" dir="ltr"></pre>
+      <button class="ghost-btn sm" id="copyDetails">نسخ التفاصيل</button>
+    </details>
+
     <div class="out-meta">
       <span id="wordCount">0 كلمة</span>
       <span id="outMeta">—</span>
@@ -600,6 +655,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   var THREE = null;
   var stage = {
     pose: {
+      rootY: 0, rootRotY: 0,
       torso: { bend: 0, twist: 0, side: 0 },
       head: { nod: 0, turn: 0, tilt: 0 },
       shR: { raise: 0, fwd: 0, twist: 0 }, elR: { bend: 8 },
@@ -608,7 +664,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
       hipL: { fwd: 0, out: 0, twist: 0 }, knL: { bend: 2 }
     },
     cam: { az: 22, elev: 2, dist: 1.0, roll: 0 },
-    shot: "medium", focal: 50, angle: "eye", light: "soft", ratio: "4:5",
+    shot: "wide", focal: 50, angle: "eye", light: "soft", ratio: "4:5",
     selected: "torso",
     onChange: function () {}
   };
@@ -765,6 +821,10 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   function applyPose() {
     var p = stage.pose;
     if (!joints.torso) return;
+    if (stage.rig) {
+      stage.rig.position.y = p.rootY || 0;
+      stage.rig.rotation.y = rad(p.rootRotY || 0);
+    }
     joints.torso.rotation.set(rad(p.torso.bend), rad(p.torso.twist), rad(p.torso.side));
     joints.head.rotation.set(rad(p.head.nod), rad(p.head.turn), rad(p.head.tilt));
     [["R", -1], ["L", 1]].forEach(function (pair) {
@@ -986,12 +1046,19 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   };
   stage.setPose = function (patch) {
     Object.keys(patch).forEach(function (j) {
+      if (j === "rootY" || j === "rootRotY") { stage.pose[j] = patch[j]; return; }
+      if (!stage.pose[j]) stage.pose[j] = {};
       Object.keys(patch[j]).forEach(function (ax) { stage.pose[j][ax] = patch[j][ax]; });
     });
     applyPose(); stage.onChange("pose");
   };
+  stage.setPoseFull = function (full) {
+    stage.pose = JSON.parse(JSON.stringify(full));
+    applyPose();
+  };
   stage.resetPose = function () {
     stage.pose = {
+      rootY: 0, rootRotY: 0,
       torso: { bend: 0, twist: 0, side: 0 }, head: { nod: 0, turn: 0, tilt: 0 },
       shR: { raise: 0, fwd: 0, twist: 0 }, elR: { bend: 8 },
       shL: { raise: 0, fwd: 0, twist: 0 }, elL: { bend: 8 },
@@ -1019,13 +1086,37 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
   stage.setLight = function (v) { stage.light = v; applyLighting(v); stage.onChange("light"); };
   stage.setRatio = function (v) { stage.ratio = v; fitFrame(); stage.onChange("ratio"); };
   stage.refit = fitFrame;
+
+  stage.makeThumbnails = function (presets, w, h) {
+    if (!renderer) return [];
+    var tr = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    tr.setPixelRatio(1);
+    tr.setSize(w, h);
+    tr.shadowMap.enabled = true;
+    tr.toneMapping = THREE.ACESFilmicToneMapping;
+    tr.toneMappingExposure = 0.95;
+    var cam = new THREE.PerspectiveCamera(32, w / h, 0.05, 100);
+    var targetY = 0.92, dist = 4.15, az = rad(20), el = rad(5);
+    cam.position.set(dist * Math.cos(el) * Math.sin(az), targetY + dist * Math.sin(el), dist * Math.cos(el) * Math.cos(az));
+    cam.lookAt(0, targetY, 0);
+    var saved = JSON.parse(JSON.stringify(stage.pose));
+    var out = presets.map(function (pr) {
+      stage.setPoseFull(pr.pose);
+      tr.render(scene, cam);
+      return tr.domElement.toDataURL("image/jpeg", 0.85);
+    });
+    stage.setPoseFull(saved);
+    tr.dispose();
+    if (tr.forceContextLoss) tr.forceContextLoss();
+    return out;
+  };
   stage.ready = function () { return !!renderer; };
 
   window.Stage = stage;
 })();
 
 ;
-/* Prompt assembly + Arabic change narration. */
+/* Prompt assembly: one coherent primary prompt + a technical details block. */
 (function () {
   var LIGHT_TXT = {
     soft: "Soft, diffused key light from a large source, gentle shadow falloff and low contrast",
@@ -1035,6 +1126,15 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     studio: "Three-point studio lighting: a large softbox key, a gentle fill and a clean hair light",
     neon: "Mixed neon practicals, cyan and magenta edge light over a dark ambient",
     window: "A single natural window as the only source, soft directional falloff across the face"
+  };
+  var LIGHT_SHORT = {
+    soft: "soft diffused key light with gentle shadow falloff",
+    hard: "hard direct light with crisp shadows",
+    rim: "a strong rim light against a dark background",
+    golden: "warm low golden-hour sunlight",
+    studio: "clean three-point studio lighting",
+    neon: "mixed cyan and magenta neon practicals",
+    window: "a single soft window light from the side"
   };
   var STYLE_TXT = {
     commercial: "Clean commercial advertising photograph",
@@ -1061,18 +1161,24 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     85: "85mm short telephoto with flattering compression and clean separation",
     135: "135mm telephoto with strong compression and a flattened background"
   };
+  var FOCAL_SHORT = { 24: "a 24mm wide-angle lens", 35: "a 35mm lens", 50: "a 50mm lens", 85: "an 85mm lens", 135: "a 135mm lens" };
   var SHOT_TXT = {
     wide: "full-body wide shot",
     medium: "medium shot framed from the waist up",
     closeup: "close-up framed from the chest up",
     portrait: "tight portrait framing on the head and shoulders"
   };
+  var SHOT_SHORT = { wide: "a full-body wide shot", medium: "a medium shot", closeup: "a close-up", portrait: "a tight portrait" };
   var ANGLE_TXT = {
     eye: "camera at eye level",
     low: "camera below the subject looking up, a low angle",
     high: "camera above the subject looking down, a high angle",
     overhead: "camera directly overhead, a top-down angle",
     dutch: "camera with a slight Dutch tilt"
+  };
+  var ANGLE_SHORT = {
+    eye: "at eye level", low: "from a low angle", high: "from a high angle",
+    overhead: "from directly overhead", dutch: "with a slight Dutch tilt"
   };
   var RATIO_TXT = {
     "1:1": "Framed as a square 1:1 composition",
@@ -1087,152 +1193,218 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
 
   function n(v) { return Math.round(Math.abs(v)); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-  function art(v) { var s = String(v); return /^(8|11|18|8\d)/.test(s) ? "an" : "a"; }
 
-  function armSentence(side, s) {
-    var name = side === "R" ? "right" : "left";
-    var parts = [];
-    var raise = s.sh.raise, fwd = s.sh.fwd, bend = s.el.bend;
-    var pos;
-    if (raise < 8 && fwd < 10 && fwd > -10) pos = "relaxed at the side";
-    else if (raise >= 100) pos = "raised above shoulder height";
+  /* ---------- one limb, one clause: no repeats, no contradictions ---------- */
+  function armState(side, p) {
+    var s = p["sh" + side], e = p["el" + side];
+    var raise = s.raise || 0, fwd = s.fwd || 0, bend = e.bend || 0;
+    var pos = null;
+    if (raise >= 115) pos = "raised high";
     else if (raise >= 70) pos = "raised to shoulder height";
-    else if (raise >= 32) pos = "out to the side at about " + n(raise) + " degrees";
-    else if (raise >= 8) pos = "slightly away from the body";
-    else pos = "at the side";
-    if (fwd >= 12 && raise < 32) pos = "swinging forward";
-    else if (fwd <= -12 && raise < 32) pos = "behind the body";
-    else if (fwd >= 12) pos += ", slightly forward";
-    parts.push(pos);
-    if (bend >= 12 && bend < 40) parts.push("elbow slightly bent");
-    else if (bend >= 40 && bend <= 100) parts.push("elbow bent about " + n(bend) + " degrees");
-    else if (bend > 100) parts.push("elbow bent sharply at about " + n(bend) + " degrees");
-    return "the " + name + " arm " + parts.join(", ");
+    else if (raise >= 32) pos = "lifted out to the side";
+    else if (fwd >= 40) pos = "reaching forward";
+    else if (fwd >= 14) pos = "slightly forward";
+    else if (fwd <= -14) pos = "set back";
+    var elbow = null;
+    if (bend >= 95) elbow = "elbow bent sharply";
+    else if (bend >= 45) elbow = "elbow bent";
+    else if (bend >= 20) elbow = "elbow slightly bent";
+    return { pos: pos, elbow: elbow };
   }
 
-  function legSentence(side, s) {
-    var name = side === "R" ? "right" : "left";
-    var parts = [];
-    if (s.hip.fwd >= 12) parts.push("stepping forward");
-    else if (s.hip.fwd <= -12) parts.push("set back");
-    if (s.hip.out >= 10) parts.push("out to the side");
-    if (s.kn.bend >= 10) parts.push("knee bent about " + n(s.kn.bend) + " degrees");
-    if (!parts.length) return null;
-    return "the " + name + " leg " + parts.join(", ");
-  }
+  function posePhrase(p) {
+    var out = [];
+    var rot = p.rootRotY || 0;
+    var fR = p.hipR.fwd || 0, fL = p.hipL.fwd || 0;
+    var seated = fR >= 50 && fL >= 50;
 
-  function stance(p) {
-    var fR = p.hipR.fwd, fL = p.hipL.fwd;
-    if (Math.abs(fR) < 8 && Math.abs(fL) < 8 && p.knR.bend < 10 && p.knL.bend < 10) {
-      return "standing squarely with the weight even on both feet";
+    if (seated) {
+      out.push("seated with the thighs roughly level and the shins dropping straight down");
+    } else {
+      var stepR = fR >= 12, stepL = fL >= 12;
+      var backR = fR <= -12, backL = fL <= -12;
+      if (stepR && backL) out.push("caught mid-stride with the right leg forward and the left leg back");
+      else if (stepL && backR) out.push("caught mid-stride with the left leg forward and the right leg back");
+      else if (stepR) out.push("weight on the left leg with the right leg forward");
+      else if (stepL) out.push("weight on the right leg with the left leg forward");
+      else if ((p.hipR.out || 0) >= 14 || (p.hipL.out || 0) >= 14) out.push("standing with the feet planted apart");
+      else out.push("standing with the weight evenly on both feet");
+      var knees = [];
+      if ((p.knR.bend || 0) >= 25 && !stepR) knees.push("right knee slightly bent");
+      if ((p.knL.bend || 0) >= 25 && !stepL) knees.push("left knee slightly bent");
+      if (knees.length === 2) out.push("both knees slightly bent");
+      else if (knees.length === 1) out.push(knees[0]);
     }
-    if (fR >= 10 && Math.abs(fL) < 10) return "standing with the weight on the left leg, the right leg forward";
-    if (fL >= 10 && Math.abs(fR) < 10) return "standing with the weight on the right leg, the left leg forward";
-    if (fR >= 10 && fL <= -10) return "mid-stride, the right leg forward and the left leg back";
-    if (fL >= 10 && fR <= -10) return "mid-stride, the left leg forward and the right leg back";
-    if (fR >= 10 && fL >= 10) return "standing with both legs forward, feet apart";
-    if (fR <= -10 && Math.abs(fL) < 10) return "standing with the weight on the right leg, the left leg back";
-    if (fL <= -10 && Math.abs(fR) < 10) return "standing with the weight on the left leg, the right leg back";
-    return "standing with a relaxed, slightly asymmetrical stance";
-  }
 
-  function poseSentence(p) {
-    var out = [stance(p)];
-    var t = p.torso;
-    if (t.bend >= 6) out.push("torso leaning forward about " + n(t.bend) + " degrees");
-    else if (t.bend <= -6) out.push("torso leaning back about " + n(t.bend) + " degrees");
-    if (Math.abs(t.side) >= 6) out.push("torso tilted to the " + (t.side > 0 ? "left" : "right"));
-    if (Math.abs(t.twist) >= 8) out.push("torso turned slightly to the " + (t.twist > 0 ? "left" : "right"));
-    var h = p.head;
-    if (Math.abs(h.turn) >= 8) out.push("head turned " + (n(h.turn) > 30 ? "well " : "slightly ") + "to the " + (h.turn > 0 ? "left" : "right"));
-    if (h.nod >= 8) out.push("chin down, looking slightly downward");
-    else if (h.nod <= -8) out.push("chin lifted, looking slightly up");
-    if (Math.abs(h.tilt) >= 6) out.push("head tilted to the " + (h.tilt > 0 ? "left" : "right"));
-    var aR = armSentence("R", { sh: p.shR, el: p.elR });
-    var aL = armSentence("L", { sh: p.shL, el: p.elL });
-    out.push(aR);
-    out.push(aL);
-    var lR = legSentence("R", { hip: p.hipR, kn: p.knR });
-    var lL = legSentence("L", { hip: p.hipL, kn: p.knL });
-    if (lR) out.push(lR);
-    if (lL) out.push(lL);
+    // torso: one clause, at most two axes, strongest first
+    var t = p.torso || {};
+    var torsoBits = [];
+    if ((t.bend || 0) >= 7) torsoBits.push("leaning forward");
+    else if ((t.bend || 0) <= -7) torsoBits.push("leaning back");
+    if ((t.side || 0) >= 7) torsoBits.push("tilted to the left");
+    else if ((t.side || 0) <= -7) torsoBits.push("tilted to the right");
+    if (Math.abs(t.twist || 0) >= 10) torsoBits.push("turned slightly to the " + ((t.twist || 0) > 0 ? "left" : "right"));
+    if (torsoBits.length) out.push("torso " + torsoBits.slice(0, 2).join(" and "));
+
+    // arms: one clause each, merged when identical
+    var aR = armState("R", p), aL = armState("L", p);
+    if (aR.pos && aL.pos && aR.pos === aL.pos && aR.elbow === aL.elbow) {
+      out.push("both arms " + aR.pos + (aR.elbow ? " with the " + aR.elbow.replace("elbow", "elbows") : ""));
+    } else {
+      var armTxt = function (side, a) {
+        var name = side === "R" ? "right" : "left";
+        if (!a.pos && !a.elbow) return name + " arm relaxed at the side";
+        if (!a.pos) return name + " arm down with the " + a.elbow;
+        return name + " arm " + a.pos + (a.elbow ? " with the " + a.elbow : "");
+      };
+      out.push(armTxt("R", aR));
+      out.push(armTxt("L", aL));
+    }
+
+    // head: single clause
+    var h = p.head || {};
+    var headBits = [];
+    if (Math.abs(h.turn || 0) >= 10) headBits.push("turned to the " + ((h.turn || 0) > 0 ? "left" : "right"));
+    if ((h.nod || 0) >= 10) headBits.push("chin slightly down");
+    else if ((h.nod || 0) <= -10) headBits.push("chin lifted");
+    if (Math.abs(h.tilt || 0) >= 8) headBits.push("tilted to the " + ((h.tilt || 0) > 0 ? "left" : "right"));
+    if (headBits.length) out.push("head " + headBits.slice(0, 2).join(" and "));
+
+    // whole-body orientation
+    var ar = Math.abs(rot);
+    var facing = "";
+    if (ar >= 120) facing = "with the back to the camera";
+    else if (ar >= 55) facing = "turned three-quarters away from the camera";
+    if (facing) out.push(facing);
+
     return out.join(", ");
   }
 
   function azimuthWords(az) {
     var a = ((az % 360) + 360) % 360;
     var side = (a > 0 && a < 180) ? "left" : "right";
-    if (a <= 8 || a >= 352) return "straight on from the front";
-    if (a < 30) return "a front three-quarter angle from the subject's " + side;
-    if (a < 65) return "a three-quarter angle from the subject's " + side;
-    if (a < 115) return "a profile angle from the subject's " + side;
-    if (a < 150) return "a rear three-quarter angle from the subject's " + side;
-    return "from behind the subject";
+    if (a <= 10 || a >= 350) return "straight on from the front";
+    if (a < 32) return "a front three-quarter angle from the model's " + side;
+    if (a < 65) return "a three-quarter angle from the model's " + side;
+    if (a < 115) return "a profile angle from the model's " + side;
+    if (a < 150) return "a rear three-quarter angle from the model's " + side;
+    return "from behind the model";
   }
 
-  function cameraSentence(st) {
-    var shot = SHOT_TXT[st.shot], angle = ANGLE_TXT[st.angle];
-    var focal = FOCAL_TXT[String(st.focal)] || (st.focal + "mm lens");
-    var elev = st.cam.elev;
-    var elevTxt = "";
-    if (st.angle === "eye" || st.angle === "dutch") {
-      if (elev >= 12) elevTxt = ", camera height slightly above the subject";
-      else if (elev <= -12) elevTxt = ", camera height slightly below the subject";
+
+  /* ---------- brief cleanup: scene sentence, never pose instructions ---------- */
+  var ACTION_RE = /^(standing|sitting|seated|walking|leaning|looking\b.*|facing\b.*|holding\b.*|turned\b.*|back to camera|arms?\b.*|hands?\b.*|legs?\b.*|head\b.*|in hand|mid-stride|posed\b.*|gazing\b.*|smiling\b.*|running\b.*)$/i;
+  var PLACE_RE = /^(in|on|at|inside|outside|behind|beside|under|above|between|around|in front of|next to)\b/i;
+  var MOOD_WORDS = { luxurious:1, luxury:1, calm:1, premium:1, elegant:1, warm:1, dramatic:1, moody:1, minimal:1, minimalistic:1, natural:1, bright:1, dark:1, clean:1, soft:1, rich:1, quiet:1, bold:1, fresh:1, timeless:1, modern:1 };
+  var COLOR_WORDS = { white:1, black:1, brown:1, beige:1, navy:1, grey:1, gray:1, blue:1, green:1, red:1, gold:1, golden:1, silver:1, cream:1, olive:1, burgundy:1, tan:1, charcoal:1, sand:1, ivory:1 };
+
+  function joinList(a) {
+    if (a.length <= 1) return a.join("");
+    if (a.length === 2) return a[0] + " and " + a[1];
+    return a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  }
+
+  function cleanBrief(raw) {
+    var b = (raw || "").replace(/\s+/g, " ").trim().replace(/\.$/, "");
+    if (!b) return "";
+    var parts = b.split(/\s*,\s*/).filter(Boolean);
+    var subject = [], place = [], mood = [], wardrobe = [], props = [];
+    var inWardrobe = false, inProps = false;
+    parts.forEach(function (item) {
+      var low = item.toLowerCase();
+      if (ACTION_RE.test(low)) { inWardrobe = false; inProps = false; return; }
+      if (PLACE_RE.test(low)) { inProps = false; place.push(item); return; }
+      if (/^wearing\b/i.test(low)) {
+        inWardrobe = true; inProps = false;
+        var restW = item.replace(/^wearing\s+/i, "");
+        if (!/^wearing$/i.test(restW)) restW.split(/ and /i).forEach(function (x) { if (x) wardrobe.push(x); });
+        return;
+      }
+      if (/^(styled with|carrying)\b/i.test(low)) {
+        inWardrobe = false; inProps = true;
+        var restP = item.replace(/^(styled with|carrying)\s+/i, "");
+        restP.split(/ and /i).forEach(function (x) { if (x) props.push(x); });
+        return;
+      }
+      if (MOOD_WORDS[low] || (/ and /.test(low) && low.split(/ and /).every(function (w) { return MOOD_WORDS[w]; }))) {
+        low.split(/ and /).forEach(function (w) { if (MOOD_WORDS[w]) mood.push(w); });
+        inWardrobe = false; inProps = false; return;
+      }
+      if (inWardrobe) {
+        if (COLOR_WORDS[low] && wardrobe.length) {
+          var prev = wardrobe[wardrobe.length - 1];
+          wardrobe[wardrobe.length - 1] = prev.replace(/^(a|an|the)\s+/i, function (m) { return m; }) && /^(a|an|the)\s/i.test(prev)
+            ? prev.replace(/^(a|an|the)\s+/i, "$1 " + item + " ")
+            : item + " " + prev;
+          return;
+        }
+        wardrobe.push(item); return;
+      }
+      if (!subject.length) { subject.push(item); return; }
+      props.push(item);
+    });
+    var s = subject.join(" ").trim();
+    if (place.length) s += " " + joinList(place);
+    if (wardrobe.length) s += ", wearing " + joinList(wardrobe);
+    if (props.length) s += ", styled with " + joinList(props);
+    if (mood.length) {
+      var uniq = [], seen = {};
+      mood.forEach(function (m) { var k = m.toLowerCase(); if (!seen[k]) { seen[k] = 1; uniq.push(m); } });
+      s += ", " + joinList(uniq);
     }
-    return "Shot as a " + shot + " on " + art(st.focal) + " " + focal + ", " + angle + ", " + azimuthWords(st.cam.az) + elevTxt;
+    return s.replace(/\s+/g, " ").trim();
   }
 
-  function build(st) {
-    var brief = (st.briefEn || "").trim().replace(/\.$/, "");
+  function primary(st) {
+    var brief = cleanBrief(st.briefEn);
     if (!brief) brief = "a model in a studio setting against a neutral background";
     brief = brief.charAt(0).toLowerCase() + brief.slice(1);
-    var opener = STYLE_TXT[st.mood] || STYLE_TXT.commercial;
-    var sentences = [
-      opener + " of " + brief + ".",
-      cap(poseSentence(st.pose)) + ".",
-      cameraSentence(st) + ".",
-      LIGHT_TXT[st.light] + ".",
-      (STYLE_TAIL[st.mood] || STYLE_TAIL.commercial) + ".",
-      RATIO_TXT[st.ratio] + "."
-    ];
-    if (st.hasRef) sentences.push("Match the subject, wardrobe and colour palette of the attached reference image.");
-    sentences.push("Photorealistic, natural skin texture, sharp focus on the subject, no text and no watermark.");
-    return sentences.join(" ");
+    var s1 = (STYLE_TXT[st.mood] || STYLE_TXT.commercial) + " of " + brief + ".";
+    var pose = posePhrase(st.pose);
+    var s2 = "The model is " + pose + ", framed as " + (SHOT_SHORT[st.shot] || "a medium shot") +
+      " on " + (FOCAL_SHORT[st.focal] || st.focal + "mm") + " " + (ANGLE_SHORT[st.angle] || "") +
+      ", " + (LIGHT_SHORT[st.light] || "soft light") + ".";
+    if (st.hasRef) s2 += " Match the subject, wardrobe and colour palette of the attached reference image.";
+    return s1 + " " + s2.replace(/\s+,/g, ",").replace(/,\s*\./g, ".");
+  }
+
+  function details(st) {
+    var p = st.pose;
+    var lines = [];
+    var jointNames = {
+      "torso.bend": "torso lean", "torso.twist": "torso twist", "torso.side": "torso side tilt",
+      "head.turn": "head turn", "head.nod": "head nod", "head.tilt": "head tilt",
+      "shR.raise": "right shoulder raise", "shR.fwd": "right shoulder forward", "shR.twist": "right shoulder twist",
+      "elR.bend": "right elbow", "shL.raise": "left shoulder raise", "shL.fwd": "left shoulder forward",
+      "shL.twist": "left shoulder twist", "elL.bend": "left elbow",
+      "hipR.fwd": "right hip", "hipR.out": "right hip out", "hipR.twist": "right hip twist", "knR.bend": "right knee",
+      "hipL.fwd": "left hip", "hipL.out": "left hip out", "hipL.twist": "left hip twist", "knL.bend": "left knee"
+    };
+    var poseBits = [];
+    Object.keys(jointNames).forEach(function (k) {
+      var parts = k.split("."), v = (p[parts[0]] && p[parts[0]][parts[1]]) || 0;
+      if (Math.abs(v) >= 2) poseBits.push(jointNames[k] + " " + Math.round(v) + "°");
+    });
+    if ((p.rootY || 0) < -0.05) poseBits.push("pelvis lowered " + Math.round(Math.abs(p.rootY) * 100) + "cm");
+    if ((p.rootRotY || 0) !== 0) poseBits.push("body rotated " + Math.round(p.rootRotY) + "°");
+    lines.push("POSE (digital) — " + (st.presetLabel ? st.presetLabel + ": " : "") + (poseBits.join(", ") || "neutral"));
+    lines.push("CAMERA — azimuth " + Math.round(st.cam.az) + "°, height " + Math.round(st.cam.elev) + "°, distance ×" + Number(st.cam.dist).toFixed(2) + ", " + ANGLE_TXT[st.angle] + ", " + azimuthWords(st.cam.az));
+    lines.push("LENS — " + (FOCAL_TXT[st.focal] || st.focal + "mm") + ", " + SHOT_TXT[st.shot]);
+    lines.push("LIGHT — " + LIGHT_TXT[st.light]);
+    lines.push("STYLE — " + (STYLE_TAIL[st.mood] || STYLE_TAIL.commercial));
+    lines.push("FRAME — " + RATIO_TXT[st.ratio] + ". Photorealistic, natural skin texture, sharp focus on the subject, no text and no watermark.");
+    if (st.hasRef) lines.push("REFERENCE — match the subject, wardrobe and colour palette of the attached image.");
+    return lines.join("\n");
   }
 
   /* ---------- Arabic change narration ---------- */
-  function poseDelta(prev, cur) {
-    var labels = {
-      "torso.bend": "انحناء الجذع", "torso.twist": "لف الجذع", "torso.side": "ميل الجذع",
-      "head.nod": "نزول/رفع الراس", "head.turn": "لف الراس", "head.tilt": "ميل الراس",
-      "shR.raise": "رفع الكتف الأيمن", "shR.fwd": "الكتف الأيمن أمام/خلف", "shR.twist": "دوران الكتف الأيمن",
-      "elR.bend": "انثناء الكوع الأيمن",
-      "shL.raise": "رفع الكتف الأيسر", "shL.fwd": "الكتف الأيسر أمام/خلف", "shL.twist": "دوران الكتف الأيسر",
-      "elL.bend": "انثناء الكوع الأيسر",
-      "hipR.fwd": "الفخذ الأيمن", "hipR.out": "بُعد الفخذ الأيمن", "hipR.twist": "دوران الفخذ الأيمن",
-      "knR.bend": "انثناء الركبة اليمنى",
-      "hipL.fwd": "الفخذ الأيسر", "hipL.out": "بُعد الفخذ الأيسر", "hipL.twist": "دوران الفخذ الأيسر",
-      "knL.bend": "انثناء الركبة اليسرى"
-    };
-    var changed = [], best = null, bestD = 0;
-    Object.keys(labels).forEach(function (k) {
-      var p = k.split("."), d = Math.abs((cur[p[0]][p[1]] || 0) - (prev[p[0]][p[1]] || 0));
-      if (d >= 2) {
-        changed.push(labels[k]);
-        var now = Math.round(cur[p[0]][p[1]]);
-        if (d > bestD) { bestD = d; best = Math.abs(now) < 2 ? "رجّعت " + labels[k] + " للوضع الطبيعي" : labels[k] + " لـ" + now + "°"; }
-      }
-    });
-    return best ? "غيّرت الوضعية — " + best : null;
-  }
-
   function diff(prev, cur) {
-    if (!prev) return "أول توليد — البرومت اتبني من البريف والوضعية والكاميرا اللي مختارهم.";
+    if (!prev) return "أول توليد — البرومت اتبني من الوضعية والبريف والكاميرا اللي مختارهم.";
     var items = [];
-    var pose = poseDelta(prev.pose, cur.pose);
-    if (pose) items.push(pose);
+    if (cur.presetId !== prev.presetId) items.push("الوضعية بقت: " + (cur.presetLabel || cur.presetId));
+    else if (JSON.stringify(cur.pose) !== JSON.stringify(prev.pose)) items.push("عدّلت مفصل في الوضعية");
     if (Math.abs((cur.cam.az || 0) - (prev.cam.az || 0)) >= 4) items.push("لفّيت الكاميرا لزاوية " + Math.round(cur.cam.az) + "°");
-    if (Math.abs((cur.cam.elev || 0) - (prev.cam.elev || 0)) >= 4) items.push("غيّرت ارتفاع الكاميرا لـ" + Math.round(cur.cam.elev) + "°");
+    if (Math.abs((cur.cam.elev || 0) - (prev.cam.elev || 0)) >= 4) items.push("غيّرت ارتفاع الكاميرا");
     if (String(cur.focal) !== String(prev.focal)) items.push("العدسة بقت " + cur.focal + "mm");
     if (cur.shot !== prev.shot) items.push("نوع الشوت بقى " + SHOT_AR[cur.shot]);
     if (cur.angle !== prev.angle) items.push("زاوية الكاميرا بقت " + ANGLE_AR[cur.angle]);
@@ -1246,14 +1418,71 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     return "آخر تغيير: " + head + extra + " — البرومت اتحدّث.";
   }
 
-  window.PromptEngine = { build: build, diff: diff, poseSentence: poseSentence };
+  window.PromptEngine = {
+    cleanBrief: cleanBrief,
+    primary: primary,
+    details: details,
+    diff: diff,
+    posePhrase: posePhrase
+  };
 })();
 
 ;
-/* UI wiring for the prompt studio. */
+/* UI wiring: preset poses, advanced joint editing, two-layer prompt output. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var Stage = window.Stage;
+
+  var BASE = {
+    rootY: 0, rootRotY: 0,
+    torso: { bend: 0, twist: 0, side: 0 }, head: { nod: 0, turn: 0, tilt: 0 },
+    shR: { raise: 0, fwd: 0, twist: 0 }, elR: { bend: 8 },
+    shL: { raise: 0, fwd: 0, twist: 0 }, elL: { bend: 8 },
+    hipR: { fwd: 0, out: 0, twist: 0 }, knR: { bend: 2 },
+    hipL: { fwd: 0, out: 0, twist: 0 }, knL: { bend: 2 }
+  };
+
+  var PRESETS = [
+    { id: "stand", label: "واقف", patch: {} },
+    { id: "pocket", label: "إيده في جيبه", patch: {
+      shR: { raise: 4, fwd: 16 }, elR: { bend: 48 }, shL: { raise: 4, fwd: 16 }, elL: { bend: 48 },
+      torso: { bend: 2 }, knR: { bend: 4 } } },
+    { id: "walk", label: "ماشي", patch: {
+      hipR: { fwd: 26, out: 2 }, knR: { bend: 14 }, hipL: { fwd: -20 }, knL: { bend: 32 },
+      shR: { fwd: -18 }, elR: { bend: 24 }, shL: { fwd: 18 }, elL: { bend: 26 }, torso: { twist: 7, bend: 3 } } },
+    { id: "sit", label: "قاعد", patch: {
+      rootY: -0.40, hipR: { fwd: 84, out: 6 }, knR: { bend: 86 }, hipL: { fwd: 80, out: 4 }, knL: { bend: 90 },
+      torso: { bend: -4 }, shR: { raise: 6, fwd: 24 }, elR: { bend: 40 }, shL: { raise: 6, fwd: 24 }, elL: { bend: 40 } } },
+    { id: "wall", label: "مايل على حيطة", patch: {
+      torso: { side: 11, twist: -6 }, shR: { raise: 96, fwd: 26 }, elR: { bend: 62 },
+      shL: { raise: 6, fwd: 10 }, elL: { bend: 26 }, hipR: { out: 10 }, knR: { bend: 12 },
+      hipL: { fwd: -4 }, head: { tilt: 6, turn: -8 } } },
+    { id: "product", label: "ماسك منتج قدامه", patch: {
+      shR: { raise: -12, fwd: 52, twist: 0 }, elR: { bend: 88 }, shL: { raise: -12, fwd: 48, twist: 0 }, elL: { bend: 84 },
+      head: { nod: 6 }, torso: { bend: 3 } } },
+    { id: "back", label: "باين من ضهره وبيتلف", patch: {
+      rootRotY: 160, torso: { twist: 12 }, head: { turn: 44 },
+      shR: { raise: 10, fwd: 8 }, elR: { bend: 18 }, shL: { raise: 8, fwd: 6 }, elL: { bend: 16 } } },
+    { id: "side", label: "بيبص على جنبه", patch: {
+      head: { turn: 56 }, torso: { twist: 12 }, shR: { raise: 4, fwd: 6 }, elR: { bend: 14 }, hipR: { fwd: 6, out: 4 } } },
+    { id: "onehand", label: "مرفوع إيد واحدة", patch: {
+      shR: { raise: 138, fwd: 10 }, elR: { bend: 16 }, shL: { raise: 6, fwd: 8 }, elL: { bend: 14 },
+      head: { nod: -6 }, torso: { side: -4 } } },
+    { id: "relax", label: "استرخاء", patch: {
+      torso: { twist: 4, side: 6 }, shL: { raise: 14, fwd: 6 }, elL: { bend: 28 },
+      shR: { raise: 4 }, elR: { bend: 12 }, hipR: { out: 10 }, knR: { bend: 14 }, head: { turn: 6, tilt: -8 } } }
+  ];
+
+  function buildFull(patch) {
+    var full = JSON.parse(JSON.stringify(BASE));
+    Object.keys(patch).forEach(function (k) {
+      if (k === "rootY" || k === "rootRotY") { full[k] = patch[k]; return; }
+      if (!full[k]) full[k] = {};
+      Object.keys(patch[k]).forEach(function (ax) { full[k][ax] = patch[k][ax]; });
+    });
+    return full;
+  }
+  PRESETS.forEach(function (p) { p.full = buildFull(p.patch); });
 
   var JOINTS = [
     { id: "torso", label: "الجذع", axes: [
@@ -1265,61 +1494,34 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
       { k: "nod", label: "رفع/تنزيل", min: -35, max: 35 },
       { k: "tilt", label: "ميل الرأس", min: -35, max: 35 }] },
     { id: "shR", label: "الكتف الأيمن", axes: [
-      { k: "raise", label: "رفع الذراع", min: 0, max: 145 },
-      { k: "fwd", label: "أمام/خلف", min: -55, max: 90 },
-      { k: "twist", label: "دوران", min: -45, max: 45 }] },
-    { id: "elR", label: "الكوع الأيمن", axes: [
-      { k: "bend", label: "انثناء الكوع", min: 0, max: 150 }] },
+      { k: "raise", label: "رفع الذراع", min: -20, max: 145 },
+      { k: "fwd", label: "أمام/خلف", min: -55, max: 90 }] },
+    { id: "elR", label: "الكوع الأيمن", axes: [{ k: "bend", label: "انثناء الكوع", min: 0, max: 150 }] },
     { id: "shL", label: "الكتف الأيسر", axes: [
       { k: "raise", label: "رفع الذراع", min: 0, max: 145 },
-      { k: "fwd", label: "أمام/خلف", min: -55, max: 90 },
-      { k: "twist", label: "دوران", min: -45, max: 45 }] },
-    { id: "elL", label: "الكوع الأيسر", axes: [
-      { k: "bend", label: "انثناء الكوع", min: 0, max: 150 }] },
+      { k: "fwd", label: "أمام/خلف", min: -55, max: 90 }] },
+    { id: "elL", label: "الكوع الأيسر", axes: [{ k: "bend", label: "انثناء الكوع", min: 0, max: 150 }] },
     { id: "hipR", label: "الفخذ الأيمن", axes: [
-      { k: "fwd", label: "خطوة أمام/خلف", min: -45, max: 75 },
-      { k: "out", label: "بُعد عن الجسم", min: -10, max: 45 },
-      { k: "twist", label: "دوران", min: -30, max: 30 }] },
-    { id: "knR", label: "الركبة اليمنى", axes: [
-      { k: "bend", label: "انثناء الركبة", min: 0, max: 130 }] },
+      { k: "fwd", label: "خطوة أمام/خلف", min: -45, max: 90 },
+      { k: "out", label: "بُعد عن الجسم", min: -10, max: 45 }] },
+    { id: "knR", label: "الركبة اليمنى", axes: [{ k: "bend", label: "انثناء الركبة", min: 0, max: 130 }] },
     { id: "hipL", label: "الفخذ الأيسر", axes: [
-      { k: "fwd", label: "خطوة أمام/خلف", min: -45, max: 75 },
-      { k: "out", label: "بُعد عن الجسم", min: -10, max: 45 },
-      { k: "twist", label: "دوران", min: -30, max: 30 }] },
-    { id: "knL", label: "الركبة اليسرى", axes: [
-      { k: "bend", label: "انثناء الركبة", min: 0, max: 130 }] }
+      { k: "fwd", label: "خطوة أمام/خلف", min: -45, max: 90 },
+      { k: "out", label: "بُعد عن الجسم", min: -10, max: 45 }] },
+    { id: "knL", label: "الركبة اليسرى", axes: [{ k: "bend", label: "انثناء الركبة", min: 0, max: 130 }] }
   ];
 
-  var PRESETS = {
-    stand: {},
-    hip: { shR: { raise: 14, fwd: 32, twist: 0 }, elR: { bend: 96 }, hipR: { fwd: 0, out: 12, twist: 0 }, head: { turn: -8, nod: 0, tilt: 0 } },
-    walk: { hipR: { fwd: 28, out: 2, twist: 0 }, knR: { bend: 12 }, hipL: { fwd: -22, out: 0, twist: 0 }, knL: { bend: 34 },
-            shR: { raise: 0, fwd: -20, twist: 0 }, elR: { bend: 22 }, shL: { raise: 0, fwd: 22, twist: 0 }, elL: { bend: 26 },
-            torso: { bend: 3, twist: 7, side: 0 } },
-    present: { shR: { raise: 34, fwd: 56, twist: 0 }, elR: { bend: 86 }, shL: { raise: 6, fwd: 10, twist: 0 }, elL: { bend: 20 },
-               hipL: { fwd: 10, out: 4, twist: 0 }, knL: { bend: 6 }, head: { turn: -12, nod: 3, tilt: -4 }, torso: { bend: 0, twist: -6, side: 0 } },
-    relax: { torso: { bend: 0, twist: 4, side: 6 }, shL: { raise: 14, fwd: 6, twist: 0 }, elL: { bend: 28 },
-             shR: { raise: 4, fwd: 0, twist: 0 }, elR: { bend: 12 }, hipR: { fwd: 0, out: 10, twist: 0 }, knR: { bend: 14 },
-             head: { turn: 6, nod: 0, tilt: -8 } }
+  var state = {
+    hasRef: false, manualEn: false, lastSnapshot: null, selected: "torso",
+    presetId: "product", firstPaint: true, advanced: false
   };
-
-  var BASE = {
-    torso: { bend: 0, twist: 0, side: 0 }, head: { nod: 0, turn: 0, tilt: 0 },
-    shR: { raise: 0, fwd: 0, twist: 0 }, elR: { bend: 8 },
-    shL: { raise: 0, fwd: 0, twist: 0 }, elL: { bend: 8 },
-    hipR: { fwd: 0, out: 0, twist: 0 }, knR: { bend: 2 },
-    hipL: { fwd: 0, out: 0, twist: 0 }, knL: { bend: 2 }
-  };
-
-  var state = { hasRef: false, refName: "", manualEn: false, lastSnapshot: null, selected: "torso", firstPaint: true };
   var el = {
-    brief: $("brief"), briefEn: $("briefEn"), prompt: $("prompt"), change: $("changeText"),
-    wordCount: $("wordCount"), outMeta: $("outMeta"), frameTag: $("frameTag"),
-    jointChips: $("jointChips"), jointSliders: $("jointSliders"), camSliders: $("camSliders"),
-    toast: $("toast"), transNote: $("transNote")
+    brief: $("brief"), briefEn: $("briefEn"), prompt: $("prompt"), details: $("details"),
+    change: $("changeText"), wordCount: $("wordCount"), outMeta: $("outMeta"), frameTag: $("frameTag"),
+    presets: $("presets"), jointChips: $("jointChips"), jointSliders: $("jointSliders"),
+    camSliders: $("camSliders"), toast: $("toast"), transNote: $("transNote")
   };
 
-  /* ---------- toast ---------- */
   var toastTimer;
   function toast(msg) {
     el.toast.textContent = msg;
@@ -1327,8 +1529,40 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.toast.classList.remove("show"); }, 1600);
   }
+  function growTA(t) { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 4, 260) + "px"; }
 
-  /* ---------- joints ---------- */
+  /* ---------- presets ---------- */
+  function renderPresets(thumbs) {
+    el.presets.innerHTML = "";
+    PRESETS.forEach(function (p, i) {
+      var b = document.createElement("button");
+      b.className = "preset" + (p.id === state.presetId ? " on" : "");
+      b.dataset.preset = p.id;
+      var img = document.createElement("img");
+      if (thumbs && thumbs[i]) img.src = thumbs[i];
+      img.alt = p.label;
+      var span = document.createElement("span");
+      span.textContent = p.label;
+      b.appendChild(img);
+      b.appendChild(span);
+      b.onclick = function () { selectPreset(p.id); };
+      el.presets.appendChild(b);
+    });
+  }
+
+  function selectPreset(id) {
+    var p = PRESETS.filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    state.presetId = id;
+    Stage.setPoseFull(p.full);
+    Array.prototype.forEach.call(el.presets.children, function (b) {
+      b.classList.toggle("on", b.dataset.preset === id);
+    });
+    syncJointSliders();
+    generate("auto");
+  }
+
+  /* ---------- joints (advanced) ---------- */
   function renderJointChips() {
     el.jointChips.innerHTML = "";
     JOINTS.forEach(function (j) {
@@ -1346,7 +1580,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     j.axes.forEach(function (ax) {
       var wrap = document.createElement("div");
       wrap.className = "slider";
-      var val = Stage.pose[j.id][ax.k] || 0;
+      var val = (Stage.pose[j.id] && Stage.pose[j.id][ax.k]) || 0;
       wrap.innerHTML = '<div class="top"><span>' + ax.label + '</span><b dir="ltr">' + Math.round(val) + '°</b></div>' +
         '<input type="range" min="' + ax.min + '" max="' + ax.max + '" step="1" value="' + val + '">';
       var input = wrap.querySelector("input");
@@ -1359,73 +1593,58 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     });
   }
 
+  function syncJointSliders() {
+    if (!state.advanced) return;
+    var j = JOINTS.filter(function (x) { return x.id === state.selected; })[0];
+    var wraps = el.jointSliders.querySelectorAll(".slider");
+    j.axes.forEach(function (ax, i) {
+      var w = wraps[i];
+      if (!w) return;
+      var v = (Stage.pose[j.id] && Stage.pose[j.id][ax.k]) || 0;
+      w.querySelector("input").value = v;
+      w.querySelector("b").textContent = Math.round(v) + "°";
+    });
+  }
+
   function renderCamSliders() {
     var rows = [
       { k: "az", label: "زاوية الكاميرا حول الموديل", min: 0, max: 359, step: 1, fmt: function (v) { return Math.round(v) + "°"; } },
       { k: "elev", label: "ارتفاع الكاميرا", min: -40, max: 85, step: 1, fmt: function (v) { return Math.round(v) + "°"; } },
-      { k: "dist", label: "المسافة / القرب", min: 0.6, max: 2.4, step: 0.02, fmt: function (v) { return "×" + v.toFixed(2); } }
+      { k: "dist", label: "المسافة / القرب", min: 0.6, max: 2.4, step: 0.02, fmt: function (v) { return "×" + Number(v).toFixed(2); } }
     ];
     el.camSliders.innerHTML = "";
     rows.forEach(function (r) {
       var wrap = document.createElement("div");
       wrap.className = "slider";
+      wrap.dataset.key = r.k;
       var val = Stage.cam[r.k];
       wrap.innerHTML = '<div class="top"><span>' + r.label + '</span><b dir="ltr">' + r.fmt(val) + '</b></div>' +
         '<input type="range" min="' + r.min + '" max="' + r.max + '" step="' + r.step + '" value="' + val + '">';
-      var input = wrap.querySelector("input");
-      var out = wrap.querySelector("b");
+      var input = wrap.querySelector("input"), out = wrap.querySelector("b");
       input.oninput = function () {
         out.textContent = r.fmt(parseFloat(input.value));
         var patch = {}; patch[r.k] = parseFloat(input.value);
         Stage.setCamera(patch);
       };
-      wrap.dataset.key = r.k;
       el.camSliders.appendChild(wrap);
     });
   }
 
   function syncCamSliders() {
     Array.prototype.forEach.call(el.camSliders.children, function (wrap) {
-      var k = wrap.dataset.key;
-      var input = wrap.querySelector("input"), out = wrap.querySelector("b");
+      var k = wrap.dataset.key, input = wrap.querySelector("input"), out = wrap.querySelector("b");
       if (!input) return;
       input.value = Stage.cam[k];
       out.textContent = k === "dist" ? "×" + Number(Stage.cam[k]).toFixed(2) : Math.round(Stage.cam[k]) + "°";
     });
   }
 
-  function syncJointSliders() {
-    var j = JOINTS.filter(function (x) { return x.id === state.selected; })[0];
-    var inputs = el.jointSliders.querySelectorAll(".slider");
-    j.axes.forEach(function (ax, i) {
-      var wrap = inputs[i];
-      if (!wrap) return;
-      wrap.querySelector("input").value = Stage.pose[j.id][ax.k] || 0;
-      wrap.querySelector("b").textContent = Math.round(Stage.pose[j.id][ax.k] || 0) + "°";
-    });
-  }
-
-  function applyPreset(name) {
-    var patch = {};
-    Object.keys(BASE).forEach(function (j) {
-      patch[j] = {};
-      Object.keys(BASE[j]).forEach(function (ax) { patch[j][ax] = BASE[j][ax]; });
-    });
-    var p = PRESETS[name] || {};
-    Object.keys(p).forEach(function (j) {
-      if (!patch[j]) patch[j] = {};
-      Object.keys(p[j]).forEach(function (ax) { patch[j][ax] = p[j][ax]; });
-    });
-    Stage.setPose(patch);
-    syncJointSliders();
-    Array.prototype.forEach.call(document.querySelectorAll("[data-pose]"), function (b) {
-      b.classList.toggle("on", b.dataset.pose === name);
-    });
-  }
-
   /* ---------- snapshot + generate ---------- */
   function snapshot() {
+    var p = PRESETS.filter(function (x) { return x.id === state.presetId; })[0];
     return {
+      presetId: state.presetId,
+      presetLabel: p ? p.label : "",
       pose: JSON.parse(JSON.stringify(Stage.pose)),
       cam: { az: Stage.cam.az, elev: Stage.cam.elev, dist: Stage.cam.dist },
       shot: Stage.shot, focal: Stage.focal, angle: Stage.angle,
@@ -1434,13 +1653,15 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     };
   }
 
-  function generate(reason) {
+  function generate() {
     var st = snapshot();
-    var text = window.PromptEngine.build(st);
+    var text = window.PromptEngine.primary(st);
     el.prompt.textContent = text;
+    el.details.textContent = window.PromptEngine.details(st);
     var words = text.trim().split(/\s+/).filter(Boolean).length;
     el.wordCount.textContent = words + " كلمة";
     el.outMeta.textContent = Stage.focal + "MM · " + Stage.angle.toUpperCase() + " · " + Stage.ratio;
+    el.frameTag.textContent = Stage.focal + "mm · " + Stage.angle.replace(/^\w/, function (c) { return c.toUpperCase(); }) + " · " + Stage.ratio;
     if (state.firstPaint) {
       el.change.textContent = window.PromptEngine.diff(null, st);
       state.firstPaint = false;
@@ -1449,111 +1670,25 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
       if (note) el.change.textContent = note;
     }
     state.lastSnapshot = st;
-    el.frameTag.textContent = Stage.focal + "mm · " + Stage.angle.replace(/^\w/, function (c) { return c.toUpperCase(); }) + " · " + Stage.ratio;
-    var regen = $("regenBtn");
-    regen.classList.remove("dirty");
   }
 
-  function growTA(t) { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 4, 260) + "px"; }
+  var genTimer;
+  function scheduleGenerate() {
+    clearTimeout(genTimer);
+    genTimer = setTimeout(generate, 90);
+  }
 
   /* ---------- brief translation ---------- */
   var briefTimer;
   function translateBrief() {
     var res = window.arToEn(el.brief.value);
-    if (!state.manualEn) { el.briefEn.value = res.text; growTA(el.briefEn); }
-    if (!el.brief.value.trim()) {
-      el.transNote.textContent = "";
-    } else if (res.misses.length) {
-      el.transNote.innerHTML = "اتترجم " + res.matched + " كلمة · مش متعرّف على: <b>" + res.misses.slice(0, 6).join("، ") + "</b> — عدّل الوصف الإنجليزي لو محتاج.";
-    } else {
-      el.transNote.textContent = "الترجمة التلقائية كاملة — راجعها وعدّلها لو حبيت.";
-    }
+    if (!state.manualEn) { el.briefEn.value = window.PromptEngine.cleanBrief(res.text) || res.text; growTA(el.briefEn); }
+    if (!el.brief.value.trim()) el.transNote.textContent = "";
+    else if (res.misses.length) el.transNote.innerHTML = "اتترجم " + res.matched + " كلمة · مش متعرّف على: <b>" + res.misses.slice(0, 6).join("، ") + "</b> — عدّل الوصف الإنجليزي لو محتاج.";
+    else el.transNote.textContent = "الترجمة التلقائية كاملة — راجعها وعدّلها لو حبيت.";
   }
 
-  /* ---------- init ---------- */
-  function boot() {
-  Stage.init({ canvas: $("scene"), frame: $("frame"), viewport: $("viewport") });
-  Stage.onChange = function (kind) {
-    if (kind === "select") { state.selected = Stage.selected; renderJointChips(); renderJointSliders(); return; }
-    if (kind === "camera") syncCamSliders();
-    if (kind === "pose") syncJointSliders();
-    scheduleGenerate();
-  };
-
-  var genTimer;
-  function scheduleGenerate() {
-    clearTimeout(genTimer);
-    genTimer = setTimeout(function () { generate("auto"); }, 90);
-  }
-
-  renderJointChips();
-  renderJointSliders();
-  renderCamSliders();
-
-  // selects
-  $("shot").onchange = function () { Stage.setShot(this.value); generate("auto"); };
-  $("focal").onchange = function () { Stage.setFocal(parseInt(this.value, 10)); generate("auto"); };
-  $("angle").onchange = function () { Stage.setAngle(this.value); syncCamSliders(); generate("auto"); };
-  $("light").onchange = function () { Stage.setLight(this.value); generate("auto"); };
-  $("mood").onchange = function () { Stage.setMood ? Stage.setMood(this.value) : (Stage.mood = this.value); generate("auto"); };
-  $("ratio").onchange = function () { Stage.setRatio(this.value); generate("auto"); };
-
-  // brief
-  el.brief.addEventListener("input", function () {
-    state.manualEn = false;
-    clearTimeout(briefTimer);
-    briefTimer = setTimeout(function () { translateBrief(); generate("auto"); }, 220);
-  });
-  el.briefEn.addEventListener("input", function () { state.manualEn = true; growTA(el.briefEn); generate("auto"); });
-  el.briefEn.addEventListener("input", function () { growTA(el.briefEn); });
-
-  // examples
-  Array.prototype.forEach.call(document.querySelectorAll("#briefExamples .chip"), function (b) {
-    b.onclick = function () {
-      el.brief.value = b.dataset.brief;
-      state.manualEn = false;
-      translateBrief();
-      generate("auto");
-      toast("البريف اتغير — البرومت اتولّد من جديد");
-    };
-  });
-
-  // reference image
-  var refInput = $("refInput");
-  refInput.onchange = function () {
-    var f = this.files && this.files[0];
-    if (!f) return;
-    var reader = new FileReader();
-    reader.onload = function (e) {
-      var img = $("refImg");
-      img.src = e.target.result; img.hidden = false;
-      $("refPlus").hidden = true;
-      state.hasRef = true; state.refName = f.name;
-      $("refMeta").innerHTML = "<b>" + f.name + "</b><br>المرجع اتقرأ محليًا — بيتذكر في البرومت كمرجع للستايل والألوان.";
-      $("refClear").hidden = false;
-      generate("auto");
-      toast("الصورة المرجعية اتضافت");
-    };
-    reader.readAsDataURL(f);
-  };
-  $("refClear").onclick = function () {
-    state.hasRef = false; state.refName = "";
-    var img = $("refImg"); img.src = ""; img.hidden = true;
-    $("refPlus").hidden = false;
-    $("refMeta").innerHTML = "مفيش صورة. لو رفعتها هتظهر هنا وهتتذكر في البرومت كمرجع للستايل والألوان.<br>الصورة مش بتطلع من المتصفح.";
-    $("refClear").hidden = true;
-    generate("auto");
-  };
-
-  // pose presets
-  Array.prototype.forEach.call(document.querySelectorAll("[data-pose]"), function (b) {
-    b.onclick = function () {
-      if (b.dataset.pose === "reset") { applyPreset("stand"); toast("الوضعية رجعت للوقفة المحايدة"); }
-      else applyPreset(b.dataset.pose);
-    };
-  });
-
-  // copy
+  /* ---------- copy ---------- */
   function copyText(t, label) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(t).then(function () { toast(label); }, function () { fallbackCopy(t, label); });
@@ -1566,25 +1701,110 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0b0
     try { document.execCommand("copy"); toast(label); } catch (e) { toast("النسخ مش متاح — حدد النص وانسخه"); }
     document.body.removeChild(ta);
   }
-  $("copyBtn").onclick = function () {
-    copyText(el.prompt.textContent, "البرومت اتنسخ");
-    var b = this; b.classList.add("copied"); b.textContent = "اتنسخ ✓";
-    setTimeout(function () { b.classList.remove("copied"); b.textContent = "نسخ البرومت"; }, 1500);
-  };
-  $("copyEnBtn").onclick = function () { copyText(el.briefEn.value.trim(), "الوصف اتنسخ"); };
-  $("regenBtn").onclick = function () { generate("manual"); toast("البرومت اتولّد من جديد"); };
 
-  // first paint
-  el.brief.value = "موديل سعودي واقف في ممر رخام فخم، لابس ثوب أبيض وبشت بني، بيبص للكاميرا، عطر فخم في إيده، إحساس هادي وراقي";
-  translateBrief();
-  growTA(el.briefEn);
-  applyPreset("present");
-  generate("manual");
-  setTimeout(function () { Stage.refit(); }, 60);
-  setTimeout(function () { Stage.refit(); }, 400);
-  window.addEventListener("load", function () { Stage.refit(); });
-  if (window.ResizeObserver) new ResizeObserver(function () { Stage.refit(); }).observe($("viewport"));
+  /* ---------- boot ---------- */
+  function boot() {
+    Stage.init({ canvas: $("scene"), frame: $("frame"), viewport: $("viewport") });
+    Stage.onChange = function (kind) {
+      if (kind === "select") { state.selected = Stage.selected; renderJointChips(); renderJointSliders(); return; }
+      if (kind === "camera") syncCamSliders();
+      if (kind === "pose") syncJointSliders();
+      scheduleGenerate();
+    };
+
+    renderCamSliders();
+    renderJointChips();
+    renderJointSliders();
+    renderPresets(null);
+    selectPreset("product");
+
+    // thumbnails rendered from the same mannequin
+    setTimeout(function () {
+      try {
+        var thumbs = Stage.makeThumbnails(PRESETS.map(function (x) { return { pose: x.full }; }), 168, 200);
+        renderPresets(thumbs);
+        selectPreset(state.presetId);
+      } catch (e) { console.warn("thumbnails failed", e); }
+    }, 60);
+
+    $("shot").onchange = function () { Stage.setShot(this.value); generate(); };
+    $("focal").onchange = function () { Stage.setFocal(parseInt(this.value, 10)); generate(); };
+    $("angle").onchange = function () { Stage.setAngle(this.value); syncCamSliders(); generate(); };
+    $("light").onchange = function () { Stage.setLight(this.value); generate(); };
+    $("mood").onchange = function () { Stage.mood = this.value; generate(); };
+    $("ratio").onchange = function () { Stage.setRatio(this.value); generate(); };
+
+    $("advBtn").onclick = function () {
+      state.advanced = !state.advanced;
+      $("advPanel").hidden = !state.advanced;
+      this.classList.toggle("on", state.advanced);
+      this.textContent = state.advanced ? "إخفاء التعديل المتقدم" : "تعديل متقدم";
+      if (state.advanced) { renderJointChips(); renderJointSliders(); Stage.refit(); }
+      else Stage.refit();
+    };
+    $("resetPose").onclick = function () { selectPreset(state.presetId); toast("الوضعية رجعت زي ما كانت"); };
+
+    el.brief.addEventListener("input", function () {
+      state.manualEn = false;
+      clearTimeout(briefTimer);
+      briefTimer = setTimeout(function () { translateBrief(); generate(); }, 220);
+    });
+    el.briefEn.addEventListener("input", function () { state.manualEn = true; growTA(el.briefEn); generate(); });
+
+    Array.prototype.forEach.call(document.querySelectorAll("#briefExamples .chip"), function (b) {
+      b.onclick = function () {
+        el.brief.value = b.dataset.brief;
+        state.manualEn = false;
+        translateBrief();
+        generate();
+        toast("البريف اتغير — البرومت اتولّد من جديد");
+      };
+    });
+
+    var refInput = $("refInput");
+    refInput.onchange = function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        var img = $("refImg");
+        img.src = e.target.result; img.hidden = false;
+        $("refPlus").hidden = true;
+        state.hasRef = true;
+        $("refMeta").innerHTML = "<b>" + f.name + "</b><br>المرجع اتقرأ محليًا — بيتذكر في البرومت كمرجع للستايل والألوان.";
+        $("refClear").hidden = false;
+        generate();
+        toast("الصورة المرجعية اتضافت");
+      };
+      reader.readAsDataURL(f);
+    };
+    $("refClear").onclick = function () {
+      state.hasRef = false;
+      var img = $("refImg"); img.src = ""; img.hidden = true;
+      $("refPlus").hidden = false;
+      $("refMeta").textContent = "ارفع صورة مرجعية للستايل والألوان — الصورة بتفضل في المتصفح ومش بتطلع منه.";
+      $("refClear").hidden = true;
+      generate();
+    };
+
+    $("copyBtn").onclick = function () {
+      copyText(el.prompt.textContent, "البرومت اتنسخ");
+      var b = this; b.classList.add("copied"); b.textContent = "اتنسخ ✓";
+      setTimeout(function () { b.classList.remove("copied"); b.textContent = "نسخ"; }, 1500);
+    };
+    $("copyDetails").onclick = function () { copyText(el.details.textContent, "التفاصيل اتنسخت"); };
+    $("regenBtn").onclick = function () { generate(); toast("البرومت اتولّد من جديد"); };
+
+    el.brief.value = "موديل سعودي واقف في ممر رخام فخم، لابس ثوب أبيض وبشت بني، بيبص للكاميرا، عطر فخم في إيده، إحساس هادي وراقي";
+    translateBrief();
+    growTA(el.briefEn);
+    generate();
+    setTimeout(function () { Stage.refit(); }, 60);
+    setTimeout(function () { Stage.refit(); }, 400);
+    window.addEventListener("load", function () { Stage.refit(); });
+    if (window.ResizeObserver) new ResizeObserver(function () { Stage.refit(); }).observe($("viewport"));
   }
+
   if (window.THREE) boot(); else document.addEventListener("engine-ready", boot);
 })();
 
