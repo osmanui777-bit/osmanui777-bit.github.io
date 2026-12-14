@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منظّم مكتبة الألعاب — متجر البرامج</title>
+<meta name="description" content="برنامج ويندوز بيقرا مكتبات ستيم وإيبك من جهازك ويعرض كل لعبة بحجمها وحالتها وآخر مرة لعبتها، ويكشف النسخ المكررة والمساحة المهدورة. أوفلاين بعد أول تشغيل.">
+<meta property="og:title" content="منظّم مكتبة الألعاب — متجر البرامج">
+<meta property="og:description" content="كل ألعاب ستيم وإيبك في شاشة واحدة — بالحجم والحالة وآخر تشغيل.">
+<meta property="og:image" content="shot-games-1.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%23F97316'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='26' font-weight='bold' fill='white' text-anchor='middle'%3E77%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">77</span>
+      <span class="brand-text">
+        <span class="brand-latin">OS MAN</span>
+        <span class="brand-ar">متجر البرامج</span>
+      </span>
+    </a>
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="index.html#programs" class="is-active">البرامج</a>
+      <a href="index.html#how">إزاي بتشتري</a>
+      <a href="checkout.html">الدفع</a>
+      <a href="index.html#faq">أسئلة</a>
+    </nav>
+    <a class="head-cta" href="index.html#programs">شوف البرامج</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumbs">
+      <a href="index.html">الرئيسية</a> <span>/</span>
+      <a href="index.html#programs">جيمرز</a> <span>/</span>
+      <span>منظّم مكتبة الألعاب</span>
+    </div>
+  </div>
+
+  <section class="wrap prog-hero">
+    <div>
+      <div class="prog-title-row">
+        <span class="prog-icon" style="color:#38BDF8">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.7 3.2a3 3 0 0 1-5.1 1.4L14.5 16h-5l-1.6 1.6a3 3 0 0 1-5.1-1.4L2.1 13A5 5 0 0 1 7 7Z"/><path d="M8 10v4M6 12h4"/><circle cx="16" cy="11" r=".8"/><circle cx="18" cy="13.5" r=".8"/></svg>
+        </span>
+        <div>
+          <h1>منظّم مكتبة الألعاب</h1>
+          <p class="tagline">كل ألعاب ستيم وإيبك في شاشة واحدة — بالحجم والحالة وآخر تشغيل.</p>
+        </div>
+      </div>
+
+      <p class="prog-desc">برنامج ويندوز بيقرا مكتبات ستيم وإيبك من جهازك بنفسه — من <bdi>libraryfolders.vdf</bdi> وملفات <bdi>appmanifest</bdi> لستيم، ومن ملفات <bdi>.item</bdi> لإيبك — ويعرض كل لعبة بحجمها وحالتها (مسطّبة / محتاجة تحديث / ملفات ناقصة) وآخر مرة لعبتها. فوق في شاشة واحدة: عدد الألعاب، الحجم الكلي، المساحة المهدورة في النسخ المكررة، وعدد الألعاب اللي بقالها سنة مش بتلعبها. بتفلتر بالمتجر أو بالمكرر أو بالمهجور، بترتّب بالحجم أو آخر تشغيل، وتضغط أي لعبة تشوف تفاصيلها وتقيس حجمها الحقيقي على القرص. زرار «تشغيل» بيفتح اللعبة من اللانشر، و«فتح المجلد» بيفتح مكان التسطيب، و«تصدير» بيطلّع library.csv بكل مكتبتك. مفيش حساب، مفيش اشتراك، مفيش رفع بيانات: قراءة من ملفات اللانشر اللي عندك، وأوفلاين بعد أول تشغيل.</p>
+
+      <div class="prog-tags">
+        <span class="tag net net-first">محتاج نت أول مرة</span>
+        <span class="tag">ستيم + إيبك</span>
+        <span class="tag">من غير حساب</span>
+        <span class="tag">بدون أدمن</span>
+        <span class="tag">95 كيلو</span>
+      </div>
+    </div>
+
+    <aside class="buy-box">
+      <div class="sub-badge">داخل الاشتراك</div>
+      <div class="sub-title">اشتراك واحد يفتح <b>كل البرامج</b> — اللي موجود واللي هينزل بعد كده</div>
+      <div class="note">الكود بيتفعّل على جهاز واحد. وبعد ما تفتح الاشتراك، بتنزّل اللي انت عايزه بس — مش لازم تحمّل كل البرامج.</div>
+      <a class="btn btn-primary btn-block" href="checkout.html">اشترك وافتح كل البرامج</a>
+      <div class="buy-dl">التحميل بعد كود التفعيل على واتساب</div>
+      <a class="btn btn-ghost btn-block" href="#screens" style="margin-top:10px">شوف صور الشاشة</a>
+      <div class="buy-list">
+        <div><span>النظام</span><b>ويندوز 10 أو 11 <bdi dir="ltr">(64-bit)</bdi></b></div>
+        <div><span>حجم الملف</span><b>96,823 بايت</b></div>
+        <div><span>بعد التسطيب</span><b>حوالي 10 ميجا + مجلد data</b></div>
+        <div><span>الإنترنت</span><b>أول تشغيل بس</b></div>
+        <div><span>أول تشغيل</span><b>دقيقة تقريبًا</b></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="wrap section" id="screens" style="padding-top:10px">
+    <div class="section-head">
+      <div><h2>من جوه البرنامج</h2><p>الصور من البرنامج نفسه. ألعاب ستيم بتظهر بأغلفتها، وألعاب إيبك بتظهر بحروف اسم اللعبة — لأن إيبك مش بيخزّن أغلفة على الجهاز، وده سلوك البرنامج الصح.</p></div>
+    </div>
+    <div class="gallery">
+      <figure class="shot" data-full="shot-games-1.png" style="margin:0">
+        <img src="shot-games-1.png" alt="الشاشة الرئيسية لمنظّم مكتبة الألعاب" loading="lazy">
+        <figcaption class="cap">الشاشة الرئيسية: فوق عدد الألعاب والحجم الكلي والمساحة المهدورة والمهجورة، وتحت كارت لكل لعبة بحجمها وحالتها وآخر تشغيل.</figcaption>
+      </figure>
+      <figure class="shot" data-full="shot-games-2.png" style="margin:0">
+        <img src="shot-games-2.png" alt="تفاصيل لعبة في منظّم مكتبة الألعاب" loading="lazy">
+        <figcaption class="cap">تفاصيل اللعبة: الحجم اللي اللانشر شايفه، والحجم الحقيقي على القرص، والحالة، وآخر تشغيل — مع زرار «تشغيل» و«فتح المجلد» و«قيس الحجم».</figcaption>
+      </figure>
+      <figure class="shot" data-full="shot-games-3.png" style="margin:0">
+        <img src="shot-games-3.png" alt="قائمة الألعاب مرتبة بالحجم" loading="lazy">
+        <figcaption class="cap">عرض القايمة: ترتيب بالحجم، والمكرر ظاهر في الآخر بعلامة «نسخة مكررة».</figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+  <section class="wrap section" style="padding-top:20px">
+    <div class="section-head">
+      <div><h2>المميزات</h2><p>كل حاجة بتحصل على جهازك.</p></div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>قراية ستيم من المصدر</h4><p>بيقرا <bdi>libraryfolders.vdf</bdi> و <bdi>appmanifest_*.acf</bdi> بنفسه، فالأرقام نفس اللي ستيم شايفها من غير ما تفتح ستيم.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>قراية إيبك</h4><p>ملفات المانيفست من <bdi>ProgramData</bdi>، وبيعرض التنزيل الناقص لو اللعبة مش كاملة على القرص.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>كشف النسخ المكررة</h4><p>نفس اللعبة في أكتر من مكتبة — بيحسب المساحة المهدورة ويوريك الأكبر والنسخة الزيادة.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>فلتر «مش بتلعبها من سنة»</h4><p>الألعاب المهجورة وحجمها الكلي في رقم واحد.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>قياس الحجم الحقيقي</h4><p>زرار بيعدّ الملفات على القرص ويقارنها بالمسجّل في اللانشر ويقولك الفرق.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>أغلفة من كاش ستيم</h4><p>بياخد أغلفة ألعابك من appcache اللي على جهازك، من غير إنترنت ولا API.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>تصدير وإعدادات</h4><p><bdi>library.csv</bdi> بكل الألعاب، وإضافة مسار ستيم/إيبك مخصوص أو لعبة بإيدك.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:20px">
+    <div class="section-head">
+      <div><h2>التشغيل في خطوات</h2><p></p></div>
+    </div>
+    <div class="steps steps-4">
+      <div class="step">
+        <span class="num">1</span>
+        <h4>فك الضغط في أي مجلد</h4>
+        <p>مفيش تثبيت — الزيب 94 كيلو.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h4>دبل كليك على run.bat</h4>
+        <p>مفيش أدمن مطلوب.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h4>أول تشغيل بس: بينزّل بايثون صغير</h4>
+        <p>حوالي 10 ميجا ويتحقق من البصمة — لو بايثون متسطّب عندك بيتخطاها.</p>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <h4>المتصفح بيفتح على البرنامج لوحده</h4>
+        <p>وبعدها دوس «إعادة فحص» كل ما تضيف لعبة.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:20px">
+    <div class="section-head">
+      <div><h2>متطلبات التشغيل</h2></div>
+    </div>
+    <table class="spec-table">
+      <tbody>
+        <tr><th>النظام</th><td>ويندوز 10 أو 11 <bdi dir="ltr">(64-bit)</bdi></td></tr>
+        <tr><th>الإنترنت</th><td>أول تشغيل بس — حوالي 10 ميجا بايثون لو مش متسطّب، وبعدها أوفلاين تمامًا</td></tr>
+        <tr><th>حجم الملف</th><td>96,823 بايت (حوالي 95 كيلو، فك ضغط وخلاص)</td></tr>
+        <tr><th>المساحة بعد التسطيب</th><td>حوالي 10 ميجا + ملفاتك في مجلد data</td></tr>
+        <tr><th>أول تشغيل</th><td>دقيقة تقريبًا، وبعدها بيبدأ في ثانية</td></tr>
+        <tr><th>الصلاحيات</th><td>مفيش أدمن مطلوب</td></tr>
+        <tr><th>المخرجات</th><td><bdi>library.csv</bdi> بكل مكتبتك</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap section" style="padding-top:10px">
+    <div class="callout">
+      <h4>خد بالك قبل ما تشغّل</h4>
+      <ul>
+        <li>البرنامج بيفتح في المتصفح على <bdi>127.0.0.1</bdi> — ده محلي على جهازك، مش سيرفر ومفيش حاجة بتطلع على النت.</li>
+        <li>لو ستيم أو إيبك مش مسطّبين، القايمة هتطلع فاضية — البرنامج بيقرا من ملفات اللانشر اللي على جهازك.</li>
+        <li>الأغلفة بتتجاب من كاش ستيم اللي على جهازك — لو الكاش فاضي تظهر بطاقة بالحرف الأول. ألعاب إيبك بتظهر بحروف الاسم دايمًا لأن إيبك مش بيخزّن أغلفة محليًا.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:10px">
+    <div class="pay-strip" style="justify-content:space-between">
+      <div>
+        <strong style="font-size:20px">منظّم مكتبة الألعاب — داخل الاشتراك</strong>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:14.5px">اشتراك واحد يفتح كل البرامج. تدفع على المحفظة، تبعت سكرين التحويل، ويوصلك كود التفعيل ولينك التحميل على واتساب.</p>
+      </div>
+      <a class="btn btn-primary" href="checkout.html">اشترك وافتح الكل</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">77</span>
+          <span class="brand-text">
+            <span class="brand-latin">OS MAN</span>
+            <span class="brand-ar">متجر البرامج</span>
+          </span>
+        </a>
+        <p>برامج ومكتبات بتشتغل على جهازك، من غير اشتراكات شهرية ومن غير رفع ملفاتك على أي سيرفر.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>البرامج</h5>
+          <a href="shorts-cutter.html">قطّاع الشورتس</a>
+          <a href="laqta.html">لقطة</a>
+          <a href="thumbs.html">مولّد الثامبنيلز</a>
+          <a href="pc-check.html">فحص الجهاز</a>
+          <a href="games-organizer.html">منظّم مكتبة الألعاب</a>
+          <a href="perf-scan.html">فاحص الأداء والاختناق</a>
+          <a href="cashier.html">كاشير محايد</a>
+        </div>
+        <div class="foot-col">
+          <h5>المكتبات</h5>
+          <a href="motion.html">مكتبة الموشن</a>
+          <a href="music.html">مكتبة الموسيقى</a>
+          <a href="sfx.html">مكتبة المؤثرات</a>
+        </div>
+        <div class="foot-col">
+          <h5>المتجر</h5>
+          <a href="checkout.html">الدفع والتفعيل</a>
+          <a href="index.html#faq">أسئلة</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 أوس مان — كل الحقوق محفوظة.</span>
+      <span>الخط: ثمانية — <a href="https://font.thmanyah.com/" target="_blank" rel="noopener">font.thmanyah.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script src="app.js"></script>
+</body>
+</html>

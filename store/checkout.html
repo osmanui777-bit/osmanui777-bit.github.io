@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>الدفع والتفعيل — متجر البرامج</title>
+<meta name="description" content="خطوات الدفع بفودافون كاش أو إنستاباي أو اتصالات كاش، وإزاي يوصلك كود التفعيل.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%23F97316'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='26' font-weight='bold' fill='white' text-anchor='middle'%3E77%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">77</span>
+      <span class="brand-text">
+        <span class="brand-latin">OS MAN</span>
+        <span class="brand-ar">متجر البرامج</span>
+      </span>
+    </a>
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="index.html#programs">البرامج</a>
+      <a href="index.html#how">إزاي بتشتري</a>
+      <a href="checkout.html" class="is-active">الدفع</a>
+      <a href="index.html#faq">أسئلة</a>
+    </nav>
+    <a class="head-cta" href="index.html#programs">شوف البرامج</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumbs">
+      <a href="index.html">الرئيسية</a> <span>/</span> <span>الدفع والتفعيل</span>
+    </div>
+  </div>
+
+  <section class="wrap" style="padding-top:18px">
+    <h1 style="margin:0;font-size:clamp(28px,3.4vw,40px);font-weight:700">الدفع والتفعيل</h1>
+    <p style="margin:12px 0 0;color:var(--muted);max-width:60ch;font-size:16.5px">
+      حوّل 50 جنيه مرة واحدة بأي طريقة من اللي تحت.
+      بعد ما تبعت صورة التحويل، هيوصلك كود التفعيل ولينك التحميل على واتساب.
+      والكود بيفتح كل البرامج، اللي موجود واللي هينزل بعد كده.
+    </p>
+  </section>
+
+  <div class="wrap pay-grid">
+
+    <div>
+      <div class="tabs" id="tabs">
+        <button class="tab is-on" data-tab="vf">فودافون كاش</button>
+        <button class="tab" data-tab="ip">إنستاباي</button>
+        <button class="tab" data-tab="et">اتصالات كاش</button>
+      </div>
+
+      <!-- vodafone -->
+      <div class="panel is-on" id="panel-vf">
+        <ol>
+          <li>افتح تطبيق فودافون كاش واختار «تحويل فلوس».</li>
+          <li>حوّل <b>50 جنيه</b> على الرقم اللي تحت.</li>
+          <li>صوّر شاشة التأكيد اللي فيها رقم العملية والمبلغ.</li>
+          <li>ابعت الصورة على واتساب.</li>
+        </ol>
+        <div class="placeholder real">
+          <span class="k">رقم فودافون كاش</span>
+          <span class="v">01042204777</span>
+          <span class="hint">حوّل على الرقم ده بالظبط.</span>
+        </div>
+      </div>
+
+      <!-- instapay -->
+      <div class="panel" id="panel-ip">
+        <ol>
+          <li>افتح تطبيق بنكك أو تطبيق إنستاباي واختار «تحويل».</li>
+          <li>حوّل <b>50 جنيه</b> على العنوان اللي تحت (رقم موبايل أو IPA).</li>
+          <li>صوّر شاشة التأكيد اللي فيها رقم العملية.</li>
+          <li>ابعت الصورة على واتساب.</li>
+        </ol>
+        <div class="placeholder real">
+          <span class="k">عنوان إنستاباي</span>
+          <span class="v">osmanui777@instapay</span>
+          <span class="hint">ده عنوان إنستاباي اللي بيستقبل التحويل.</span>
+        </div>
+      </div>
+
+      <!-- etisalat -->
+      <div class="panel" id="panel-et">
+        <ol>
+          <li>افتح تطبيق اتصالات كاش واختار «تحويل».</li>
+          <li>حوّل <b>50 جنيه</b> على الرقم اللي تحت.</li>
+          <li>صوّر شاشة التأكيد.</li>
+          <li>ابعت الصورة على واتساب.</li>
+        </ol>
+        <div class="placeholder real">
+          <span class="k">رقم اتصالات كاش</span>
+          <span class="v">01127584291</span>
+          <span class="hint">حوّل على الرقم ده بالظبط.</span>
+        </div>
+      </div>
+
+      <div class="placeholder real">
+        <span class="k">واتساب التحويل</span>
+        <span class="v">01012374028</span>
+        <span class="hint">بعد التحويل ابعت صورة الشاشة على الرقم ده على واتساب.</span>
+      </div>
+
+      <div class="callout" style="margin-top:22px">
+        <h4>بعد ما تبعت الصورة</h4>
+        <ul>
+          <li>بنطابق التحويل وبنبعتلك <b>كود التفعيل</b> على نفس المحادثة.</li>
+          <li>ومع الكود بيوصلك <b>لينك التحميل</b> على واتساب. مفيش لينكات درايف ولا لينكات تشاركها مع حد.</li>
+          <li>الكود بيتفعّل على جهاز واحد. لو غيّرت الجهاز كلّمنا ونظبطها.</li>
+          <li>لو الدفع اترفض أو المبلغ غلط، بنرد بالمطلوب قبل أي تفعيل.</li>
+        </ul>
+      </div>
+    </div>
+
+    <aside class="order-box">
+      <h3 style="margin:0 0 6px;font-size:17px;font-weight:600">ملخص الطلب</h3>
+      <div class="order-row"><span>الاشتراك</span><b>اشتراك كامل — كل البرامج</b></div>
+      <div class="order-row"><span>الترخيص</span><b>مدى الحياة — جهاز واحد</b></div>
+      <div class="order-row"><span>طريقة الدفع</span><b>تحويل يدوي</b></div>
+      <div class="order-total"><span style="color:var(--muted)">الإجمالي</span><b>50 ج.م</b></div>
+      <p style="margin:16px 0 0;color:var(--muted-2);font-size:13px;line-height:1.8">
+        مفيش رسوم إضافية. الـ50 جنيه بتفتح كل البرامج — اللي موجود واللي هينزل بعد كده.
+        وبتنزّل اللي انت عايزه بس، مش لازم تحمّل كلهم.
+      </p>
+      <a class="btn btn-ghost btn-block" href="index.html#programs" style="margin-top:18px">شوف البرامج</a>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© 2026 أوس مان — كل الحقوق محفوظة.</span>
+      <span>الخط: ثمانية — <a href="https://font.thmanyah.com/" target="_blank" rel="noopener">font.thmanyah.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
