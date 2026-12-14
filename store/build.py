@@ -19,6 +19,7 @@ ICONS = {
  'wave': '<path d="M3 12h2l2-6 3 14 3-10 2 5 2-3h4"/>',
  'gauge': '<path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l4-4"/><path d="M16 21h5v-5"/>',
  'activity': '<path d="M3 12h3.5l2.5-7 4 14 2.5-7H21"/>',
+ 'sliders': '<path d="M4 7h8M16 7h4M4 17h4M12 17h8"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
  'receipt': '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9.5 8h5M9.5 12h5"/>',
  'gamepad': '<path d="M7 7h10a5 5 0 0 1 4.9 6l-.7 3.2a3 3 0 0 1-5.1 1.4L14.5 16h-5l-1.6 1.6a3 3 0 0 1-5.1-1.4L2.1 13A5 5 0 0 1 7 7Z"/><path d="M8 10v4M6 12h4"/><circle cx="16" cy="11" r=".8"/><circle cx="18" cy="13.5" r=".8"/>',
 }
