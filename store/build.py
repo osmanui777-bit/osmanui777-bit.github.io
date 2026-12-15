@@ -75,8 +75,8 @@ HEAD = '''<!DOCTYPE html>
   <section class="wrap prog-hero">
     <div>
       <div class="prog-title-row">
-        <span class="prog-icon" style="color:{color}">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{icon}</svg>
+        <span class="prog-icon{icon_cls}" style="color:{color}">
+          {icon_html}
         </span>
         <div>
           <h1>{title}</h1>
@@ -245,6 +245,13 @@ def page(p):
          vid['mp4'], vid.get('poster', p['gallery'][0]['img']),
          vid.get('poster', p['gallery'][0]['img']),
          'فيديو من البرنامج شغال')
+    if p.get('icon_img'):
+        icon_cls = ' has-img'
+        icon_html = '<img src="%s" alt="أيقونة %s" class="prog-icon-img">' % (p['icon_img'], p['title'])
+    else:
+        icon_cls = ''
+        icon_html = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" '
+                     'stroke-linecap="round" stroke-linejoin="round">%s</svg>') % ICONS[p['icon']]
     feats = '\n      '.join(
         '<div class="feature">\n        <span class="tick">✓</span>\n'
         '        <div><h4>%s</h4><p>%s</p></div>\n      </div>' % (f[0], f[1]) for f in p['features'])
@@ -257,6 +264,7 @@ def page(p):
         title=p['title'], tagline=p['tagline'], desc_meta=p['desc_meta'],
         hero_img=p['gallery'][0]['img'], category=p['category'],
         color=p['color'], icon=ICONS[p['icon']], desc=p['desc'],
+        icon_cls=icon_cls, icon_html=icon_html,
         tags=tags, buy_rows=buy, slug=p['slug'], gallery=gal, video_block=video_block,
         gallery_note=p.get('gallery_note', 'صور حقيقية من الشاشة، مش موك أب.'),
         features_note=p.get('features_note', 'كل حاجة بتحصل على جهازك.'),
