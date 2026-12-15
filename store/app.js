@@ -1,4 +1,4 @@
-/* OS MAN store — tiny vanilla JS: menu, filters, search, lightbox, pay tabs. */
+/* صندوق store — tiny vanilla JS: menu, filters, search, lightbox, pay tabs. */
 (function () {
   'use strict';
 

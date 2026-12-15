@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OS MAN — متجر البرامج
+   صندوق — متجر البرامج
    Dark, RTL, Arabic-first. No build step, no framework.
    ========================================================================== */
 
@@ -14,13 +14,18 @@
   --text:      #F6F3FB;
   --muted:     #A79FB8;
   --muted-2:   #7E7590;
-  --purple:    #8B5CF6;
-  --purple-d:  #6D33E8;
-  --orange:    #F97316;
-  --yellow:    #FACC15;
+  /* هوية صندوق: خلفية داكنة + أكسنت رملي دافي + لون ثانوي هادي */
+  --accent:    #E8A45C;   /* رملي/عنبري — الأزرار والعناصر الأساسية */
+  --accent-d:  #C67F35;   /* ضغط وتمييز */
+  --sand:      #F2C68F;   /* رملي فاتح — تدرّج ولمسات */
+  --secondary: #8FA8A6;   /* ثانوي هادي — تفاصيل صغيرة */
+  --purple:    #E8A45C;
+  --purple-d:  #C67F35;
+  --orange:    #F2C68F;
+  --yellow:    #F2C68F;
   --green:     #34D399;
-  --grad:      linear-gradient(120deg,#8B5CF6 0%,#B15CE0 45%,#F97316 100%);
-  --grad-soft: linear-gradient(120deg,rgba(139,92,246,.18),rgba(249,115,22,.14));
+  --grad:      linear-gradient(120deg,#F2C68F 0%,#E8A45C 52%,#C67F35 100%);
+  --grad-soft: linear-gradient(120deg,rgba(232,164,92,.18),rgba(143,168,166,.12));
   --radius:    22px;
   --radius-sm: 14px;
   --shadow:    0 24px 60px -24px rgba(0,0,0,.9);
@@ -49,8 +54,8 @@ body::before{
   inset:-20% -10% auto -10%;
   height:820px;
   background:
-    radial-gradient(600px 420px at 78% -10%, rgba(139,92,246,.28), transparent 70%),
-    radial-gradient(520px 380px at 18% 0%, rgba(249,115,22,.16), transparent 72%);
+    radial-gradient(600px 420px at 78% -10%, rgba(232,164,92,.20), transparent 70%),
+    radial-gradient(520px 380px at 18% 0%, rgba(143,168,166,.12), transparent 72%);
   pointer-events:none;
   z-index:0;
 }
@@ -77,16 +82,16 @@ button{ font:inherit; color:inherit; }
   width:42px; height:42px; border-radius:13px;
   background:var(--grad);
   display:grid; place-items:center;
-  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
-  font-weight:700; font-size:17px; color:#fff;
-  box-shadow:0 10px 26px -12px rgba(139,92,246,.9);
+  color:#171310;
+  box-shadow:0 10px 26px -12px rgba(232,164,92,.75);
 }
 .brand-text{ display:flex; flex-direction:column; line-height:1.15; }
 .brand-latin{
   font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
-  font-weight:600; font-size:13px; letter-spacing:.22em; color:#EDE8F7;
+  font-weight:600; font-size:11.5px; letter-spacing:.24em; color:var(--sand);
 }
-.brand-ar{ font-size:14px; color:var(--muted); font-weight:500; }
+.brand-ar{ font-size:17px; color:var(--text); font-weight:700; }
+.brand-mark svg{ width:22px; height:22px; }
 
 .nav{ display:flex; align-items:center; gap:6px; margin-inline-start:auto; }
 .nav a{
@@ -100,7 +105,7 @@ button{ font:inherit; color:inherit; }
   display:inline-flex; align-items:center; gap:8px;
   padding:10px 18px; border-radius:12px;
   background:var(--grad); color:#fff; font-weight:600; font-size:15px;
-  box-shadow:0 14px 30px -16px rgba(249,115,22,.85);
+  box-shadow:0 14px 30px -16px rgba(232,164,92,.55);
 }
 .head-cta:hover{ filter:brightness(1.07); }
 
@@ -128,8 +133,8 @@ button{ font:inherit; color:inherit; }
   font-size:13.5px; color:var(--muted);
 }
 .eyebrow i{
-  width:7px; height:7px; border-radius:50%; background:var(--green);
-  box-shadow:0 0 0 4px rgba(52,211,153,.16);
+  width:7px; height:7px; border-radius:50%; background:var(--accent);
+  box-shadow:0 0 0 4px rgba(232,164,92,.16);
 }
 h1.hero-title{
   margin:22px 0 0;
@@ -156,7 +161,7 @@ h1.hero-title{
 .btn:active{ transform:translateY(1px); }
 .btn-primary{
   background:var(--grad); color:#fff;
-  box-shadow:0 18px 40px -20px rgba(249,115,22,.9), 0 6px 18px -10px rgba(139,92,246,.9);
+  box-shadow:0 18px 40px -20px rgba(232,164,92,.6), 0 6px 18px -10px rgba(232,164,92,.6);
 }
 .btn-primary:hover{ filter:brightness(1.07); }
 .btn-ghost{
@@ -177,7 +182,7 @@ h1.hero-title{
 .hero-shot{ position:relative; }
 .hero-shot .glow{
   position:absolute; inset:8% -6% -12% -6%;
-  background:radial-gradient(60% 60% at 50% 40%, rgba(139,92,246,.42), transparent 70%);
+  background:radial-gradient(60% 60% at 50% 40%, rgba(232,164,92,.30), transparent 70%);
   filter:blur(30px); z-index:0;
 }
 .frame{
@@ -223,7 +228,7 @@ h1.hero-title{
 .chip:hover{ color:var(--text); border-color:rgba(255,255,255,.24); }
 .chip.is-on{
   background:var(--grad); border-color:transparent; color:#fff; font-weight:600;
-  box-shadow:0 12px 26px -16px rgba(139,92,246,.9);
+  box-shadow:0 12px 26px -16px rgba(232,164,92,.6);
 }
 
 .search{
@@ -261,8 +266,8 @@ h1.hero-title{
 }
 .card-tag{
   position:absolute; z-index:2; top:12px; inset-inline-start:12px;
-  padding:5px 11px; border-radius:999px; font-size:12px; color:#EDE8F7;
-  background:rgba(10,8,16,.7); border:1px solid var(--line-2); backdrop-filter:blur(6px);
+  padding:5px 11px; border-radius:999px; font-size:12px; color:#E4EDEC;
+  background:rgba(10,8,16,.72); border:1px solid rgba(143,168,166,.34); backdrop-filter:blur(6px);
 }
 .card-body{ padding:18px 20px 20px; display:flex; flex-direction:column; gap:8px; flex:1; }
 .card-title-row{ display:flex; align-items:center; gap:12px; }
@@ -306,11 +311,11 @@ h1.hero-title{
 }
 .step::before{
   content:""; position:absolute; inset-inline-end:-40px; top:-40px; width:140px; height:140px;
-  background:radial-gradient(circle,rgba(139,92,246,.22),transparent 70%);
+  background:radial-gradient(circle,rgba(232,164,92,.18),transparent 70%);
 }
 .step .num{
   width:34px; height:34px; border-radius:10px; display:grid; place-items:center;
-  background:rgba(139,92,246,.16); border:1px solid rgba(139,92,246,.34);
+  background:rgba(232,164,92,.16); border:1px solid rgba(232,164,92,.34);
   color:#C9B4FF; font-size:15px; font-weight:700; margin-bottom:16px;
 }
 .step h4{ margin:0 0 8px; font-size:18px; font-weight:600; }
@@ -443,7 +448,7 @@ details.qa .a{ padding:0 22px 20px; color:var(--muted); font-size:15px; }
 
 .callout{
   padding:22px 24px; border-radius:var(--radius-sm);
-  border:1px solid rgba(249,115,22,.32); background:rgba(249,115,22,.08);
+  border:1px solid rgba(232,164,92,.34); background:rgba(232,164,92,.09);
 }
 .callout h4{ margin:0 0 8px; font-size:16px; color:#FFD2B0; font-weight:600; }
 .callout ul{ margin:0; padding-inline-start:20px; color:#E7D6C9; font-size:14.5px; line-height:1.8; }
@@ -465,7 +470,7 @@ details.qa .a{ padding:0 22px 20px; color:var(--muted); font-size:15px; }
   padding:11px 20px; border-radius:12px; cursor:pointer; font-size:15px;
   border:1px solid var(--line-2); background:rgba(255,255,255,.03); color:var(--muted);
 }
-.tab.is-on{ background:rgba(139,92,246,.16); border-color:rgba(139,92,246,.5); color:#fff; font-weight:600; }
+.tab.is-on{ background:rgba(232,164,92,.16); border-color:rgba(232,164,92,.5); color:#fff; font-weight:600; }
 .panel{ display:none; }
 .panel.is-on{ display:block; }
 .panel ol{ margin:0; padding-inline-start:22px; color:#D8D2E6; font-size:15.5px; line-height:2; }
@@ -483,7 +488,7 @@ details.qa .a{ padding:0 22px 20px; color:var(--muted); font-size:15px; }
 .placeholder .hint{ font-size:12.5px; color:var(--muted-2); margin-top:8px; }
 
 .placeholder.real{
-  border-style:solid; border-color:rgba(139,92,246,.5); background:rgba(139,92,246,.09);
+  border-style:solid; border-color:rgba(232,164,92,.5); background:rgba(232,164,92,.09);
 }
 .placeholder.real .k{ color:#C4B5FD; }
 .placeholder.real .v{ color:#FFFFFF; font-weight:600; letter-spacing:.02em; display:block; }
@@ -555,8 +560,8 @@ details.qa .a{ padding:0 22px 20px; color:var(--muted); font-size:15px; }
 /* ---------- promo card (same size as a program card) ---------- */
 .promo{
   background:
-    radial-gradient(120% 120% at 100% 0%, rgba(139,92,246,.24), transparent 62%),
-    radial-gradient(120% 120% at 0% 100%, rgba(249,115,22,.14), transparent 62%),
+    radial-gradient(120% 120% at 100% 0%, rgba(232,164,92,.20), transparent 62%),
+    radial-gradient(120% 120% at 0% 100%, rgba(143,168,166,.12), transparent 62%),
     var(--panel);
   border:1px solid var(--line);
 }
@@ -636,7 +641,7 @@ details.qa .a{ padding:0 22px 20px; color:var(--muted); font-size:15px; }
 .video-play{
   position:absolute; inset:auto; width:78px; height:78px; border-radius:50%;
   display:grid; place-items:center; border:0; cursor:pointer; color:#fff;
-  background:var(--grad); box-shadow:0 18px 40px -16px rgba(139,92,246,.95);
+  background:var(--grad); box-shadow:0 18px 40px -16px rgba(232,164,92,.6);
   transition:transform .16s, filter .16s;
 }
 .video-play:hover{ transform:scale(1.06); filter:brightness(1.08); }
