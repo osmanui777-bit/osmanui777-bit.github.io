@@ -140,7 +140,8 @@
     "net": [
       "first",
       "محتاج نت أول مرة"
-    ]
+    ],
+    "runtime": true
   },
   {
     "slug": "laqta",
@@ -265,7 +266,8 @@
     "net": [
       "first",
       "محتاج نت أول مرة"
-    ]
+    ],
+    "runtime": true
   },
   {
     "slug": "thumbs",
@@ -383,7 +385,8 @@
     "net": [
       "first",
       "محتاج نت أول مرة"
-    ]
+    ],
+    "runtime": true
   },
   {
     "slug": "pc-check",
