@@ -145,6 +145,10 @@ HEAD = '''<!DOCTYPE html>
   </section>
 
   <section class="wrap section" style="padding-top:10px">
+    {runtime_block}
+  </section>
+
+  <section class="wrap section" style="padding-top:10px">
     <div class="callout">
       <h4>خد بالك قبل ما تشغّل</h4>
       <ul>
@@ -260,6 +264,15 @@ def page(p):
         '        <h4>%s</h4>\n        <p>%s</p>\n      </div>' % (i + 1, s[0], s[1]) for i, s in enumerate(p['steps']))
     specs = '\n        '.join('<tr><th>%s</th><td>%s</td></tr>' % (a, b) for a, b in p['specs'] if a != 'السعر')
     warns = '\n        '.join('<li>%s</li>' % x for x in p['warnings'])
+    # بلوك صندوق Runtime — بيظهر بس في البرامج اللي محتاجة بايثون
+    runtime_block = '' if not p.get('runtime') else (
+        '<div class="runtime-box">\n'
+        '      <div class="runtime-txt">\n'
+        '        <strong>محتاج بايثون على الجهاز؟</strong>\n'
+        '        <span>نزّله مرة واحدة، وبعدها كل البرامج بتشتغل من غير نت.</span>\n'
+        '      </div>\n'
+        '      <a class="btn btn-ghost runtime-btn" href="runtime/sandouq-runtime.zip" download>نزّل صندوق Runtime</a>\n'
+        '    </div>')
     out = HEAD.format(
         title=p['title'], tagline=p['tagline'], desc_meta=p['desc_meta'],
         hero_img=p['gallery'][0]['img'], category=p['category'],
@@ -271,7 +284,7 @@ def page(p):
         features=feats, steps=steps,
         steps_note=p.get('steps_note', ''),
         steps_class='steps-4' if len(p['steps']) == 4 else '',
-        specs=specs, warnings=warns,
+        specs=specs, warnings=warns, runtime_block=runtime_block,
         net_kind=p['net'][0], net_label=p['net'][1])
     return w(out)
 

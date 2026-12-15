@@ -334,6 +334,22 @@ h1.hero-title{
   background:rgba(10,8,16,.6); border:1px solid var(--line-2);
 }
 
+/* ---------- runtime box (برامج محتاجة بايثون) ---------- */
+.runtime-box{
+  display:flex; flex-wrap:wrap; align-items:center; gap:16px 22px;
+  padding:20px 24px; border-radius:var(--radius);
+  background:linear-gradient(120deg,rgba(232,164,92,.10),rgba(143,168,166,.07));
+  border:1px solid var(--line-2);
+}
+.runtime-txt{ display:flex; flex-direction:column; gap:4px; }
+.runtime-txt strong{ font-size:16px; }
+.runtime-txt span{ font-size:14.5px; color:var(--muted); }
+.runtime-btn{ margin-inline-start:auto; white-space:nowrap; }
+.runtime-btn::before{ content:"↓"; font-size:15px; line-height:1; }
+@media (max-width:620px){
+  .runtime-btn{ margin-inline-start:0; width:100%; justify-content:center; }
+}
+
 /* ---------- faq ---------- */
 .faq{ display:grid; gap:12px; max-width:900px; }
 details.qa{

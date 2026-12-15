@@ -997,7 +997,8 @@
       "mp4": "gamelibrary-demo.mp4",
       "poster": "gamelibrary-video-poster.jpg",
       "note": "فيديو قصير للبرنامج وهو شغال، من غير صوت."
-    }
+    },
+    "runtime": true
   },
   {
     "slug": "perf-scan",
@@ -1144,7 +1145,8 @@
       "mp4": "perfscan-demo.mp4",
       "poster": "perfscan-video-poster.jpg",
       "note": "فيديو قصير للبرنامج وهو شغال، من غير صوت."
-    }
+    },
+    "runtime": true
   },
   {
     "slug": "cashier",
@@ -1606,6 +1608,7 @@
       "mp4": "runcheck-demo.mp4",
       "poster": "runcheck-video-poster.jpg",
       "note": "فيديو قصير للبرنامج وهو شغال، من غير صوت."
-    }
+    },
+    "runtime": true
   }
 ]
