@@ -23,6 +23,8 @@ ICONS = {
  'cpu': '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
  'receipt': '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9.5 8h5M9.5 12h5"/>',
  'gamepad': '<path d="M7 7h10a5 5 0 0 1 4.9 6l-.7 3.2a3 3 0 0 1-5.1 1.4L14.5 16h-5l-1.6 1.6a3 3 0 0 1-5.1-1.4L2.1 13A5 5 0 0 1 7 7Z"/><path d="M8 10v4M6 12h4"/><circle cx="16" cy="11" r=".8"/><circle cx="18" cy="13.5" r=".8"/>',
+ 'record': '<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.4"/>',
+ 'thermometer': '<path d="M10 13.6V5a2 2 0 1 1 4 0v8.6a4 4 0 1 1-4 0Z"/><path d="M12 16.6v-3.2"/>',
 }
 
 HEAD = '''<!DOCTYPE html>
