@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تفعيل الكود — صندوق</title>
+<meta name="description" content="الصق كود التفعيل بتاعك، ونزّل البرامج وملف التفعيل في خطوتين.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='#F2C68F'/%3E%3Cstop%20offset='1'%20stop-color='#C67F35'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='64'%20height='64'%20rx='15'%20fill='url(#g)'/%3E%3Cg%20transform='scale(2.6667)'%20fill='none'%20stroke='#171310'%20stroke-width='1.9'%20stroke-linejoin='round'%3E%3Cpath%20d='M3.8%208.9%207.6%204.6h8.8l3.8%204.3'/%3E%3Crect%20x='4.4'%20y='10.4'%20width='15.2'%20height='9.6'%20rx='2.1'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<style>
+  .act-wrap{max-width:760px;margin:0 auto;padding:48px 0 64px}
+  .act-title{font-size:34px;line-height:1.3;margin:0 0 10px}
+  .act-sub{color:#b9aa98;font-size:17px;line-height:1.8;margin:0 0 26px}
+  .act-card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+    border:1px solid rgba(232,164,92,.28);border-radius:20px;padding:24px}
+  .act-label{display:block;font-size:15px;color:#cbbba7;margin:0 0 10px}
+  .act-input{width:100%;box-sizing:border-box;padding:18px 18px;border-radius:14px;
+    background:#120f0d;border:1px solid rgba(255,255,255,.16);color:#f6ece0;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;letter-spacing:.5px;
+    direction:ltr;text-align:left}
+  .act-input:focus{outline:none;border-color:#e8a45c;box-shadow:0 0 0 3px rgba(232,164,92,.15)}
+  .act-btn{margin-top:16px;width:100%;justify-content:center}
+  .act-err{margin:14px 0 0;color:#ff9a8b;font-size:15px;display:none}
+  .act-err.is-on{display:block}
+  .act-hide{display:none}
+  .act-dl{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .act-dl .btn{flex:1 1 240px;justify-content:center}
+  .act-steps{margin:26px 0 0;padding:0;list-style:none;counter-reset:s}
+  .act-steps li{counter-increment:s;position:relative;padding:0 46px 0 0;margin:0 0 16px;
+    color:#d8cbbd;font-size:16px;line-height:1.8}
+  .act-steps li:before{content:counter(s);position:absolute;right:0;top:2px;width:30px;height:30px;
+    border-radius:50%;background:rgba(232,164,92,.16);border:1px solid rgba(232,164,92,.4);
+    color:#e8a45c;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .act-note{margin:18px 0 0;font-size:14px;color:#a89a89;line-height:1.8}
+  .act-note b{color:#e8c9a4}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.8 8.9 7.6 4.6h8.8l3.8 4.3"/><rect x="4.4" y="10.4" width="15.2" height="9.6" rx="2.1"/></g></svg></span>
+      <span class="brand-text">
+        <span class="brand-latin">SANDOUQ</span>
+        <span class="brand-ar">صندوق</span>
+      </span>
+    </a>
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="index.html#programs">البرامج</a>
+      <a href="index.html#how">إزاي بتشتري</a>
+      <a href="checkout.html">الدفع</a>
+      <a href="start.html" class="is-active">تفعيل</a>
+      <a href="index.html#faq">أسئلة</a>
+    </nav>
+    <a class="head-cta" href="index.html#programs">شوف البرامج</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap act-wrap">
+    <h1 class="act-title">فعّل برنامجك</h1>
+    <p class="act-sub">الصق الكود اللي وصلك على واتساب بعد الدفع. كود واحد بيفتح الـ25 برنامج على نفس الجهاز — بتلزقه مرة واحدة بس.</p>
+
+    <div class="act-card" id="act-card">
+      <form id="act-form" autocomplete="off">
+        <label class="act-label" for="code">كود التفعيل</label>
+        <input class="act-input" id="code" name="code" type="text" spellcheck="false"
+               autocomplete="off" autocapitalize="characters" placeholder="SBX-ALL-XXXXX-XXXXX-..." dir="ltr">
+        <button class="btn btn-primary act-btn" type="submit">فعّل</button>
+        <p class="act-err" id="act-err"></p>
+      </form>
+    </div>
+
+    <div id="act-done" class="act-hide">
+      <div class="act-card">
+        <div class="act-dl">
+          <a class="btn btn-primary" data-zip href="#" id="dl-programs">نزّل البرامج</a>
+          <a class="btn btn-ghost" href="#" id="dl-license">نزّل ملف التفعيل</a>
+        </div>
+        <p class="act-note">الزيب فيه الـ25 برنامج + الرن تايم. ملف التفعيل اسمه <b>license.key</b>.</p>
+        <ol class="act-steps">
+          <li>نزّل الاتنين في نفس الفولدر.</li>
+          <li>فك ضغط زيب البرامج في نفس الفولدر اللي فيه <b>license.key</b>.</li>
+          <li>شغّل أي برنامج من اللي فكيتهم — هيفتح على طول.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.8 8.9 7.6 4.6h8.8l3.8 4.3"/><rect x="4.4" y="10.4" width="15.2" height="9.6" rx="2.1"/></g></svg></span>
+          <span class="brand-text">
+            <span class="brand-latin">SANDOUQ</span>
+            <span class="brand-ar">صندوق</span>
+          </span>
+        </a>
+        <p><b data-progcount>25</b> برنامج بتشتغل على جهازك، من غير دفعات شهرية ومن غير رفع ملفاتك على أي سيرفر.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>البرامج</h5>
+          <a href="shorts-cutter.html">قطّاع الشورتس</a>
+          <a href="laqta.html">لقطة</a>
+          <a href="thumbs.html">مولّد الثامبنيلز</a>
+          <a href="pc-check.html">فحص الجهاز</a>
+          <a href="games-organizer.html">منظّم مكتبة الألعاب</a>
+          <a href="perf-scan.html">فاحص الأداء والاختناق</a>
+          <a href="cashier.html">كاشير محايد</a>
+          <a href="photo-editor.html">لوك</a>
+          <a href="run-check.html">هتشغّل ولا لأ؟</a>
+        </div>
+        <div class="foot-col">
+          <h5>المتجر</h5>
+          <a href="checkout.html">الدفع</a>
+          <a href="start.html">تفعيل الكود</a>
+          <a href="index.html#faq">أسئلة</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 صندوق — كل الحقوق محفوظة.</span>
+      <span>الخط: ثمانية — <a href="https://font.thmanyah.com/" target="_blank" rel="noopener">font.thmanyah.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script src="license.js"></script>
+<script src="license-key-for-site.js"></script>
+<script>
+/* ---------- صفحة التفعيل ---------- */
+(function () {
+  'use strict';
+
+  /* البرنامج هو اللي بيتأكد من الكود فعليًا — هنا بنتأكد من شكل الكود بس. */
+  var SHAPE = /^SBX-[A-Z0-9]{2,6}(-[A-Z0-9]{2,8}){4,}$/;
+
+  /* license.key = الكود نفسه وبس + سطر جديد في الآخر. مفيش توقيع ولا تشفير. */
+  function makeLicenseKey(code) {
+    return new Blob([code + '\n'], { type: 'text/plain;charset=utf-8' });
+  }
+
+  var form = document.getElementById('act-form');
+  var input = document.getElementById('code');
+  var err = document.getElementById('act-err');
+  var card = document.getElementById('act-card');
+  var done = document.getElementById('act-done');
+  var lic = document.getElementById('dl-license');
+
+  function normalize(v) {
+    return (v || '').toUpperCase().replace(/\s+/g, '').replace(/[^A-Z0-9-]/g, '');
+  }
+
+  input.addEventListener('input', function () {
+    var p = input.selectionStart;
+    input.value = normalize(input.value);
+    try { input.setSelectionRange(p, p); } catch (e) {}
+    err.classList.remove('is-on');
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var code = normalize(input.value);
+    var res = (window.SandouqLicense && window.SandouqLicense.check)
+      ? window.SandouqLicense.check(code, "")
+      : { ok: SHAPE.test(code), why: 'الكود شكله مش مظبوط.' };
+    if (!res.ok) {
+      err.textContent = res.why || 'الكود شكله مش مظبوط. اتأكد إنك نسخته كامل من الرسالة على واتساب.';
+      err.classList.add('is-on');
+      input.focus();
+      return;
+    }
+    card.classList.add('act-hide');
+    done.classList.remove('act-hide');
+
+    var blob = null;
+    try {
+      var txt = window.SandouqKeyFile ? window.SandouqKeyFile.keyFileText(code) : (code + '\n');
+      blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+    } catch (e2) { blob = null; }
+    if (blob) {
+      lic.setAttribute('href', blob);
+      lic.setAttribute('download', 'license.key');
+    } else {
+      lic.classList.add('is-disabled');
+      lic.setAttribute('aria-disabled', 'true');
+      lic.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        alert('ملف التفعيل هيتفعّل مع التحديث الجاي. لحد ساعتها البرامج بتشتغل بالكود اللي لزقته.');
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

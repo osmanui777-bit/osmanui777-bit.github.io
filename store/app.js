@@ -135,3 +135,13 @@ document.querySelectorAll('.video-frame').forEach(function (frame) {
     el.textContent = String(n);
   });
 })();
+
+/* ---------- لينك الزيب الكبير: مكان واحد بس ---------- */
+var SANDOUQ_ZIP = 'https://drive.google.com/uc?export=download&id=1qHa5_yVbfU6eAY8Z2AvjJ1QVtvQyJ9Et';
+(function () {
+  document.querySelectorAll('[data-zip]').forEach(function (a) {
+    a.setAttribute('href', SANDOUQ_ZIP);
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener');
+  });
+})();
