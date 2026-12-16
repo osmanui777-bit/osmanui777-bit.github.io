@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وضع الألعاب — صندوق</title>
+<meta name="description" content="برنامج ويندوز بيقرا البرامج الشغالة في الخلفية مع حجم الرام اللي كل واحد واخده، ويقفل اللي تختاره قبل اللعب. مفيش أدمن، ومفيش عملية نظام بتتقفل.">
+<meta property="og:title" content="وضع الألعاب — صندوق">
+<meta property="og:description" content="بيوريك كل برنامج شغال في الخلفية ورامه، وتقفل اللي مش محتاجه قبل ما تلعب — بموافقتك.">
+<meta property="og:image" content="shot-game-1.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='#F2C68F'/%3E%3Cstop%20offset='1'%20stop-color='#C67F35'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='64'%20height='64'%20rx='15'%20fill='url(#g)'/%3E%3Cg%20transform='scale(2.6667)'%20fill='none'%20stroke='#171310'%20stroke-width='1.9'%20stroke-linejoin='round'%3E%3Cpath%20d='M3.8%208.9%207.6%204.6h8.8l3.8%204.3'/%3E%3Crect%20x='4.4'%20y='10.4'%20width='15.2'%20height='9.6'%20rx='2.1'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.8 8.9 7.6 4.6h8.8l3.8 4.3"/><rect x="4.4" y="10.4" width="15.2" height="9.6" rx="2.1"/></g></svg></span>
+      <span class="brand-text">
+        <span class="brand-latin">SANDOUQ</span>
+        <span class="brand-ar">صندوق</span>
+      </span>
+    </a>
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="index.html#programs" class="is-active">البرامج</a>
+      <a href="index.html#how">إزاي بتشتري</a>
+      <a href="checkout.html">الدفع</a>
+      <a href="index.html#faq">أسئلة</a>
+    </nav>
+    <a class="head-cta" href="index.html#programs">شوف البرامج</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumbs">
+      <a href="index.html">الرئيسية</a> <span>/</span>
+      <a href="index.html#programs">جيمرز</a> <span>/</span>
+      <span>وضع الألعاب</span>
+    </div>
+  </div>
+
+  <section class="wrap prog-hero">
+    <div>
+      <div class="prog-title-row">
+        <span class="prog-icon" style="color:#F472B6">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 3.6c2.9.8 5.1 3 5.9 5.9-1.1 3.2-3.6 5.7-6.8 6.8l-2.1-2.1-2.1-2.1c1.1-3.2 3.6-5.7 6.8-6.8z"/><circle cx="14.7" cy="9.3" r="1.5"/><path d="M9.8 14.2 5.2 18.8"/><path d="M7.6 12l-3 .7.7-3"/></svg>
+        </span>
+        <div>
+          <h1>وضع الألعاب</h1>
+          <p class="tagline">بيوريك كل برنامج شغال في الخلفية ورامه، وتقفل اللي مش محتاجه قبل ما تلعب — بموافقتك.</p>
+        </div>
+      </div>
+
+      <p class="prog-desc">قبل ما تفتح اللعبة، البرنامج بيوريك إيه اللي شغال في الخلفية وواكل من رام جهازك. بيجمع كل نوافذ البرنامج الواحد في سطر واحد — يعني «جوجل كروم» بيظهر مرة واحدة بحجمه الكلي وعدد عملياته، مش 13 سطر. البرامج اللي واخدة رام أكتر بتظهر فوق، وتشوف الرام المستخدمة كلها ورام الجهاز في نفس الشاشة. بتعلّم على اللي عايز تقفله وتدوس «اقفل المختار»، والبرنامج بيقفلهم ويوريك قد إيه رام فضيت. مفيش عملية نظام بتتقفل: البرنامج بيرفض <bdi>explorer</bdi> و<bdi>winlogon</bdi> و<bdi>svchost</bdi> وغيرهم. مفيش تنظيف رام وهمي ولا أرقام مفبركة — قراية حقيقية من النظام، وإغلاق حقيقي بموافقتك. أوفلاين تمامًا، ومن غير أدمن.</p>
+
+      <div class="prog-tags">
+        <span class="tag net net-offline">أوفلاين تمامًا</span>
+        <span class="tag">قراية حقيقية</span>
+        <span class="tag">إغلاق بموافقتك</span>
+        <span class="tag">مفيش أدمن</span>
+        <span class="tag"><bdi>11 ميجا</bdi></span>
+      </div>
+    </div>
+
+    <aside class="buy-box">
+      <div class="sub-badge">دفعة واحدة — مشمول</div>
+      <div class="sub-title">دفعة واحدة بـ50 جنيه تفتح <b>الـ25 برنامج</b> — يعني البرنامج أقل من 2 جنيه</div>
+      <div class="note">الكود بيتفعّل على جهاز واحد. وبعد ما تدفع مرة واحدة، بتنزّل اللي انت عايزه بس — مش لازم تحمّل كل البرامج.</div>
+      <a class="btn btn-primary btn-block" href="checkout.html">افتح كل البرامج</a>
+      <div class="buy-dl">التحميل بعد كود التفعيل على واتساب</div>
+      <a class="btn btn-ghost btn-block" href="#screens" style="margin-top:10px">شوف صور الشاشة</a>
+      <div class="buy-list">
+        <div><span>النظام</span><b>ويندوز 10 أو 11</b></div>
+        <div><span>التشغيل</span><b><bdi>run.bat</bdi> + Runtime</b></div>
+        <div><span>الإنترنت</span><b>مش محتاج</b></div>
+        <div><span>حجم الفولدر</span><b>11,059,136 بايت (11 ميجا)</b></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="wrap section" id="screens" style="padding-top:10px">
+    <div class="section-head">
+      <div><h2>من جوه البرنامج</h2><p></p></div>
+    </div>
+    <div class="gallery">
+      <figure class="shot" data-full="shot-game-1.png" style="margin:0">
+        <img src="shot-game-1.png" alt="شاشة وضع الألعاب — البرامج الشغالة" loading="lazy">
+        <figcaption class="cap">البرامج الشغالة: كل برنامج في سطر واحد بحجمه الكلي وعدد عملياته، والرام المستخدمة ورام الجهاز فوق.</figcaption>
+      </figure>
+      <figure class="shot" data-full="shot-game-2.png" style="margin:0">
+        <img src="shot-game-2.png" alt="بعد قفل البرامج المختارة" loading="lazy">
+        <figcaption class="cap">بعد القفل: عدد البرامج اللي اتقفلت والرام اللي فضيت — واللعبة على جهاز فاضي.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+
+
+
+  <section class="wrap section" id="video" style="padding-top:20px">
+    <div class="section-head">
+      <div><h2>فيديو من البرنامج</h2><p>فيديو 12 ثانية من جوه البرنامج: الفحص، وبعدها قفل البرامج المختارة — من غير صوت.</p></div>
+    </div>
+    <div class="video-frame" data-src="game-demo.mp4" data-poster="game-video-poster.jpg">
+      <img src="game-video-poster.jpg" alt="فيديو من البرنامج شغال" loading="lazy">
+      <button class="video-play" type="button" aria-label="شغّل الفيديو">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+    <p class="video-cap">فيديو من البرنامج شغال</p>
+  </section>
+
+  <section class="wrap section" style="padding-top:20px">
+    <div class="section-head">
+      <div><h2>المميزات</h2><p>كل حاجة بتحصل على جهازك.</p></div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>برنامج واحد = سطر واحد</h4><p>كل عمليات البرنامج بتتجمع في سطر: الحجم الكلي وعدد العمليات.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>مرتّب بالرام</h4><p>اللي واكل رام أكتر بيظهر فوق، فتعرف تقفل إيه الأول.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>قفل حقيقي</h4><p>بتعلّم على اللي عايزه، والبرنامج بيقفلهم ويحسب الرام اللي فضيت.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>عمليات النظام محمية</h4><p>explorer وwinlogon وsvchost وغيرهم مش بيتقفلوا أبدًا.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>مفيش أرقام وهمية</h4><p>قراية من النظام مباشرة — مش «تنظيف رام» ولا أرقام بتتزبط.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>أوفلاين ومن غير أدمن</h4><p>بيشتغل على حسابك الحالي، ومفيش إنترنت ولا حساب.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:20px">
+    <div class="section-head">
+      <div><h2>التشغيل في خطوات</h2><p></p></div>
+    </div>
+    <div class="steps steps-4">
+      <div class="step">
+        <span class="num">1</span>
+        <h4>افحص</h4>
+        <p>دوس «افحص البرامج» — بيقرا اللي شغال دلوقتي ورام كل برنامج.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h4>اختار</h4>
+        <p>علّم على البرامج اللي عايز تقفلها قبل اللعب.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h4>اقفل</h4>
+        <p>دوس «اقفل المختار» — بيقفلهم ويوريك قد إيه رام فضيت.</p>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <h4>العب</h4>
+        <p>افتح اللعبة والجهاز فاضي. وافتح برامجك تاني لما تخلص.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:20px">
+    <div class="section-head">
+      <div><h2>متطلبات التشغيل</h2></div>
+    </div>
+    <table class="spec-table">
+      <tbody>
+        <tr><th>النظام</th><td>ويندوز 10 أو 11 (<bdi>64-bit</bdi>)</td></tr>
+        <tr><th>التشغيل</th><td><bdi>run.bat</bdi> — مفيش تثبيت: الزيب شايل الرن تايم جواه</td></tr>
+        <tr><th>المتصفح</th><td><bdi>Chrome</bdi> أو <bdi>Edge</bdi></td></tr>
+        <tr><th>الإنترنت</th><td>مش محتاج — أوفلاين</td></tr>
+        <tr><th>حجم الفولدر</th><td>11,059,136 بايت (11 ميجا)</td></tr>
+        <tr><th>بيقرا</th><td>البرامج الشغالة وحجم رام كل واحد + رام الجهاز</td></tr>
+        <tr><th>الحماية</th><td>عمليات النظام مرفوضة — مش بتتقفل</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap section" style="padding-top:10px">
+    <div class="runtime-box">
+      <div class="runtime-txt">
+        <strong>زيب واحد فيه الـ25 برنامج + الرن تايم</strong>
+        <span>نزّل الزيب الكامل مرة واحدة (13.7 ميجا)، فكّه، ودوس run.bat على أي برنامج. مفيش تثبيت بايثون ولا أي تحميل تاني.</span>
+      </div>
+      <a class="btn btn-ghost runtime-btn" href="https://drive.google.com/file/d/1EPTm3aTpKUfA-lEZq6okIPNmdYAtsbCI/view" target="_blank" rel="noopener">نزّل الزيب الكامل</a>
+    </div><div class="runtime-box">
+      <div class="runtime-txt">
+        <strong>الزيب شايل كل حاجة جواه</strong>
+        <span>فكّ الزيب ودوس run.bat. مفيش تثبيت بايثون، ومفيش أي تحميل تاني.</span>
+      </div>
+    </div><p class="pay-note" style="margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(232,164,92,.10);border:1px solid rgba(232,164,92,.35);font-size:14px;line-height:1.7">الكود بيتبعتلك على واتساب بعد الدفع، بتلزقه مرة واحدة.</p>
+  </section>
+
+  <section class="wrap section" style="padding-top:10px">
+    <div class="callout">
+      <h4>خد بالك قبل ما تشغّل</h4>
+      <ul>
+        <li>البرنامج بيقفل البرامج اللي تختارها فعلاً — أي شغل مش متسجل فيهم بيضيع، فاحفظ قبل ما تقفل.</li>
+        <li>عمليات النظام (explorer, winlogon, svchost...) مش بتتقفل — لو البرنامج رفض برنامج، ده السبب.</li>
+        <li>مفيش «تنظيف رام» سحري: الأرقام قراية حقيقية من النظام، واللي بيتقفل بيرجّع الرام فعلاً.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section class="wrap section" style="padding-top:10px">
+    <div class="pay-strip" style="justify-content:space-between">
+      <div>
+        <strong style="font-size:20px">وضع الألعاب — مشمول بالدفعة الواحدة</strong>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:14.5px">الـ25 برنامج بـ50 جنيه — يعني البرنامج أقل من 2 جنيه. تدفع على المحفظة، تبعت سكرين التحويل، ويوصلك كود التفعيل ولينك التحميل على واتساب. لو مش شغال عندك، فلوسك ترجع.</p>
+      </div>
+      <a class="btn btn-primary" href="checkout.html">افتح كل البرامج</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.8 8.9 7.6 4.6h8.8l3.8 4.3"/><rect x="4.4" y="10.4" width="15.2" height="9.6" rx="2.1"/></g></svg></span>
+          <span class="brand-text">
+            <span class="brand-latin">SANDOUQ</span>
+            <span class="brand-ar">صندوق</span>
+          </span>
+        </a>
+        <p><b data-progcount>22</b> برنامج بتشتغل على جهازك، من غير دفعات شهرية ومن غير رفع ملفاتك على أي سيرفر.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>البرامج</h5>
+          <a href="shorts-cutter.html">قطّاع الشورتس</a>
+          <a href="laqta.html">لقطة</a>
+          <a href="thumbs.html">مولّد الثامبنيلز</a>
+          <a href="pc-check.html">فحص الجهاز</a>
+          <a href="games-organizer.html">منظّم مكتبة الألعاب</a>
+          <a href="perf-scan.html">فاحص الأداء والاختناق</a>
+          <a href="cashier.html">كاشير محايد</a>
+        </div>
+        <div class="foot-col">
+          <h5>المتجر</h5>
+          <a href="checkout.html">الدفع والتفعيل</a>
+          <a href="index.html#faq">أسئلة</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 صندوق — كل الحقوق محفوظة.</span>
+      <span>الخط: ثمانية — <a href="https://font.thmanyah.com/" target="_blank" rel="noopener">font.thmanyah.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script src="app.js"></script>
+</body>
+</html>

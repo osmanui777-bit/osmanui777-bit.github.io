@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فاحص البينج والشبكة — صندوق</title>
+<meta name="description" content="برنامج ويندوز بيقيس زمن TCP handshake الحقيقي لخمس وجهات معروفة ووقت DNS، ويعرض المتوسط وأقل وأعلى قيمة والتذبذب وفقد الاتصال لكل وجهة، مع قياس أي عنوان تختاره وتشخيص نصي.">
+<meta property="og:title" content="فاحص البينج والشبكة — صندوق">
+<meta property="og:description" content="بيقيس زمن الاتصال الحقيقي بـ5 وجهات معروفة من جهازك — متوسط وأقل وأعلى وتذبذب وفقد، وتشخيص يقولك المشكلة فين.">
+<meta property="og:image" content="shot-ping-1.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='#F2C68F'/%3E%3Cstop%20offset='1'%20stop-color='#C67F35'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='64'%20height='64'%20rx='15'%20fill='url(#g)'/%3E%3Cg%20transform='scale(2.6667)'%20fill='none'%20stroke='#171310'%20stroke-width='1.9'%20stroke-linejoin='round'%3E%3Cpath%20d='M3.8%208.9%207.6%204.6h8.8l3.8%204.3'/%3E%3Crect%20x='4.4'%20y='10.4'%20width='15.2'%20height='9.6'%20rx='2.1'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.8 8.9 7.6 4.6h8.8l3.8 4.3"/><rect x="4.4" y="10.4" width="15.2" height="9.6" rx="2.1"/></g></svg></span>
+      <span class="brand-text">
+        <span class="brand-latin">SANDOUQ</span>
+        <span class="brand-ar">صندوق</span>
+      </span>
+    </a>
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="index.html#programs" class="is-active">البرامج</a>
+      <a href="index.html#how">إزاي بتشتري</a>
+      <a href="checkout.html">الدفع</a>
+      <a href="index.html#faq">أسئلة</a>
+    </nav>
+    <a class="head-cta" href="index.html#programs">شوف البرامج</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumbs">
+      <a href="index.html">الرئيسية</a> <span>/</span>
+      <a href="index.html#programs">جيمرز</a> <span>/</span>
+      <span>فاحص البينج والشبكة</span>
+    </div>
+  </div>
+
+  <section class="wrap prog-hero">
+    <div>
+      <div class="prog-title-row">
+        <span class="prog-icon" style="color:#FBBF24">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3.5l2.5-7 4 14 2.5-7H21"/></svg>
+        </span>
+        <div>
+          <h1>فاحص البينج والشبكة</h1>
+          <p class="tagline">بيقيس زمن الاتصال الحقيقي بـ5 وجهات معروفة من جهازك — متوسط وأقل وأعلى وتذبذب وفقد، وتشخيص يقولك المشكلة فين.</p>
+        </div>
+      </div>
+
+      <p class="prog-desc">بدل ما تحزر الشبكة كويسة ولا لأ، البرنامج بيقيس. بيوصل TCP handshake حقيقي لخمس وجهات معروفة — <bdi>8.8.8.8</bdi> و<bdi>1.1.1.1</bdi> على بورت <bdi>DNS</bdi>، وجوجل وكلاودفلير وميكروسوفت على <bdi>443</bdi> — وبياخد 6 قياسات لكل واحدة، ويطلعلك المتوسط وأقل وأعلى قيمة والتذبذب وفقد الاتصال، ووقت تحليل الـ<bdi>DNS</bdi> للدومينات. كل الأرقام من جهازك للوجهة مباشرة: مفيش سيرفر في النص ولا بينج وهمي ولا أرقام بتتزبط. فوق بتشوف المتوسط العام وعدد الوجهات اللي وصلت وأعلى فقد، وتحت سطر تشخيص: لو كل الوجهات وحشة فالمشكلة في الشبكة نفسها، ولو وجهة واحدة بس فغالبًا هي اللي فيها مشكلة. وتقدر تقيس أي عنوان أو دومين تختاره ببورت تحبه. من غير حساب ومن غير تسجيل: القياس من جهازك، والنتيجة آخر قياس محفوظة عندك.</p>
+
+      <div class="prog-tags">
+        <span class="tag net net-first">محتاج نت</span>
+        <span class="tag">قياس حقيقي</span>
+        <span class="tag">DNS + TCP</span>
+        <span class="tag">تشخيص تلقائي</span>
+        <span class="tag"><bdi>11 ميجا</bdi></span>
+      </div>
+    </div>
+
+    <aside class="buy-box">
+      <div class="sub-badge">دفعة واحدة — مشمول</div>
+      <div class="sub-title">دفعة واحدة بـ50 جنيه تفتح <b>الـ25 برنامج</b> — يعني البرنامج أقل من 2 جنيه</div>
+      <div class="note">الكود بيتفعّل على جهاز واحد. وبعد ما تدفع مرة واحدة، بتنزّل اللي انت عايزه بس — مش لازم تحمّل كل البرامج.</div>
+      <a class="btn btn-primary btn-block" href="checkout.html">افتح كل البرامج</a>
+      <div class="buy-dl">التحميل بعد كود التفعيل على واتساب</div>
+      <a class="btn btn-ghost btn-block" href="#screens" style="margin-top:10px">شوف صور الشاشة</a>
+      <div class="buy-list">
+        <div><span>النظام</span><b>ويندوز 10 أو 11</b></div>
+        <div><span>التشغيل</span><b><bdi>run.bat</bdi> + Runtime</b></div>
+        <div><span>الإنترنت</span><b>محتاج نت للقياس</b></div>
+        <div><span>حجم الفولدر</span><b>11,057,648 بايت (11 ميجا)</b></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="wrap section" id="screens" style="padding-top:10px">
+    <div class="section-head">
+      <div><h2>من جوه البرنامج</h2><p></p></div>
+    </div>
+    <div class="gallery">
+      <figure class="shot" data-full="shot-ping-1.png" style="margin:0">
+        <img src="shot-ping-1.png" alt="نتيجة قياس البينج" loading="lazy">
+        <figcaption class="cap">نتيجة القياس: خمس وجهات بمتوسط وأقل وأعلى وتذبذب وفقد وDNS، وفوق المتوسط العام وعدد الواصلة.</figcaption>
+      </figure>
+      <figure class="shot" data-full="shot-ping-2.png" style="margin:0">
+        <img src="shot-ping-2.png" alt="التشخيص بعد القياس" loading="lazy">
+        <figcaption class="cap">سطر التشخيص تحت الجدول بيقولك المشكلة في الشبكة كلها ولا في وجهة واحدة.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+
+
+
+  <section class="wrap section" id="video" style="padding-top:20px">
+    <div class="section-head">
+      <div><h2>فيديو من البرنامج</h2><p>فيديو 11 ثانية من جوه البرنامج: القياس وطلوع النتيجة — من غير صوت.</p></div>
+    </div>
+    <div class="video-frame" data-src="ping-demo.mp4" data-poster="ping-video-poster.jpg">
+      <img src="ping-video-poster.jpg" alt="فيديو من البرنامج شغال" loading="lazy">
+      <button class="video-play" type="button" aria-label="شغّل الفيديو">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+    <p class="video-cap">فيديو من البرنامج شغال</p>
+  </section>
+
+  <section class="wrap section" style="padding-top:20px">
+    <div class="section-head">
+      <div><h2>المميزات</h2><p>كل حاجة بتحصل على جهازك.</p></div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>TCP handshake حقيقي</h4><p>مش بينج وهمي: بيوصّل اتصال فعلي ويقيس الزمن.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>5 وجهات معروفة</h4><p>جوجل وكلاودفلير DNS، وجوجل وكلاودفلير وميكروسوفت على 443.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>متوسط وأقل وأعلى وتذبذب</h4><p>لكل وجهة، مع نسبة فقد الاتصال ووقت DNS للدومينات.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>تشخيص تلقائي</h4><p>سطر يقولك المشكلة في الشبكة كلها ولا في وجهة واحدة.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>أي عنوان تختاره</h4><p>اكتب دومين أو IP وبورت، والبرنامج يقيسه.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>أرقام من جهازك</h4><p>مفيش سيرفر في النص ولا حساب — القياس من جهازك للوجهة مباشرة.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:20px">
+    <div class="section-head">
+      <div><h2>التشغيل في خطوات</h2><p></p></div>
+    </div>
+    <div class="steps steps-4">
+      <div class="step">
+        <span class="num">1</span>
+        <h4>اختار عدد القياسات</h4>
+        <p>6 قياسات لكل وجهة هي الافتراضي، وتقدر تزوّد أو تقلل.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h4>ابدأ القياس</h4>
+        <p>دوس «ابدأ القياس» — خد 10-15 ثانية.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h4>شوف النتيجة</h4>
+        <p>جدول بالمتوسط وأقل وأعلى وتذبذب وفقد وDNS لكل وجهة.</p>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <h4>اقيس وجهة تانية</h4>
+        <p>اكتب أي دومين أو IP وبورت لو عايز تتأكد من حاجة معينة.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:20px">
+    <div class="section-head">
+      <div><h2>متطلبات التشغيل</h2></div>
+    </div>
+    <table class="spec-table">
+      <tbody>
+        <tr><th>النظام</th><td>ويندوز 10 أو 11 (<bdi>64-bit</bdi>)</td></tr>
+        <tr><th>التشغيل</th><td><bdi>run.bat</bdi> — مفيش تثبيت: الزيب شايل الرن تايم جواه</td></tr>
+        <tr><th>المتصفح</th><td><bdi>Chrome</bdi> أو <bdi>Edge</bdi></td></tr>
+        <tr><th>الإنترنت</th><td>محتاج نت للقياس نفسه (ده اللي بيقيسه)</td></tr>
+        <tr><th>حجم الفولدر</th><td>11,057,648 بايت (11 ميجا)</td></tr>
+        <tr><th>الوجهات</th><td><bdi>8.8.8.8</bdi> · <bdi>1.1.1.1</bdi> · <bdi>google.com</bdi> · <bdi>cloudflare.com</bdi> · <bdi>microsoft.com</bdi></td></tr>
+        <tr><th>القياس</th><td>6 قياسات لكل وجهة — متوسط/أقل/أعلى/تذبذب/فقد + وقت DNS</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap section" style="padding-top:10px">
+    <div class="runtime-box">
+      <div class="runtime-txt">
+        <strong>زيب واحد فيه الـ25 برنامج + الرن تايم</strong>
+        <span>نزّل الزيب الكامل مرة واحدة (13.7 ميجا)، فكّه، ودوس run.bat على أي برنامج. مفيش تثبيت بايثون ولا أي تحميل تاني.</span>
+      </div>
+      <a class="btn btn-ghost runtime-btn" href="https://drive.google.com/file/d/1EPTm3aTpKUfA-lEZq6okIPNmdYAtsbCI/view" target="_blank" rel="noopener">نزّل الزيب الكامل</a>
+    </div><div class="runtime-box">
+      <div class="runtime-txt">
+        <strong>الزيب شايل كل حاجة جواه</strong>
+        <span>فكّ الزيب ودوس run.bat. مفيش تثبيت بايثون، ومفيش أي تحميل تاني.</span>
+      </div>
+    </div><p class="pay-note" style="margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(232,164,92,.10);border:1px solid rgba(232,164,92,.35);font-size:14px;line-height:1.7">الكود بيتبعتلك على واتساب بعد الدفع، بتلزقه مرة واحدة.</p>
+  </section>
+
+  <section class="wrap section" style="padding-top:10px">
+    <div class="callout">
+      <h4>خد بالك قبل ما تشغّل</h4>
+      <ul>
+        <li>البرنامج بيقيس بس — مش بيصلّح الشبكة ولا بيغيّر أي إعداد.</li>
+        <li>أرقامك هتختلف عن أي جهاز تاني؛ القياس بيتأثر بمكانك ومزوّد الخدمة والوقت.</li>
+        <li>لو كل الوجهات مش واصلة، جرّب تقيس عنوان محلي أو اتأكد إن النت شغال أصلاً.</li>
+      </ul>
+    </div>
+  </section>
+
+<section class="wrap section" id="license" style="padding-top:10px">
+    <div class="section-head">
+      <div><h2>تراخيص المكتبات</h2><p>البرنامج بيستخدم مكتبة <bdi>dnspython</bdi> في فولدره، وده نص رخصتها زي ما هي.</p></div>
+    </div>
+    <pre class="license-box" dir="ltr">ISC License
+
+Copyright (C) Dnspython Contributors
+
+Permission to use, copy, modify, and/or distribute this software for
+any purpose with or without fee is hereby granted, provided that the
+above copyright notice and this permission notice appear in all
+copies.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND THE AUTHOR DISCLAIMS ALL
+WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL
+DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR
+PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+
+Copyright (C) 2001-2017 Nominum, Inc.
+Copyright (C) Google Inc.
+
+Permission to use, copy, modify, and distribute this software and its
+documentation for any purpose with or without fee is hereby granted,
+provided that the above copyright notice and this permission notice
+appear in all copies.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND NOMINUM DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL NOMINUM BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
+OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</pre>
+  </section>
+  <section class="wrap section" style="padding-top:10px">
+    <div class="pay-strip" style="justify-content:space-between">
+      <div>
+        <strong style="font-size:20px">فاحص البينج والشبكة — مشمول بالدفعة الواحدة</strong>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:14.5px">الـ25 برنامج بـ50 جنيه — يعني البرنامج أقل من 2 جنيه. تدفع على المحفظة، تبعت سكرين التحويل، ويوصلك كود التفعيل ولينك التحميل على واتساب. لو مش شغال عندك، فلوسك ترجع.</p>
+      </div>
+      <a class="btn btn-primary" href="checkout.html">افتح كل البرامج</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.8 8.9 7.6 4.6h8.8l3.8 4.3"/><rect x="4.4" y="10.4" width="15.2" height="9.6" rx="2.1"/></g></svg></span>
+          <span class="brand-text">
+            <span class="brand-latin">SANDOUQ</span>
+            <span class="brand-ar">صندوق</span>
+          </span>
+        </a>
+        <p><b data-progcount>22</b> برنامج بتشتغل على جهازك، من غير دفعات شهرية ومن غير رفع ملفاتك على أي سيرفر.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>البرامج</h5>
+          <a href="shorts-cutter.html">قطّاع الشورتس</a>
+          <a href="laqta.html">لقطة</a>
+          <a href="thumbs.html">مولّد الثامبنيلز</a>
+          <a href="pc-check.html">فحص الجهاز</a>
+          <a href="games-organizer.html">منظّم مكتبة الألعاب</a>
+          <a href="perf-scan.html">فاحص الأداء والاختناق</a>
+          <a href="cashier.html">كاشير محايد</a>
+        </div>
+        <div class="foot-col">
+          <h5>المتجر</h5>
+          <a href="checkout.html">الدفع والتفعيل</a>
+          <a href="index.html#faq">أسئلة</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 صندوق — كل الحقوق محفوظة.</span>
+      <span>الخط: ثمانية — <a href="https://font.thmanyah.com/" target="_blank" rel="noopener">font.thmanyah.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script src="app.js"></script>
+</body>
+</html>

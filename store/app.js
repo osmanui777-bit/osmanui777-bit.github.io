@@ -21,7 +21,8 @@
   /* ---------- category filter + search ---------- */
   var grid = document.getElementById('grid');
   if (grid) {
-    var cards = Array.prototype.slice.call(grid.querySelectorAll('.card[data-cat]'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.card[data-cat]'));
+    var bands = Array.prototype.slice.call(document.querySelectorAll('.grid-band'));
     var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
     var input = document.getElementById('q');
     var empty = document.getElementById('empty');
@@ -40,9 +41,21 @@
         card.style.display = show ? '' : 'none';
         if (show) shown++;
       });
+      bands.forEach(function (band) {
+        var key = band.getAttribute('data-band');
+        var any = cards.some(function (c) {
+          return c.getAttribute('data-band') === key && c.style.display !== 'none';
+        });
+        band.style.display = any ? '' : 'none';
+      });
       if (promo) promo.style.display = (cat === 'all' && !term) ? '' : 'none';
       if (empty) empty.classList.toggle('is-on', shown === 0);
-      if (count) count.textContent = shown === 1 ? 'برنامج واحد' : shown + ' برامج';
+      if (count) {
+        var word = 'برنامج';
+        if (shown === 1) word = 'برنامج واحد';
+        else if (shown >= 2 && shown <= 10) word = 'برامج';
+        count.textContent = shown === 1 ? word : shown + ' ' + word;
+      }
     }
 
     chips.forEach(function (chip) {
@@ -113,3 +126,12 @@ document.querySelectorAll('.video-frame').forEach(function (frame) {
     frame.classList.add('is-playing');
   });
 });
+
+/* ---------- عدّاد البرامج: بيتحسب من الكروت الفعلية، مش رقم مكتوب ---------- */
+(function () {
+  var n = document.querySelectorAll('.card[data-cat]').length;
+  if (!n) return;
+  document.querySelectorAll('[data-progcount]').forEach(function (el) {
+    el.textContent = String(n);
+  });
+})();

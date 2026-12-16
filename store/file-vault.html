@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خزنة الملفات — صندوق</title>
+<meta name="description" content="برنامج ويندوز بيخزّن نسخة مشفّرة من أي ملف بكلمة سر (ChaCha20 + HMAC-SHA256)، والأصل مش بيتحرك ولا بيتمسح. الرجوع بيتحقق من بصمة الملف قبل ما يكتبه، ولو نسيت كلمة السر الأصل موجود زي ما هو.">
+<meta property="og:title" content="خزنة الملفات — صندوق">
+<meta property="og:description" content="بتاخد نسخة مشفّرة من ملفاتك بكلمة سر — والأصل بيفضل مكانه، والرجوع بيتأكد إن الملف سليم قبل ما يتكتب.">
+<meta property="og:image" content="shot-vault-share-1.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='#F2C68F'/%3E%3Cstop%20offset='1'%20stop-color='#C67F35'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='64'%20height='64'%20rx='15'%20fill='url(#g)'/%3E%3Cg%20transform='scale(2.6667)'%20fill='none'%20stroke='#171310'%20stroke-width='1.9'%20stroke-linejoin='round'%3E%3Cpath%20d='M3.8%208.9%207.6%204.6h8.8l3.8%204.3'/%3E%3Crect%20x='4.4'%20y='10.4'%20width='15.2'%20height='9.6'%20rx='2.1'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.8 8.9 7.6 4.6h8.8l3.8 4.3"/><rect x="4.4" y="10.4" width="15.2" height="9.6" rx="2.1"/></g></svg></span>
+      <span class="brand-text">
+        <span class="brand-latin">SANDOUQ</span>
+        <span class="brand-ar">صندوق</span>
+      </span>
+    </a>
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="index.html#programs" class="is-active">البرامج</a>
+      <a href="index.html#how">إزاي بتشتري</a>
+      <a href="checkout.html">الدفع</a>
+      <a href="index.html#faq">أسئلة</a>
+    </nav>
+    <a class="head-cta" href="index.html#programs">شوف البرامج</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumbs">
+      <a href="index.html">الرئيسية</a> <span>/</span>
+      <a href="index.html#programs">السوفت وير</a> <span>/</span>
+      <span>خزنة الملفات</span>
+    </div>
+  </div>
+
+  <section class="wrap prog-hero">
+    <div>
+      <div class="prog-title-row">
+        <span class="prog-icon" style="color:#60A5FA">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.2" y="10.2" width="15.6" height="9.6" rx="2.3"/><path d="M8 10.2V7.6a4 4 0 0 1 8 0v2.6"/><circle cx="12" cy="15" r="1.5"/></svg>
+        </span>
+        <div>
+          <h1>خزنة الملفات</h1>
+          <p class="tagline">بتاخد نسخة مشفّرة من ملفاتك بكلمة سر — والأصل بيفضل مكانه، والرجوع بيتأكد إن الملف سليم قبل ما يتكتب.</p>
+        </div>
+      </div>
+
+      <p class="prog-desc">خزنة محلية على جهازك: بتكتب مسار أي ملف، والبرنامج بياخد منه نسخة مشفّرة ويحفظها جوه الخزنة بكلمة سر. الأصل مش بيتحرك ولا بيتمسح — الخزنة بتاخد نسخة، فلو نسيت كلمة السر مش بتضيّع حاجة. التشفير حقيقي: <bdi>ChaCha20</bdi> بمفتاح مشتق من كلمة السر بـ<bdi>PBKDF2-HMAC-SHA256</bdi> (200 ألف دورة) و<bdi>salt</bdi> عشوائي لكل ملف، و<bdi>HMAC-SHA256</bdi> على المحتوى المشفّر عشان أي تعديل يبان. لما ترجّع ملف، البرنامج بيفك التشفير ويتأكد من بصمة <bdi>SHA-256</bdi> قبل ما يكتبه في مكان جديد — لو البصمة مختلفة بيرفض ويكتب رسالة، مش بيكتب ملف تالف. كلمة سر غلط = رسالة واضحة، مش ملفات بايظة. كل ملف بيتخزن لوحده، والبرنامج بيعرض لك حجم كل ملف وتاريخ تخزينه. أوفلاين تمامًا: مفيش سيرفر ولا حساب ولا رفع — كل حاجة على جهازك.</p>
+
+      <div class="prog-tags">
+        <span class="tag net net-offline">أوفلاين تمامًا</span>
+        <span class="tag">الأصل مش بيتمسح</span>
+        <span class="tag">تشفير حقيقي</span>
+        <span class="tag">تأكيد البصمة</span>
+        <span class="tag"><bdi>11 ميجا</bdi></span>
+      </div>
+    </div>
+
+    <aside class="buy-box">
+      <div class="sub-badge">دفعة واحدة — مشمول</div>
+      <div class="sub-title">دفعة واحدة بـ50 جنيه تفتح <b>الـ25 برنامج</b> — يعني البرنامج أقل من 2 جنيه</div>
+      <div class="note">الكود بيتفعّل على جهاز واحد. وبعد ما تدفع مرة واحدة، بتنزّل اللي انت عايزه بس — مش لازم تحمّل كل البرامج.</div>
+      <a class="btn btn-primary btn-block" href="checkout.html">افتح كل البرامج</a>
+      <div class="buy-dl">التحميل بعد كود التفعيل على واتساب</div>
+      <a class="btn btn-ghost btn-block" href="#screens" style="margin-top:10px">شوف صور الشاشة</a>
+      <div class="buy-list">
+        <div><span>النظام</span><b>ويندوز 10 أو 11</b></div>
+        <div><span>التشغيل</span><b><bdi>app.html</bdi> أو <bdi>run.bat</bdi></b></div>
+        <div><span>الإنترنت</span><b>مش محتاج نت</b></div>
+        <div><span>حجم الفولدر</span><b>11,058,607 بايت (11 ميجا)</b></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="wrap section" id="screens" style="padding-top:10px">
+    <div class="section-head">
+      <div><h2>من جوه البرنامج</h2><p></p></div>
+    </div>
+    <div class="gallery">
+      <figure class="shot" data-full="shot-vault-share-1.png" style="margin:0">
+        <img src="shot-vault-share-1.png" alt="خزنة الملفات مقفولة" loading="lazy">
+        <figcaption class="cap">الخزنة مقفولة: كلمة السر بس، ومفيش أي محتوى ظاهر.</figcaption>
+      </figure>
+      <figure class="shot" data-full="shot-vault-2.png" style="margin:0">
+        <img src="shot-vault-2.png" alt="محتوى الخزنة" loading="lazy">
+        <figcaption class="cap">بعد الفتح: الملفات المشفّرة بحجمها وتاريخ تخزينها، وكل واحد فيه زرار «رجّعه».</figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+
+
+
+  <section class="wrap section" id="video" style="padding-top:20px">
+    <div class="section-head">
+      <div><h2>فيديو من البرنامج</h2><p>فيديو 13 ثانية من جوه البرنامج: فتح الخزنة بكلمة السر وعرض الملفات — من غير صوت.</p></div>
+    </div>
+    <div class="video-frame" data-src="vault-demo.mp4" data-poster="vault-video-poster.jpg">
+      <img src="vault-video-poster.jpg" alt="فيديو من البرنامج شغال" loading="lazy">
+      <button class="video-play" type="button" aria-label="شغّل الفيديو">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+    <p class="video-cap">فيديو من البرنامج شغال</p>
+  </section>
+
+  <section class="wrap section" style="padding-top:20px">
+    <div class="section-head">
+      <div><h2>المميزات</h2><p>كل حاجة بتحصل على جهازك.</p></div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>نسخة مشفّرة</h4><p>ChaCha20 بمفتاح من كلمة سرك (PBKDF2، 200 ألف دورة) وsalt عشوائي لكل ملف.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>الأصل في مكانه</h4><p>الخزنة بتاخد نسخة — الملف الأصلي مش بيتحرك ولا بيتمسح أبدًا.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>تأكيد قبل الرجوع</h4><p>البصمة SHA-256 بتتقارن قبل الكتابة؛ لو مختلفة البرنامج بيرفض ويكتب السبب.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>كلمة سر غلط = رسالة</h4><p>مفيش ملفات بايظة ولا شاشة بيضا — رسالة واضحة وإنك تجرب تاني.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>كل ملف لوحده</h4><p>كل ملف بيتشفّر ويستقر في ملف مستقل، فملف واحد بايظ مش بيأثر على الباقي.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">✓</span>
+        <div><h4>أوفلاين 100%</h4><p>مفيش سيرفر ولا حساب ولا رفع — الخزنة فولدر على جهازك.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:20px">
+    <div class="section-head">
+      <div><h2>التشغيل في خطوات</h2><p></p></div>
+    </div>
+    <div class="steps steps-4">
+      <div class="step">
+        <span class="num">1</span>
+        <h4>اعمل كلمة سر</h4>
+        <p>أول مرة تفتح، اختار كلمة سر للخزنة (6 حروف على الأقل).</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h4>خزّن</h4>
+        <p>اكتب مسار الملف ودوس «خزّن نسخة في الخزنة».</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h4>شوف</h4>
+        <p>كل ملف في الخزنة بحجمه وتاريخ تخزينه.</p>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <h4>رجّع</h4>
+        <p>دوس «رجّعه» — البرنامج بيفك التشفير ويتأكد من البصمة قبل ما يكتبه.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:20px">
+    <div class="section-head">
+      <div><h2>متطلبات التشغيل</h2></div>
+    </div>
+    <table class="spec-table">
+      <tbody>
+        <tr><th>النظام</th><td>ويندوز 10 أو 11 (<bdi>64-bit</bdi>)</td></tr>
+        <tr><th>التشغيل</th><td><bdi>run.bat</bdi> — مفيش تثبيت: الزيب شايل الرن تايم جواه</td></tr>
+        <tr><th>المتصفح</th><td><bdi>Chrome</bdi> أو <bdi>Edge</bdi></td></tr>
+        <tr><th>الإنترنت</th><td>مش محتاج — أوفلاين</td></tr>
+        <tr><th>حجم الفولدر</th><td>11,058,607 بايت (11 ميجا)</td></tr>
+        <tr><th>التشفير</th><td><bdi>ChaCha20</bdi> + <bdi>HMAC-SHA256</bdi>، مفتاح من <bdi>PBKDF2</bdi> (200 ألف دورة)</td></tr>
+        <tr><th>الرجوع</th><td>بصمة <bdi>SHA-256</bdi> بتتقارن قبل الكتابة</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap section" style="padding-top:10px">
+    <div class="runtime-box">
+      <div class="runtime-txt">
+        <strong>زيب واحد فيه الـ25 برنامج + الرن تايم</strong>
+        <span>نزّل الزيب الكامل مرة واحدة (13.7 ميجا)، فكّه، ودوس run.bat على أي برنامج. مفيش تثبيت بايثون ولا أي تحميل تاني.</span>
+      </div>
+      <a class="btn btn-ghost runtime-btn" href="https://drive.google.com/file/d/1EPTm3aTpKUfA-lEZq6okIPNmdYAtsbCI/view" target="_blank" rel="noopener">نزّل الزيب الكامل</a>
+    </div><div class="runtime-box">
+      <div class="runtime-txt">
+        <strong>الزيب شايل كل حاجة جواه</strong>
+        <span>فكّ الزيب ودوس run.bat. مفيش تثبيت بايثون، ومفيش أي تحميل تاني.</span>
+      </div>
+    </div><p class="pay-note" style="margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(232,164,92,.10);border:1px solid rgba(232,164,92,.35);font-size:14px;line-height:1.7">الكود بيتبعتلك على واتساب بعد الدفع، بتلزقه مرة واحدة.</p>
+  </section>
+
+  <section class="wrap section" style="padding-top:10px">
+    <div class="callout">
+      <h4>خد بالك قبل ما تشغّل</h4>
+      <ul>
+        <li>الخزنة بتاخد نسخة من الملف — الأصل مش بيتحرك ولا بيتمسح، فمفيش خطر إنك تفقد ملفك.</li>
+        <li>لو نسيت كلمة السر، النسخة اللي جوه الخزنة مش هتتفتح — لكن الأصل موجود مكانه زي ما هو.</li>
+        <li>الخزنة مش بديل عن نسخة احتياطية على درايف أو فلاشة: لو الهارد باظ، الخزنة والأصل بيضيعوا مع بعض.</li>
+        <li>متشاركش كلمة السر، ومتحفظهاش في نفس الجهاز اللي فيه الخزنة.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section class="wrap section" style="padding-top:10px">
+    <div class="pay-strip" style="justify-content:space-between">
+      <div>
+        <strong style="font-size:20px">خزنة الملفات — مشمول بالدفعة الواحدة</strong>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:14.5px">الـ25 برنامج بـ50 جنيه — يعني البرنامج أقل من 2 جنيه. تدفع على المحفظة، تبعت سكرين التحويل، ويوصلك كود التفعيل ولينك التحميل على واتساب. لو مش شغال عندك، فلوسك ترجع.</p>
+      </div>
+      <a class="btn btn-primary" href="checkout.html">افتح كل البرامج</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.8 8.9 7.6 4.6h8.8l3.8 4.3"/><rect x="4.4" y="10.4" width="15.2" height="9.6" rx="2.1"/></g></svg></span>
+          <span class="brand-text">
+            <span class="brand-latin">SANDOUQ</span>
+            <span class="brand-ar">صندوق</span>
+          </span>
+        </a>
+        <p><b data-progcount>22</b> برنامج بتشتغل على جهازك، من غير دفعات شهرية ومن غير رفع ملفاتك على أي سيرفر.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>البرامج</h5>
+          <a href="shorts-cutter.html">قطّاع الشورتس</a>
+          <a href="laqta.html">لقطة</a>
+          <a href="thumbs.html">مولّد الثامبنيلز</a>
+          <a href="pc-check.html">فحص الجهاز</a>
+          <a href="games-organizer.html">منظّم مكتبة الألعاب</a>
+          <a href="perf-scan.html">فاحص الأداء والاختناق</a>
+          <a href="cashier.html">كاشير محايد</a>
+        </div>
+        <div class="foot-col">
+          <h5>المتجر</h5>
+          <a href="checkout.html">الدفع والتفعيل</a>
+          <a href="index.html#faq">أسئلة</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 صندوق — كل الحقوق محفوظة.</span>
+      <span>الخط: ثمانية — <a href="https://font.thmanyah.com/" target="_blank" rel="noopener">font.thmanyah.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script src="app.js"></script>
+</body>
+</html>
