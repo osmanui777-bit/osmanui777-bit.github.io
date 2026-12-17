@@ -145,3 +145,78 @@ var SANDOUQ_ZIP = 'https://drive.google.com/uc?export=download&id=13PxifrKWdYSys
     a.setAttribute('rel', 'noopener');
   });
 })();
+
+
+/* ---------- عدّاد الزوار ----------
+   count: يعدّ الزوار (متصفح واحد في اليوم)
+   show:  يعرض الرقم في الفوتر
+   الاتنين بيتغيروا من هنا وبس. */
+var VISIT_COUNTER = {
+  count: true,
+  show: false,
+  endpoint: '/api/visits'
+};
+(function () {
+  var wantCount = VISIT_COUNTER.count === true;
+  var wantShow = VISIT_COUNTER.show === true;
+  if (!wantCount && !wantShow) return;
+  if (window.top !== window.self) return;
+
+  function label(n) {
+    var t = n.toLocaleString('en-US');
+    if (n === 1) return 'زائر واحد';
+    if (n === 2) return 'زائرين';
+    if (n >= 3 && n <= 10) return t + ' زوّار';
+    return t + ' زائر';
+  }
+
+  function run() {
+    var el = null;
+    if (wantShow) {
+      var box = document.querySelector('.foot-bottom');
+      if (box) {
+        el = document.createElement('span');
+        el.className = 'foot-visits';
+        el.style.opacity = '0.7';
+        el.hidden = true;
+        box.appendChild(el);
+      }
+    }
+
+    var today = new Date().toISOString().slice(0, 10);
+    var isNew = true;
+    try { isNew = localStorage.getItem('sq_visit_day') !== today; } catch (e) {}
+
+    var method = null;
+    if (wantCount && isNew) {
+      method = 'POST';
+      try { localStorage.setItem('sq_visit_day', today); } catch (e) {}
+    } else if (wantShow) {
+      method = 'GET';
+    }
+    if (!method) return;
+
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 3000) : 0;
+
+    fetch(VISIT_COUNTER.endpoint, {
+      method: method,
+      credentials: 'omit',
+      cache: 'no-store',
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      if (!r.ok) return null;
+      return r.json();
+    }).then(function (d) {
+      if (timer) clearTimeout(timer);
+      if (!el || !d || typeof d.count !== 'number' || d.count <= 0) return;
+      el.textContent = label(d.count);
+      el.hidden = false;
+    }).catch(function () {
+      if (timer) clearTimeout(timer);
+    });
+  }
+
+  if (document.readyState === 'complete') run();
+  else window.addEventListener('load', run);
+})();
