@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الصفحة مش موجودة · صندوق</title>
+<style>
+html,body{margin:0;height:100%;background:#0f1115;color:#e8eaee;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+.wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:#161a21;border:1px solid #262c36;border-radius:16px;padding:26px 28px;max-width:520px;text-align:center;line-height:1.9}
+h1{font-size:19px;margin:0 0 10px}
+a{color:#e8a45c}
+small{color:#8b93a1;display:block;margin-top:14px;font-size:13px}
+</style></head>
+<body><div class="wrap"><div class="card">
+<h1>الصفحة مش موجودة</h1>
+<p id="msg">الرابط اللي فتحته مش موجود. <a href="/store/">ارجع للمتجر</a>.</p>
+<small>لو كنت بتحمّل صندوق Runtime من لينك قديم، هتحوّل تلقائي للرابط الجديد.</small>
+</div></div>
+<script>
+(function(){
+  var p = location.pathname;
+  var RT = "https://github.com/osmanui777-bit/osmanui777-bit.github.io/releases/download/store-v1/sandouq-runtime.zip";
+  var LIC = "/store/licenses.html";
+  if (p.indexOf("/store/runtime/sandouq-runtime.zip") === 0) { location.replace(RT); return; }
+  if (p.indexOf("/store/runtime/source/") === 0) { location.replace(LIC); return; }
+  if (p.indexOf("/store/runtime/") === 0) { location.replace(LIC); return; }
+})();
+</script>
+</body></html>

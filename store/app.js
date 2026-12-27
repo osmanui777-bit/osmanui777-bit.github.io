@@ -137,7 +137,7 @@ document.querySelectorAll('.video-frame').forEach(function (frame) {
 })();
 
 /* ---------- لينك الزيب الكبير: مكان واحد بس ---------- */
-var SANDOUQ_ZIP = 'https://drive.google.com/uc?export=download&id=1eFwNjXxSCzsagc2_hqL5auIFLGRyim49';
+var SANDOUQ_ZIP = 'https://osmanui777-bit.github.io/store/dl/programs/';
 (function () {
   document.querySelectorAll('[data-zip]').forEach(function (a) {
     a.setAttribute('href', SANDOUQ_ZIP);
